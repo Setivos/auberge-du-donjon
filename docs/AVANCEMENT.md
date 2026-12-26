@@ -20,6 +20,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Décisions
 - Hors du monde d'Animone ; seul le moteur en vient.
+- Chaque push sur `main` dont les tests et les compilations réussissent crée une Release v0.1.<n>.
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.
 - La salle ouvre une fois par descente : chaque moitié du jeu nourrit l'autre, sans répétition.
 - Le donjon du jour est commun, les échos sont personnels : on se compare et on peut rejouer autant qu'on veut.
