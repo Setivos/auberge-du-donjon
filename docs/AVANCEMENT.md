@@ -24,6 +24,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Partie partagée : une console dont le contenu est plus ancien garde les chambres, employés et travaux qu'elle ne connaît pas.
 - Tests `chambres` et `galerie` ; chaque capture note ses appels de dessin et ses triangles.
 
+## Fait (lot 5)
+- **Le jour et la nuit** à l'auberge : une horloge en haut à droite (une heure = 30 secondes, une journée = 12 minutes), le soleil qui tourne, le crépuscule, la lune et les étoiles aux fenêtres, les ombres qui suivent. L'heure s'arrête dans les menus. On revient du donjon au matin ; sonner la cloche avant 11 h fait sauter à midi. Toucher l'horloge (ou Y) passe le temps : midi, soir, nuit, ou dormir jusqu'au matin.
+- **Les clients vivent leur journée** en dehors du service : manger, boire, faire la sieste, bavarder à deux, faire ses courses, lire le tableau ou le grand livre, caresser le chat, jouer un air, prendre l'air. Le fantôme vient après minuit. En passant près d'un client, on lit ce qu'il fait.
+- Qui a pris une **chambre** veille en bas ou sort, monte se coucher à 22 h par l'escalier et le couloir, dort, se lève à 7 h, paie, déjeune et repart. La nuit se paie donc au lever du jour, ou au retour du donjon si l'on descend avant ; toujours une seule fois par service.
+- `auberge.json` a `reglages_journee` (durée d'une heure, lever, coucher), modifiable dans l'admin. Test `journee`.
+
 ## Pas encore fait
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
 - **Équilibre** réglé par des robots seulement : ils esquivent un coup sur deux et ne choisissent pas leurs plats. À revoir avec de vrais joueurs.
@@ -44,6 +50,8 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.
 - La salle ouvre une fois par descente : chaque moitié du jeu nourrit l'autre, sans répétition.
 - Le donjon du jour est commun, les échos sont personnels : on se compare et on peut rejouer autant qu'on veut.
+- Les clients de passage sont pour l'ambiance : ils ne paient rien et ne prennent rien au garde-manger ; sinon, attendre rapporterait plus que descendre. Ils n'arrivent qu'après le premier service.
+- L'horloge de l'auberge n'a rien à voir avec le jour du donjon, qui change toujours à 5 h, heure réelle.
 - Un employé se paie une seule fois, sans salaire. Gaspard attend la fin de « Parfait » pour prendre un plat : le joueur garde l'avantage.
 - La partie partagée se joue sur une console à la fois ; rien n'est fusionné, on choisit une des deux.
 - Le contenu est aussi dans le jeu : il se joue sans NAS.

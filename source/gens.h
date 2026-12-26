@@ -2,7 +2,7 @@
 #pragma once
 enum { EP_GASPARD, EP_MIRABELLE, EP_BOUGON, EP_LISON, EP_OCTAVE, EP_FANETTE, EP_BAPTISTE, EP_PLUME, EP_COLETTE, EP_BALTHAZAR, EP_N };
 static const char *EP_ID[EP_N] = {"gaspard", "mirabelle", "bougon", "lison", "octave", "fanette", "baptiste", "plume", "colette", "balthazar"};
-enum { CL_CHAT = 10, CL_N = 12 };
+enum { CL_FANTOME = 5, CL_CHAT = 10, CL_N = 12 };
 static Perso GENS_C[CL_N], GENS_E[EP_N], GENS_EPICIERE, GENS_MARCHAND; static Souple SOU_CHAT, SOU_OCTAVE, SOU_PLUME;
 /* le repère d'un outil tenu dans la main droite : ses axes sont ceux du monde quand l'avant-bras est penché de « a » */
 static M4 outil(float a) { V3 o = PX.piv[B_MAIN + 1]; return m4mul(m4trans(v3(o.x - .014f, o.y - .055f, .02f)), m4rotX(a)); }

@@ -37,7 +37,7 @@ typedef struct { char id[24], nom[32]; int p[3], v2, v3; char k2[20], k3[20], t2
 typedef struct { char id[24], nom[40], effet[60]; int prix; } Travaux;
 typedef struct { char id[24], nom[40], effet[90], travaux[24], motif[16]; int prix, renom, nuit, royal; V3 c[2]; } Chambre;      /* prix 0 : ouverte avec ses travaux ; nuit : ce que paie un client */
 #define MAX_CHA 8
-static Chambre CHA[MAX_CHA]; static int NCHA; static struct { int clients, soin, trouvaille; } CHR;
+static Chambre CHA[MAX_CHA]; static int NCHA; static struct { int clients, soin, trouvaille; } CHR; static struct { int secondes, lever, coucher; } RJ;      /* RJ : la journée ; secondes réelles pour une heure, heures du lever et du coucher */
 typedef struct { char id[24], nom[40], idee[160]; } Client;
 typedef struct { char id[24], nom[32], metier[24], idee[120], effet[90], travaux[24]; int prix, renom, etage, val; } Employe;      /* renom, etage (record), travaux : ce qu'il demande pour venir */
 
@@ -101,6 +101,7 @@ static int donneesCharger(void) {
     { LISTE(j, "clients") if (NCLI < 16) { Client *c = &CLI[NCLI++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->idee, jstr(x, "idee", "")); } }
     { LISTE(j, "chambres") if (NCHA < MAX_CHA) { Chambre *c = &CHA[NCHA++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->effet, jstr(x, "effet", "")); COPIE(c->travaux, jstr(x, "travaux", "")); c->prix = (int)jnum(x, "prix", 0); c->renom = (int)jnum(x, "renom", 0); c->nuit = (int)jnum(x, "nuit", 0); COPIE(c->motif, jstr(x, "motif", "fleurs")); c->royal = NCHA == MAX_CHA; for (int k = 0; k < 2; k++) { const char *h = cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "couleurs"), k)); c->c[k] = couleurHex(h ? h : k ? "#fff4dc" : "#c8283c"); } } }
     { cJSON *r = cJSON_GetObjectItem(j, "reglages_chambres"); CHR.clients = (int)jnum(r, "clients", 50); CHR.soin = (int)jnum(r, "soin", 0); CHR.trouvaille = (int)jnum(r, "trouvaille", 0); }
+    { cJSON *r = cJSON_GetObjectItem(j, "reglages_journee"); RJ.secondes = (int)clampf(jnum(r, "secondes_par_heure", 30), 5, 600); RJ.lever = (int)clampf(jnum(r, "lever", 7), 5, 11); RJ.coucher = (int)clampf(jnum(r, "coucher", 22), 18, 23); }
     { LISTE(j, "employes") if (NEMP < 12 && *jstr(x, "effet", "")) { Employe *e = &EMP[NEMP++]; COPIE(e->id, jstr(x, "id", "")); COPIE(e->nom, jstr(x, "nom", "")); COPIE(e->metier, jstr(x, "metier", "")); COPIE(e->idee, jstr(x, "idee", "")); COPIE(e->effet, jstr(x, "effet", "")); COPIE(e->travaux, jstr(x, "travaux", ""));      /* sans « effet » : un contenu d'avant les employés */
         e->prix = (int)jnum(x, "prix", 0); e->renom = (int)jnum(x, "renom", 0); e->etage = (int)jnum(x, "etage", 0); e->val = (int)jnum(x, "valeur", 1); if (e->val < 1) e->val = 1; } } cJSON_Delete(j);
     return NOBJ && NMON && NPIE && NTAB && NREC && NBIO;

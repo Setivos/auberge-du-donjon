@@ -42,6 +42,9 @@ try:
     g = a['chambres'][0]
     for k, v in (('nuit', -1), ('travaux', 'nexiste-pas'), ('couleurs', ['bleu'])):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'une chambre fausse est refusée ({k} = {v})'); g[k] = s
+    g = a['reglages_journee']
+    for k, v in (('secondes_par_heure', 0), ('lever', 14), ('coucher', 22.5)):
+        s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'une journée fausse est refusée ({k} = {v})'); g[k] = s
     ok('butin mie-dure 70' in jouer(), 'la console joue avec le contenu du NAS')
     l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')
     ok(req('/api/contenu/butin.json', b, **{'X-Version': 'vieux'})[0] == 409, "deux onglets ne s'écrasent pas")

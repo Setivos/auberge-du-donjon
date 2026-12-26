@@ -11,6 +11,8 @@ Un nouveau `pouvoir`, vent ou agrandissement demande aussi du code (`st("…")`,
 
 **Chambres** (`auberge.json`) : `chambres`, huit au plus, dans l'ordre des places (la huitième est la suite royale, avec baldaquin et baignoire). `prix` 0 : ouverte avec ses `travaux` ; sinon elle s'achète à sa porte, dès le `renom` demandé. `nuit` : l'or que paie un client. `couleurs` : le lit, puis le mur ; `motif` : une texture (rayures, fleurs, vichy…). `reglages_chambres` : `clients` (% des clients servis qui restent dormir), `soin` (% d'or en plus si le joueur fait lui-même les trois tâches), `trouvaille` (% de chance d'un objet oublié). Sans `chambres`, l'étage reste fermé et l'ancienne prime de nuit revient.
 
+**La journée** (`auberge.json`, `reglages_journee`) : `secondes_par_heure` (secondes réelles pour une heure de l'auberge, 5 à 600), `lever` (5 à 11 h : les dormeurs paient et descendent déjeuner) et `coucher` (18 à 23 h). Absent : 30, 7 et 22. Qui fait quoi à quelle heure est dans `source/journee.h` (`ENVIE`, `QUI`).
+
 Limites de lecture : en haut de `source/donnees.h`. Vérifier avec `tools/test_pc.sh generateur` et `tools/test_pc.sh betes`.
 
 ## Les sons

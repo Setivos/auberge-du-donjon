@@ -159,6 +159,11 @@ def verifier(nom, d):
             for k, b in (('clients', 100), ('soin', 500), ('trouvaille', 100)):
                 if not isinstance(r, dict) or not nombre(r.get(k), 0, b):
                     e.append(f'Chambres : « {k} » doit aller de 0 à {b}.')
+        r = d.get('reglages_journee')      # (absents d'un contenu d'avant le jour et la nuit)
+        if r is not None:
+            for k, a, b in (('secondes_par_heure', 5, 600), ('lever', 5, 11), ('coucher', 18, 23)):
+                if not isinstance(r, dict) or not nombre(r.get(k), a, b) or r[k] != int(r[k]):
+                    e.append(f'Journée : « {k} » doit être un entier de {a} à {b}.')
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
         for r in d.get('recettes', []):

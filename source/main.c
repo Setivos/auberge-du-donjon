@@ -26,6 +26,7 @@
 #include "combat.h"
 #include "auberge.h"
 #include "chambres.h"
+#include "journee.h"         /* l'heure, la lumière, la vie des clients */
 #include "menus.h"
 #include "partage.h"         /* la partie partagée par le NAS */
 #include "galerie.h"
@@ -52,10 +53,10 @@ static void imageJeu(float dt) {
     int libre = !MN.on && !Q.on && !BILAN.on && !SV.fini, a = IN.a, menu = IN.menu; DGA.att = DGT.att && !DGA.att; if (TACTILE && libre) { a = DGA.att || IN.a; if (DGT.roule) IN.b = 1; if (DGT.tis && !DGA.tis) IN.y = 1; if (DGT.menu && !DGA.menu) menu = 1; }
     partageMaj(); if (IN.mx * IN.mx + IN.my * IN.my > 1) { float l = hypotf(IN.mx, IN.my); IN.mx /= l; IN.my /= l; }
     if (GAL_PAGE >= 0) { galerieDessiner(); return; }
-    if (ETAT == E_TITRE) { H.x = 0; H.z = 1; aubergeMaj(dt, 0, 0); aubergeDessiner(0); }
+    if (ETAT == E_TITRE) { H.x = 0; H.z = 1; journeeMaj(dt, 0); aubergeMaj(dt, 0, 0); aubergeDessiner(0); }
     else if (ETAT == E_AUBERGE) {
-        int tuto = P.tuto < 6 && libre && !SV.on; if (LIEU_ICI >= 100 && libre && !tuto && !SV.on) { lieuOuvrir(LIEU_ICI - 100); IN.a = IN.tap = 0; a = 0; } else if (libre && !tuto && !SV.on) { if (menu) { menuOuvrir(PG_EQUIP); IN.menu = 0; } else if (a && LIEU_ICI >= 0) { lieuOuvrir(LIEU_ICI); IN.a = 0; IN.tap = 0; a = 0; } }
-        PERSO_LOIN = 1; if (HAUT.on) { chambresMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else chambresDessiner(); } else { aubergeMaj(dt, libre && !MN.on && !tuto, a && SV.on); aubergeDessiner(MN.on); } PERSO_LOIN = 0;
+        int tuto = P.tuto < 6 && libre && !SV.on; if (LIEU_ICI >= 100 && libre && !tuto && !SV.on) { lieuOuvrir(LIEU_ICI - 100); IN.a = IN.tap = 0; a = 0; } else if (libre && !tuto && !SV.on) { if (menu) { menuOuvrir(PG_EQUIP); IN.menu = 0; } else if (IN.y) { attendreDemander(); IN.y = 0; } else if (a && LIEU_ICI >= 0) { lieuOuvrir(LIEU_ICI); IN.a = 0; IN.tap = 0; a = 0; } }
+        if (!BILAN.on && !SV.fini) journeeMaj(dt, libre && !MN.on && !Q.on && !tuto); PERSO_LOIN = 1; if (HAUT.on) { chambresMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else chambresDessiner(); } else { aubergeMaj(dt, libre && !MN.on && !tuto, a && SV.on); aubergeDessiner(MN.on); } PERSO_LOIN = 0;
     } else {
         if (libre) { presCalculer(); int tenu = DGT.att || AUTOTEST ? DGT.att : btTenu(touches[ACT_OK]) || SDL_GetKeyboardState(NULL)[SDL_SCANCODE_J] || SDL_GetKeyboardState(NULL)[SDL_SCANCODE_SPACE]; if (H.mort > 1.8f) remonter(1); else { if (a && (PRES_E || PRES_O >= 0) && agirPres()) { a = 0; tenu = 0; IN.a = IN.tap = 0; } if (PRES_E || PRES_O >= 0) tenu = 0; if (IN.b) rouler(); if (IN.y) boireTisane(); if (menu && ETAT == E_DESCENTE && !Q.on) { question(QU_REMONTER, "Une pause au milieu des monstres"); option("Continuer"); option("Abandonner (la moitié du sac se perd)"); option("Voir l'équipement, le sac, le bestiaire"); IN.menu = 0; } else if (ETAT == E_DESCENTE) descenteMaj(dt, a || tenu); } }
         if (ETAT == E_DESCENTE) { descenteDessiner(); PV_MEM = m4mul(PROJ, VUE); } else aubergeDessiner(0);
@@ -76,7 +77,7 @@ int main(int argc, char **argv) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1; manettesLancer(); renduInit(); texturesInit(); ombresInit(); texteInit(); audioInit(); nasSynchro(AUTOTEST ? NULL : nasEcran);
     if (!donneesCharger()) { SDL_Log("NAS : contenu illisible, on reprend celui du jeu"); CONTENU_NAS = 0; if (!donneesCharger()) return 1; }
-    objetsMaillages(); objetsAuberge(); gensMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
+    objetsMaillages(); objetsAuberge(); journeeMaillages(); gensMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
     Uint64 avant = SDL_GetPerformanceCounter();
     while (!IN.quitter && !FINI) {
         entreesDebut(); SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e); entreesTenues(); Uint64 m = SDL_GetPerformanceCounter(); float dt = (float)(m - avant) / SDL_GetPerformanceFrequency(); avant = m; if (dt > .05f) dt = .05f; if (AUTOTEST) dt = 1 / 30.f; TEMPS += dt; memset(&STATS, 0, sizeof STATS);

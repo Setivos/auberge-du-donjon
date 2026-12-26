@@ -393,5 +393,10 @@
   "clients": 50,
   "soin": 25,
   "trouvaille": 35
+ },
+ "reglages_journee": {
+  "secondes_par_heure": 30,
+  "lever": 7,
+  "coucher": 22
  }
 }

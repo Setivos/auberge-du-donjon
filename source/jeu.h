@@ -11,7 +11,7 @@ static struct {
     int bete[MAX_MON]; int pitie, jour, descentes, record, recordJour, services, service;      /* service : on peut ouvrir la salle ce soir */
     unsigned char equipe[12]; int platMira, boude;                    /* platMira : la recette confiée à Mirabelle (−1 : aucune) ; boude : elle ne cuisine pas au prochain service */
     unsigned char chOuv[MAX_CHA], chEtat[MAX_CHA], chQui[MAX_CHA], chFait[MAX_CHA], chSoin[MAX_CHA]; int menage[2];      /* les chambres : achetée, CH_…, qui y dort, tâches faites (3 bits), tâches faites par le joueur ; menage : chambres que Colette et Balthazar peuvent encore refaire */
-    unsigned id; int tuto;
+    unsigned id; int tuto, heure;                                     /* heure : celle de l'auberge, en minutes (0 à 1439) */
 } P;
 static int JOUR_FORCE;
 static cJSON *AUTRES;                       /* ce que la partie contient et que cette version ne connaît pas (partie partagée avec une console plus récente) : rendu tel quel */
@@ -28,9 +28,9 @@ enum { CH_PROPRE, CH_OCCUPEE, CH_SALE }; static const char *CH_ID[3] = {"propre"
 static const char *CLIENT_ID[12] = {"habitue", "famille", "aventurier", "critique", "princesse", "fantome", "marchand", "sorciere", "monstre-timide", "troupe", "chat", "roi"};
 static int chambreOuverte(int i) { return P.chOuv[i] || (CHA[i].prix <= 0 && travaux(CHA[i].travaux)); }
 static int chambresOuvertes(void) { int n = 0; for (int i = 0; i < NCHA; i++) n += chambreOuverte(i); return n; }
-static int MATIN_OR, MATIN_N;
+static int MATIN_OR, MATIN_N; static struct { int n, type[MAX_CHA]; } MATINAUX;      /* MATINAUX : ceux qui viennent de payer et descendent déjeuner (journee.h) */
 /* le matin : les clients paient et s'en vont ; l'équipe du ménage est reposée */
-static void chambresMatin(void) { MATIN_OR = MATIN_N = 0; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { MATIN_N++; MATIN_OR += CHA[i].nuit * (100 + (P.chSoin[i] >= 3 ? CHR.soin : 0)) / 100; P.chEtat[i] = CH_SALE; P.chFait[i] = P.chSoin[i] = 0; } P.po += MATIN_OR; P.menage[0] = employe("colette"); P.menage[1] = employe("balthazar"); }
+static void chambresMatin(void) { P.heure = RJ.lever * 60; MATIN_OR = MATIN_N = 0; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { if (MATINAUX.n < MAX_CHA) MATINAUX.type[MATINAUX.n++] = P.chQui[i] % 12; MATIN_N++; MATIN_OR += CHA[i].nuit * (100 + (P.chSoin[i] >= 3 ? CHR.soin : 0)) / 100; P.chEtat[i] = CH_SALE; P.chFait[i] = P.chSoin[i] = 0; } P.po += MATIN_OR; P.menage[0] = employe("colette"); P.menage[1] = employe("balthazar"); }
 static int panoplieMax(void) { int n = employe("fanette"); return n ? (n < 2 ? 2 : n > 3 ? 3 : n) : 3; }      /* combien de pièces pour une panoplie complète */
 static int LISON_OBJ = -1;
 
@@ -67,7 +67,7 @@ static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0
 
 static void partieNouvelle(void) {
     cJSON_Delete(AUTRES); AUTRES = NULL;
-    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = -1; P.service = 1; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
+    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = -1; P.service = 1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
     static const char *D[] = {"couteau-d-office", "toque-de-commis", "tablier-de-commis", "sabots-de-cuisine", "rouleau-a-patisserie"};
     for (int k = 0; k < 5; k++) { int p = pieceDe(D[k]); if (p < 0) continue; Equip e; memset(&e, 0, sizeof e); e.piece = p; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[p].teinte[m]; int i = invAjouter(e); P.inv[i].neuf = 0; if (k < 4) P.porte[PIE[p].em] = i; }
     teinteGagner("départ"); static const char *R[] = {"tartine-de-cave", "pain-perdu", "soupe-a-l-ail", "raclette", "cidre-chaud"}; for (int k = 0; k < 5; k++) { int r = recetteDe(R[k]); if (r >= 0) P.recette[r] = P.carte[r] = 1; }
@@ -81,7 +81,7 @@ static void inconnusGarder(cJSON *j, const char *cle) { cJSON *x, *a = cJSON_Get
 static void sauvegarder(void) {
     cJSON *j = cJSON_CreateObject(), *a; 
 #define N(k) cJSON_AddNumberToObject(j, #k, P.k)
-    N(po); N(niveau); N(xp); N(pv); N(tisanes); N(renom); N(pitie); N(jour); N(descentes); N(record); N(recordJour); N(services); N(service); N(tuto); N(boude);
+    N(po); N(niveau); N(xp); N(pv); N(tisanes); N(renom); N(pitie); N(jour); N(descentes); N(record); N(recordJour); N(services); N(service); N(tuto); N(boude); N(heure);
 #undef N
     cJSON_AddNumberToObject(j, "id", P.id); if (P.plat >= 0) cJSON_AddStringToObject(j, "plat", REC[P.plat].id); if (P.platMira >= 0) cJSON_AddStringToObject(j, "platMira", REC[P.platMira].id);
     a = cJSON_AddObjectToObject(j, "reserve"); for (int i = 0; i < NOBJ; i++) if (P.reserve[i]) cJSON_AddNumberToObject(a, OBJ[i].id, P.reserve[i]);
@@ -104,7 +104,7 @@ static int partieCharger(void) {
     char *t = lireDonnee("partie.json"); cJSON *j = t ? cJSON_Parse(t) : NULL, *a, *o; free(t); if (!j) return 0;
     memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
 #define N(k, d) P.k = (int)jnum(j, #k, d)
-    N(po, 0); N(niveau, 1); N(xp, 0); N(pv, 100); N(tisanes, 3); N(renom, 0); N(pitie, 0); N(jour, 0); N(descentes, 0); N(record, 0); N(recordJour, 0); N(services, 0); N(service, 1); N(tuto, 0); N(boude, 0);
+    N(po, 0); N(niveau, 1); N(xp, 0); N(pv, 100); N(tisanes, 3); N(renom, 0); N(pitie, 0); N(jour, 0); N(descentes, 0); N(record, 0); N(recordJour, 0); N(services, 0); N(service, 1); N(tuto, 0); N(boude, 0); N(heure, RJ.lever * 60); P.heure = ((P.heure % 1440) + 1440) % 1440; MATINAUX.n = 0;
 #undef N
     a = cJSON_GetObjectItem(j, "id"); P.id = a ? (unsigned)a->valuedouble : 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "reserve")) { int i = objetDe(o->string); if (i >= 0) P.reserve[i] = o->valueint; }
@@ -125,7 +125,7 @@ static int partieCharger(void) {
 /* un nouveau jour : le donjon se renouvelle, le potager donne, la vie revient */
 static int jourVerifier(void) {
     int j = jourDonjon(); ventsDuJour(j); if (P.jour == j) return 0;
-    int avant = P.jour; P.jour = j; P.descentes = 0; P.recordJour = 0; P.service = 1; statsCalculer(); P.pv = (int)S.pvMax; if (P.tisanes < (travaux("cellier") ? 6 : 3)) P.tisanes = travaux("cellier") ? 6 : 3;
+    int avant = P.jour; P.jour = j; P.heure = RJ.lever * 60; P.descentes = 0; P.recordJour = 0; P.service = 1; statsCalculer(); P.pv = (int)S.pvMax; if (P.tisanes < (travaux("cellier") ? 6 : 3)) P.tisanes = travaux("cellier") ? 6 : 3;
     if (travaux("potager")) { int l = objetDe("legumes"), h = objetDe("herbes"); if (l >= 0) P.reserve[l] += 5; if (h >= 0) P.reserve[h] += 3; } if (NCHA) { int o = MATIN_OR, n = MATIN_N; chambresMatin(); MATIN_OR += o; MATIN_N += n; } else if (travaux("chambres-1")) P.po += 40 + P.renom * 2;      /* (un contenu d'avant les chambres) */
     LISON_OBJ = -1; if (employe("lison")) { int l[MAX_OBJ], n = 0; for (int i = 0; i < NOBJ; i++) { int m = strcmp(OBJ[i].genre, "ingredient") ? -1 : monstreDe(OBJ[i].source); if (m >= 0 && P.bete[m] && !MON[m].boss) l[n++] = i; } unsigned r = djHacher((unsigned)j ^ P.id); if (n) { LISON_OBJ = l[djEntre(&r, 0, n - 1)]; P.reserve[LISON_OBJ] += employe("lison"); } }
     return avant != 0;

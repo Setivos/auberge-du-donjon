@@ -1,5 +1,5 @@
 /* chambres.h — l'étage : les chambres à ouvrir, les clients qui y dorment, et le ménage.
-   Un service se finit : des clients servis montent dormir dans les chambres propres (chambresNuit). Au retour du donjon ou un nouveau jour :
+   Un service se finit : des clients servis montent dormir dans les chambres propres (chambresNuit). Quand le jour se lève, au retour du donjon ou un nouveau jour :
    ils paient et laissent la chambre en désordre (chambresMatin, jeu.h). Une chambre en désordre ne se loue pas : on la refait soi-même (le
    lit, le sol, le linge ; elle rapporte alors « soin » % de plus et cache parfois une trouvaille), ou Colette et Balthazar s'en chargent. */
 #pragma once
@@ -33,7 +33,7 @@ static void drapsMaillages(void) {
     { M4 M = m4id(); TX(TX_PLANCHES, 1.2f); MD(0, .62f, 0, .4f, .62f, .04f, .015f, assombrir(BOIS_C, .85f)); TX(TX_BOIS, 1.3f); MDR(0, .45f, .06f, 0, 0, 22, .5f, .06f, .025f, .012f, HX("#c89a5e")); MDR(0, .85f, .06f, 0, 0, -20, .5f, .06f, .025f, .012f, HX("#b8864e")); TX(TX_METAL, 2); MS(.28f, .62f, .1f, .04f, .04f, .04f, OR_C); M_PLANCHE = envoyerVide(c); }
 }
 static void etageHautMaillage(void) { FACETTES = .7f;
-    drapsMaillages(); for (int i = 0; i < NBLH; i++) liberer(&BLH[i].m); Constr k = {0}, *c = &k; V3 enduit = HX("#f2e2c0");
+    drapsMaillages(); VIT_OU = 1; NVIT[1] = 0; for (int i = 0; i < NBLH; i++) liberer(&BLH[i].m); Constr k = {0}, *c = &k; V3 enduit = HX("#f2e2c0");
     mParquet(c, -7.8f, ET_Z0, 7.8f, ET_Z1, HX("#c08a58")); for (int i = 0; i < 4; i++) mTapis(c, poser3(-5.4f + i * 3.4f, 0, -.1f, 0, 1), 1.6f, .55f, HX("#b83a4c"), HX("#e8c078")); mColombage(c, poser3(0, 0, -5.25f, 0, 1), 7.9f, 2.7f, enduit, 4);
     TX(TX_CREPI, .6f); BT(-7.9f, .7f, -.2f, .1f, .7f, 5.1f, enduit); BT(7.9f, .7f, -.2f, .1f, .7f, 5.1f, enduit); TX(TX_BOIS, 1.2f); for (int s = -1; s <= 1; s += 2) { M4 M = poser3(7.9f * s, 0, -.2f, 0, 1); MD(0, 1.44f, 0, .15f, .05f, 5.15f, .02f, BOIS_F); } { M4 M = poser3(0, 0, 5.0f, 0, 1); MD(0, .14f, 0, 8.05f, .14f, .1f, .03f, BOIS_F); }
     for (int i = 0; i < NCHA; i++) { float X, Z; int f, o = chambreOuverte(i); chambrePos(i, &X, &Z, &f); Chambre *h = &CHA[i]; float z0 = f ? -5.2f : ET_Z1, z1 = f ? ET_Z0 : 4.95f, pm = f ? ET_Z0 : ET_Z1, dx = porteX(i), g = X - ET_L / 2, d = X + ET_L / 2, hm = f ? .62f : .95f;
@@ -68,13 +68,13 @@ static void menageMaj(float dt) {
         if (!ici) { if (r0 >= 0) { px = porteX(r0); if (fabsf(MEN[k].x - px) > .12f) { gx = px; gz = MEN[k].z; } else { gx = px; gz = -.1f; } } else { px = porteX(r1); if (fabsf(MEN[k].x - px) > .12f) { gx = px; gz = pz; } else { gx = px; gz = gz < 0 ? ET_Z0 - .6f : ET_Z1 + .6f; } } }
         float dx = gx - MEN[k].x, dz = gz - MEN[k].z, l = hypotf(dx, dz), v = fminf(l, 2.1f * dt); if (l > .06f) { MEN[k].x += dx / l * v; MEN[k].z += dz / l * v; MEN[k].ang = angleVers(MEN[k].ang, atan2f(dx, dz), 1 - expf(-dt * 10)); MEN[k].t = 0; } else if (ici && r1 >= 0) { MEN[k].t += dt; if (MEN[k].t > 2.4f) { MEN[k].t = 0; chambreTache(r1, MEN[k].tache, 0); } } else MEN[k].ang = angleVers(MEN[k].ang, k ? .5f : -.4f, dt * 5); }
 }
-/* le service est fini : qui monte dormir ? */
+/* le service est fini : qui prend une chambre ? (ils y montent le soir : journee.h) */
 static void chambresNuit(void) {
     int t[80], n = 0, mis = 0; for (int k = 0; k < CL_N; k++) if (k != CL_CHAT) for (int i = 0; i < SV.servisT[k] && n < 80; i++) t[n++] = k; int veut = (n * CHR.clients + 99) / 100; for (int i = n - 1; i > 0; i--) { int j = rand() % (i + 1), q = t[i]; t[i] = t[j]; t[j] = q; } for (int i = 0; i < n; i++) if (t[i] == 11) { t[i] = t[0]; t[0] = 11; }
-    while (mis < veut) { int b = -1; for (int i = 0; i < NCHA; i++) if (chambreOuverte(i) && P.chEtat[i] == CH_PROPRE && (b < 0 || CHA[i].nuit > CHA[b].nuit)) b = i; if (b < 0) break; P.chEtat[b] = CH_OCCUPEE; P.chQui[b] = t[mis++]; } if (mis) message(0xd0e0ff, mis > 1 ? "%d clients montent dormir." : "%d client monte dormir.", mis); SV.dorment = mis;
+    while (mis < veut) { int b = -1; for (int i = 0; i < NCHA; i++) if (chambreOuverte(i) && P.chEtat[i] == CH_PROPRE && (b < 0 || CHA[i].nuit > CHA[b].nuit)) b = i; if (b < 0) break; P.chEtat[b] = CH_OCCUPEE; P.chQui[b] = t[mis++]; } if (mis) message(0xd0e0ff, mis > 1 ? "%d clients prennent une chambre pour la nuit." : "%d client prend une chambre pour la nuit.", mis); SV.dorment = mis; vieRecaler();
 }
 /* les gestes possibles à l'étage : 50 + i ouvrir la chambre i, 58 redescendre, 66 + 4 i + t faire la tâche t de la chambre i */
-static int CH_CHOIX = -1;
+static int CH_CHOIX = -1; static int vieAuLit(int ch);
 static void chambresAgir(int q) {
     if (q == 8) { etageDescendre(); return; } if (q < 8) { Chambre *c = &CHA[q]; if (*c->travaux && !travaux(c->travaux)) { for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, c->travaux)) message(0xffd447, "Il faut d'abord : %s (le tableau, %d or).", TRA[i].nom, TRA[i].prix); return; } if (P.renom < c->renom) { message(0xffa0a0, "Pas encore assez connus : renom %d demandé.", c->renom); return; } CH_CHOIX = q; return; }
     HAUT.ch = (q - 16) / 4; HAUT.geste = (q - 16) % 4 + 1; HAUT.t = 0; sfx_item();
@@ -87,9 +87,9 @@ static void chambresMaj(float dt, int libre) {
 }
 static void chambresDessiner(void) {
     if (SANS_DESSIN) { cameraPoser(.4f); PV_MEM = m4mul(PROJ, VUE); return; }
-    Ambiance a = ambianceAuberge(); V3 cam = cameraPoser(.4f); LAMPE = v3(H.x, 2.6f, 0); LAMPE_R = 11; LAMPE_C = v3(.3f, .22f, .12f); LAMPE_NOIR = 0; ombresPreparer(v3(CAMR.x, 0, CAMR.z), a.soleil, .4f, BLH, NBLH); LAMPE_R = 11; scene3D(VUE, PROJ, cam, &a); for (int i = 0; i < NBLH; i++) dessinerM(&BLH[i].m, m4id());
-    static Anim AD[MAX_CHA]; for (int i = 0; i < NCHA; i++) { float x, z; int f, e = P.chEtat[i]; chambrePos(i, &x, &z, &f); if (!chambreOuverte(i)) { dessinerM(&M_PLANCHE, poser3(porteX(i), 0, f ? ET_Z0 + .03f : ET_Z1, 0, 1)); continue; } M4 M = litPos(i); int fait = e != CH_SALE || (P.chFait[i] & 1); dessinerM(&M_DRAP[i][e == CH_OCCUPEE ? 2 : fait ? 0 : 1], M);
-        if (e == CH_OCCUPEE) { V3 p = m4point(M, v3(0, .4f + .03f * sinf(TEMPS * 1.6f + i) * .3f, .62f)); Etat q = ETAT0; q.mort = 1.5f; q.dort = 1; persoDessiner(&GENS_C[P.chQui[i] % CL_N], &AD[i], &q, p.x, p.y, p.z, f ? 0 : PI / 2, .92f, 1, 1, 1, NULL); }
+    Ambiance a = ambianceAuberge(); V3 cam = cameraPoser(.4f); LAMPE = v3(H.x, 2.6f, 0); LAMPE_R = 11; LAMPE_C = vmul(lumiere(4), .9f); LAMPE_NOIR = 0; ombresPreparer(v3(CAMR.x, 0, CAMR.z), a.soleil, ombreForce() - .05f, BLH, NBLH); LAMPE_R = 11; scene3D(VUE, PROJ, cam, &a); for (int i = 0; i < NBLH; i++) dessinerM(&BLH[i].m, m4id()); vitresDessiner(1); vieDessiner(1);
+    static Anim AD[MAX_CHA]; for (int i = 0; i < NCHA; i++) { float x, z; int f, e = P.chEtat[i], lit = vieAuLit(i); chambrePos(i, &x, &z, &f); if (!chambreOuverte(i)) { dessinerM(&M_PLANCHE, poser3(porteX(i), 0, f ? ET_Z0 + .03f : ET_Z1, 0, 1)); continue; } M4 M = litPos(i); int fait = e != CH_SALE || (P.chFait[i] & 1); dessinerM(&M_DRAP[i][lit ? 2 : fait ? 0 : 1], M);
+        if (lit) { V3 p = m4point(M, v3(0, .4f + .03f * sinf(TEMPS * 1.6f + i) * .3f, .62f)); Etat q = ETAT0; q.mort = 1.5f; q.dort = 1; persoDessiner(&GENS_C[P.chQui[i] % CL_N], &AD[i], &q, p.x, p.y, p.z, f ? 0 : PI / 2, .92f, 1, 1, 1, NULL); }
         if (e == CH_SALE) for (int t = 1; t < 3; t++) if (!(P.chFait[i] >> t & 1)) { float tx, tz; tachePos(i, t, &tx, &tz); dessinerM(&M_SALE[t - 1], poser3(tx, .012f, tz, i * 1.3f, 1)); } }
     static const char *QUI[2] = {"colette", "balthazar"}; for (int k = 0; k < 2; k++) if (employe(QUI[k])) { Etat e = faire(MEN[k].ch >= 0 && MEN[k].t > 0 ? (MEN[k].tache == 0 ? GS_SECOUER : k ? GS_BALAYER : GS_EPOUSSETER) : MEN[k].ch < 0 && fmodf(TEMPS + k * 3, 9) < 5 ? (k ? GS_BALAYER : GS_EPOUSSETER) : 0); dessinerOmbre(v3(MEN[k].x, 0, MEN[k].z), .33f); persoDessiner(&GENS_E[EP_COLETTE + k], &MEN[k].an, &e, MEN[k].x, 0, MEN[k].z, MEN[k].ang, 1, 1, 1, 1, NULL); }
     dessinerOmbre(v3(H.x, 0, H.z), .42f); Etat e = ETAT0; if (HAUT.geste) e.geste = HAUT.geste == 1 ? GS_SECOUER : HAUT.geste == 2 ? GS_BALAYER : GS_LAVER; herosDessiner(0, v3(H.x, 0, H.z), H.ang, &e, 1, 1, 1, 1, NULL); particulesDessiner(); PV_MEM = m4mul(PROJ, VUE);

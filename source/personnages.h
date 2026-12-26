@@ -9,7 +9,7 @@ typedef struct { Mesh m, loin; V3 piv[B_N]; } Perso;      /* loin : le même en 
 static int PERSO_LOIN;
 enum { GS_RIEN, GS_REMUER, GS_MARTEAU, GS_ARROSER, GS_COUDRE, GS_SECOUER, GS_LAVER, GS_BALAYER, GS_SALUER, GS_APPELER, GS_EPOUSSETER, GS_JOUER, GS_BOIRE };
 typedef struct { int pret, geste; float der, t, ph, v, cour, assis, porte, mange, gw, gt, tourne, ang, x, z, mv[2], ms[2]; V3 r[B_N], dep; float arme; M4 os[B_N]; } Anim;
-typedef struct { int assis, porte, mange, geste, combo, style; float coup, roule, mort, touche, siege; int tient, dort; } Etat;      /* coup, roule : 0 à 1, −1 : non ; style : 0 trancher, 1 abattre, 2 piquer, 3 lancer ; tient : une arme en main */
+typedef struct { int assis, porte, mange, geste, combo, style; float coup, roule, mort, touche, siege; int tient, dort, somme; } Etat;      /* coup, roule : 0 à 1, −1 : non ; style : 0 trancher, 1 abattre, 2 piquer, 3 lancer ; tient : une arme en main ; somme : il pique du nez, assis */
 static const Etat ETAT0 = {0, 0, 0, 0, 0, 0, -1, -1, 0, 0, .45f, 0};
 static float doux(float a, float b, float x) { float t = clampf((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
@@ -222,6 +222,7 @@ static void persoPoser(const Perso *p, Anim *q, const Etat *e, float x, float z,
     /* assis */
     if (q->assis > .002f) { float a = q->assis; dep.y = lerpf(0, e->siege - .345f, a); for (int k = 0; k < 2; k++) { float g = k ? -1 : 1; r[B_CUI + k] = vlerp(r[B_CUI + k], v3(-1.42f, g * .14f, g * .05f), a); r[B_TIB + k] = vlerp(r[B_TIB + k], v3(1.3f + .12f * sinf(t * 2.1f + k * 2), 0, 0), a); r[B_PIED + k] = vlerp(r[B_PIED + k], v3(.1f, 0, 0), a); r[B_BRAS + k] = vlerp(r[B_BRAS + k], v3(-.62f, -g * .15f, g * .16f), a); r[B_AVB + k] = vlerp(r[B_AVB + k], v3(-.85f, -g * .45f, 0), a); } r[B_TORSE].x += .08f * a; }
     if (q->mange > .002f) { float a = q->mange, u = .5f + .5f * sinf(t * 5.2f); u = u * u * (3 - 2 * u); r[B_BRAS + 1] = vlerp(r[B_BRAS + 1], v3(-.75f - .3f * u, .25f, -.12f - .12f * u), a); r[B_AVB + 1] = vlerp(r[B_AVB + 1], v3(-.65f - 1.35f * u, .35f, 0), a); r[B_TETE].x += (.2f - .12f * u) * a; r[B_TORSE].x += .1f * (1 - u) * a; }
+    if (e->somme) { r[B_TETE] = v3(.52f + .05f * sinf(t * 1.3f), .1f, .22f); r[B_TORSE].x += .2f + .02f * sinf(t * 1.3f); for (int k = 0; k < 2; k++) { float g = k ? -1 : 1; r[B_BRAS + k] = v3(-.85f, -g * .3f, g * .12f); r[B_AVB + k] = v3(-1.15f, -g * .8f, 0); } }
     if (q->porte > .002f) for (int k = 0; k < 2; k++) { float g = k ? -1 : 1; if (e->porte == 1 && !k) continue; r[B_BRAS + k] = vlerp(r[B_BRAS + k], v3(-.72f, 0, g * .22f), q->porte); r[B_AVB + k] = vlerp(r[B_AVB + k], v3(-.95f + .03f * s * m, 0, 0), q->porte); r[B_MAIN + k] = vlerp(r[B_MAIN + k], v3(.1f, 0, 0), q->porte); }
     if (q->gw > .002f) gesteBras(q->geste, q->gt, q->gw, r);
     float net = 30;      /* à quelle vitesse on rejoint la pose */
@@ -236,7 +237,7 @@ static void persoPoser(const Perso *p, Anim *q, const Etat *e, float x, float z,
     /* les étoffes suivent les jambes ; les mèches et les plumets ont du retard (un ressort) */
     float cu0 = r[B_CUI].x, cu1 = r[B_CUI + 1].x; r[B_PANAV] = v3(fminf(fminf(cu0, cu1), 0) * (.92f - .27f * q->assis), 0, 0); r[B_PANAR] = v3(q->assis > .5f ? 0 : fmaxf(fmaxf(cu0, cu1), 0) * .7f + .16f * cr + .03f * res * repos, 0, 0);
     float acc = dt > 1e-4f ? clampf((q->v - av) / dt, -30, 30) : 0, but[2] = {-.012f * acc - .1f * cr + .07f * sinf(q->ph * 2) * m, -.03f * q->tourne + .05f * bal}; for (int i = 0; i < 2; i++) { q->mv[i] += ((but[i] - q->ms[i]) * 130 - q->mv[i] * 9) * dt; q->ms[i] = clampf(q->ms[i] + q->mv[i] * dt, -.5f, .5f); } r[B_MECHE] = v3(q->ms[0], 0, q->ms[1]);
-    float cl = fmodf(t * .9f + 1.7f, 3.4f), oeil = e->mort > .3f ? .08f : cl < .13f ? .1f + .9f * fabsf(cl / .065f - 1) : e->touche > 0 ? .35f : 1;
+    float cl = fmodf(t * .9f + 1.7f, 3.4f), oeil = e->mort > .3f || e->somme ? .08f : cl < .13f ? .1f + .9f * fabsf(cl / .065f - 1) : e->touche > 0 ? .35f : 1;
     float k = q->pret == 1 ? 1 : 1 - expf(-dt * net); q->pret = 2; for (int i = 0; i < B_N; i++) q->r[i] = vlerp(q->r[i], r[i], k); q->dep = vlerp(q->dep, dep, k); q->arme = lerpf(q->arme, arme, k);
     /* la chaîne des os, puis le pied le plus bas posé par terre */
     for (int i = 0; i < B_N; i++) { V3 v = q->r[i], o = p->piv[i]; M4 a = m4mul(m4trans(o), m4mul(m4rotY(v.y), m4mul(m4rotX(v.x), m4rotZ(v.z)))); if (i == B_YEUX) a = m4mul(a, m4echelle(v3(1, oeil, 1))); if (i == B_TORSE) a = m4mul(a, m4echelle(v3(1 + .008f * res, 1, 1 + .014f * res))); if (e->dort && (i == B_MAIN || i == B_MAIN + 1 || i == B_CUI || i == B_CUI + 1 || i == B_PANAV || i == B_PANAR)) a = m4mul(a, m4echelle(v3(.001f, .001f, .001f)));      /* au lit, les mains, ce qu'elles tiennent et les jupes sont sous la couette */
