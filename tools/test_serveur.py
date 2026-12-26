@@ -62,7 +62,16 @@ try:
     ok(json.load(open(T + '/chambre/partie-avant.json', encoding='utf-8'))['po'] == 900, 'la partie écartée est gardée dans partie-avant.json')
     jouer('partage', 'chambre', AUBERGE_GESTE='or910', AUBERGE_NAS='http://127.0.0.1:9'); jouer('partage', 'salon', AUBERGE_GESTE='or860'); ok('po 910' in jouer('partage', 'chambre', AUBERGE_GESTE='garder'), 'un conflit : la chambre garde la sienne')
     ok('po 910' in jouer('partage', 'salon', AUBERGE_GESTE='voir'), 'et le salon la reçoit')
-    l = json.loads(req('/api/parties', {})[1]); ok(len(l) == 1 and l[0]['po'] == 910 and l[0]['consoles'] == 2 and 'jetons' not in l[0], "l'admin voit la partie, sans ses jetons")
+    # les chambres passent d'une console à l'autre, et une console au contenu plus ancien ne les efface pas
+    etat = lambda x: (re.search(r'chambres[ ,].*', x) or [''])[0]; e = etat(jouer('partage', 'salon', AUBERGE_GESTE='chambres'))
+    ok('sous-bois:1:1:6' in e and 'miel:0:2' in e and 'menage 2 0, colette 3' in e, 'le salon a des chambres achetées, occupées et à refaire : ' + e)
+    ok(etat(jouer('partage', 'chambre', AUBERGE_GESTE='voir')) == e, "la chambre retrouve l'étage à l'identique")
+    neuf = json.loads(req('/auberge.json')[1]); vieux = {k: v for k, v in neuf.items() if 'chambres' not in k}; vieux['employes'] = [x for x in neuf['employes'] if x['id'] not in ('colette', 'balthazar')]
+    ecrire = lambda d: json.dump(d, open(T + '/contenu/auberge.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    ecrire(vieux); ok('colette 0' in etat(jouer('partage', 'salon', AUBERGE_GESTE='voir')), "le salon a pris un contenu d'avant les chambres"); ok('po 905' in jouer('partage', 'salon', AUBERGE_GESTE='or905'), 'le salon joue sans les chambres')
+    p = json.load(open(T + '/donnees/parties/' + f, encoding='utf-8'))['partie']; ok(p['po'] == 905 and len(p['chambres']) == 3 and 'colette' in p['equipe'], "les chambres et Colette restent dans la partie")
+    ecrire(neuf); ok(etat(jouer('partage', 'salon', AUBERGE_GESTE='voir')) == e, "elles reviennent avec le nouveau contenu")
+    jouer('partage', 'salon', AUBERGE_GESTE='or910'); l = json.loads(req('/api/parties', {})[1]); ok(len(l) == 1 and l[0]['po'] == 910 and l[0]['consoles'] == 2 and 'jetons' not in l[0], "l'admin voit la partie, sans ses jetons")
     ok(re.fullmatch(r'\d{6}', json.loads(req('/api/parties/code', {'id': l[0]['id']})[1])['code']), "l'admin peut donner un code"); g = COOKIE; COOKIE = ''; ok(req('/api/parties', {})[0] == 401 and req('/api/parties/code', {'id': l[0]['id']})[0] == 401, "sans connexion, l'admin des parties est fermé"); COOKIE = g
     ok('inconnu' in json.loads(req('/api/partie', {'action': 'prendre', 'jeton': '../admin.x', 'version': 0})[1]), 'un faux jeton ne lit rien')
     for _ in range(12): req('/api/partie', {'action': 'rejoindre', 'code': 'faux'})

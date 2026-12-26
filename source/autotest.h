@@ -43,7 +43,9 @@ static int autotestMaj(const char *t) {
         if (!strcmp(g, "creer")) { if (k == 3) capture("80-code"); return k > 5; }
         if (!strcmp(g, "rejoindre")) { if (SAISIE.on && SAISIE.n < 6 && cd) { int c = cd[SAISIE.n] - '0'; SAISIE.sel = c ? c - 1 : 10; IN.a = 1; if (SAISIE.n == 4) capture("81-saisie"); } if (k == 14) SDL_Log("po %d, jeton %d", P.po, PAR.jeton[0] != 0); return k > 14; }
         if (k == 2 && !strncmp(g, "or", 2)) { P.po = atoi(g + 2); sauvegarder(); partageFinir(); }
+        if (k == 2 && !strcmp(g, "chambres")) { for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, "chambres-1")) P.travaux[i] = 1; for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, "colette")) P.equipe[i] = 1; P.chOuv[3] = 1; P.chEtat[3] = CH_OCCUPEE; P.chQui[3] = 6; P.chSoin[3] = 3; P.chEtat[2] = CH_SALE; P.chFait[2] = 5; P.chSoin[2] = 2; P.chSoin[0] = 3; P.menage[0] = 2; sauvegarder(); partageFinir(); }
         if (Q.on && Q.quoi == QU_CONFLIT) { static int v; if (++v == 1) capture("82-conflit"); if (v == 3) { Q.sel = strstr(g, "garder") != NULL; IN.a = 1; } }
+        if (k == 12) { char b[400] = "chambres"; for (int i = 0; i < NCHA; i++) if (chambreOuverte(i)) snprintf(b + strlen(b), sizeof b - strlen(b), " %s:%d:%d:%d:%d:%d", CHA[i].id, P.chOuv[i], P.chEtat[i], P.chQui[i], P.chFait[i], P.chSoin[i]); SDL_Log("%s, menage %d %d, colette %d", b, P.menage[0], P.menage[1], employe("colette")); }
         if (k == 12) { partageFinir(); SDL_Log("po %d, version %d, modifie %d, conflit %d", P.po, PAR.version, PAR.modifie, PAR.conflit); cJSON *x = AUTRES ? cJSON_GetObjectItem(AUTRES, "futur") : NULL; SDL_Log("futur %d", x ? x->valueint : 0); return 1; } return 0;
     }
     if (AT_I == 5) { ETAT = E_TITRE; capture("01-titre"); }

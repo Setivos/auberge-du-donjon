@@ -74,6 +74,9 @@ static void partieNouvelle(void) {
     static const char *O[] = {"mie-dure", "fromage-fondant", "gousse-pale", "legumes", "oeuf", "lait", "herbes"}; for (int k = 0; k < 7; k++) { int o = objetDe(O[k]); if (o >= 0) P.reserve[o] = 4; }
     statsCalculer(); P.pv = (int)S.pvMax;
 }
+/* une console au contenu plus ancien ne connaît pas tout (une chambre, un employé, des travaux) : elle le rend tel quel dans la partie */
+static int connu(const char *cle, const char *id) { if (!strcmp(cle, "chambres")) { for (int i = 0; i < NCHA; i++) if (!strcmp(CHA[i].id, id)) return 1; } else if (!strcmp(cle, "equipe")) { for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, id)) return 1; } else for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, id)) return 1; return 0; }
+static void inconnusGarder(cJSON *j, const char *cle) { cJSON *x, *a = cJSON_GetObjectItem(j, cle); cJSON_ArrayForEach(x, cJSON_GetObjectItem(AUTRES, cle)) { const char *id = x->valuestring ? x->valuestring : jstr(x, "id", ""); if (*id && !connu(cle, id)) cJSON_AddItemToArray(a, cJSON_Duplicate(x, 1)); } }
 /* la sauvegarde garde les identifiants, jamais les numéros : le contenu peut changer dans l'admin sans casser les parties */
 static void sauvegarder(void) {
     cJSON *j = cJSON_CreateObject(), *a; 
@@ -93,6 +96,7 @@ static void sauvegarder(void) {
     a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf");
         q = cJSON_AddObjectToObject(o, "affixes"); for (int k = 0; k < 4; k++) if (v->e.aff[k] >= 0) cJSON_AddNumberToObject(q, AFF[v->e.aff[k]].id, v->e.val[k]); q = cJSON_AddArrayToObject(o, "teintes"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(TEI[v->e.teinte[k]].id));
         for (int e = 0; e < EM_N; e++) if (P.porte[e] == i) cJSON_AddTrueToObject(o, "porte"); cJSON_AddItemToArray(a, o); }
+    if (AUTRES) { inconnusGarder(j, "travaux"); inconnusGarder(j, "equipe"); inconnusGarder(j, "chambres"); }
     if (AUTRES) for (cJSON *x = AUTRES->child; x; x = x->next) if (!cJSON_GetObjectItem(j, x->string)) cJSON_AddItemToObject(j, x->string, cJSON_Duplicate(x, 1));
     char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee("partie.json", t)) SDL_Log("sauvegarde impossible"); partageNoter(t); free(t); } cJSON_Delete(j);
 }

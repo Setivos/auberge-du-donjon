@@ -21,6 +21,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Personnages** sur un squelette de 19 os, d'après Animone 3D : grands yeux, mèches, habits, marche, course, coups, roulade, gestes de métier. Le héros, 12 clients, 10 employés, l'épicière, le marchand, le chat. Les monstres ont aussi un squelette, des textures et des yeux colorés.
 - **L'étage** : huit chambres. Trois s'ouvrent avec les travaux « L'étage », quatre s'achètent à leur porte, la suite royale a ses travaux. Après le service, des clients servis montent dormir ; ils paient au retour du donjon et laissent la chambre à refaire (lit, sol, linge). Faite à la main, elle rapporte plus et cache parfois un objet.
 - Deux **employés du ménage** : Colette (3 chambres par nuit) et Balthazar (5). On les voit travailler ; ce qui reste se finit quand la salle ouvre ou qu'on descend.
+- Partie partagée : une console dont le contenu est plus ancien garde les chambres, employés et travaux qu'elle ne connaît pas.
 - Tests `chambres` et `galerie` ; chaque capture note ses appels de dessin et ses triangles.
 
 ## Pas encore fait
