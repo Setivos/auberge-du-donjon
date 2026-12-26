@@ -458,7 +458,7 @@
    "id": "potager",
    "nom": "Le potager",
    "prix": 500,
-   "effet": "5 légumes et 3 herbes chaque matin"
+   "effet": "Un jardin à cultiver ; 5 légumes et 3 herbes chaque matin"
   },
   {
    "id": "forge",
@@ -934,5 +934,93 @@
    ],
    "motif": "fleurs"
   }
- ]
+ ],
+ "potager": {
+  "parcelles": 6,
+  "arrosage": 50,
+  "jour_debut": 6,
+  "jour_fin": 20,
+  "cultures": [
+   {
+    "objet": "legumes",
+    "forme": "racine",
+    "min": 5,
+    "max": 8,
+    "heures": 10,
+    "prix": 5,
+    "pousse": "jour",
+    "couleur": "#f08a3a"
+   },
+   {
+    "objet": "herbes",
+    "forme": "feuilles",
+    "min": 5,
+    "max": 8,
+    "heures": 8,
+    "prix": 4,
+    "pousse": "toujours",
+    "couleur": "#c8f08a"
+   },
+   {
+    "objet": "gousse-pale",
+    "forme": "bulbe",
+    "min": 3,
+    "max": 5,
+    "heures": 12,
+    "prix": 8,
+    "pousse": "nuit",
+    "couleur": "#f0e8f4"
+   },
+   {
+    "objet": "chapeau-de-bolet",
+    "forme": "champignon",
+    "min": 2,
+    "max": 4,
+    "heures": 10,
+    "prix": 15,
+    "pousse": "nuit",
+    "couleur": "#c8683a"
+   },
+   {
+    "objet": "morille",
+    "forme": "champignon",
+    "min": 2,
+    "max": 4,
+    "heures": 12,
+    "prix": 18,
+    "pousse": "nuit",
+    "couleur": "#6a4a3a"
+   },
+   {
+    "objet": "poudre-de-piment",
+    "forme": "fruits",
+    "min": 2,
+    "max": 4,
+    "heures": 18,
+    "prix": 35,
+    "pousse": "jour",
+    "couleur": "#f03a2a"
+   },
+   {
+    "objet": "the-noir",
+    "forme": "feuilles",
+    "min": 2,
+    "max": 3,
+    "heures": 14,
+    "prix": 30,
+    "pousse": "jour",
+    "couleur": "#6a4a7a"
+   },
+   {
+    "objet": "gousse-de-vanille",
+    "forme": "grimpante",
+    "min": 2,
+    "max": 3,
+    "heures": 26,
+    "prix": 45,
+    "pousse": "toujours",
+    "couleur": "#8a5a34"
+   }
+  ]
+ }
 }

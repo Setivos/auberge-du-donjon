@@ -134,6 +134,33 @@ def verifier_decor(d):
     return e
 
 
+def verifier_potager(d, ids):
+    """Le jardin derrière l'auberge (absent d'un contenu d'avant lui)."""
+    e, p = [], d.get('potager')
+    if p is None:
+        return e
+    if not isinstance(p, dict) or not isinstance(p.get('cultures'), list) or not 1 <= len(p['cultures']) <= 24:
+        return ['Potager : de une à vingt-quatre cultures.']
+    for k, a, b in (('parcelles', 1, 8), ('arrosage', 0, 300), ('jour_debut', 0, 12), ('jour_fin', 13, 24)):
+        if not nombre(p.get(k), a, b):
+            e.append(f'Potager : « {k} » va de {a} à {b}.')
+    objets = ids('objets.json', 'objets')
+    for c in p['cultures']:
+        n = c.get('objet', '?')
+        if objets and n not in objets:
+            e.append(f'Potager : l\'ingrédient « {n} » n\'existe pas.')
+        if c.get('forme') not in ('racine', 'feuilles', 'bulbe', 'champignon', 'fruits', 'grimpante') or c.get('pousse') not in ('toujours', 'jour', 'nuit'):
+            e.append(f'Potager, {n} : forme ou moment inconnu.')
+        for k, a, b in (('min', 1, 50), ('max', 1, 50), ('heures', 1, 200), ('prix', 0, 1e6)):
+            if not nombre(c.get(k), a, b) or c[k] != int(c[k]):
+                e.append(f'Potager, {n} : « {k} » doit être un entier de {a} à {b:g}.')
+        if nombre(c.get('min'), 1, 50) and nombre(c.get('max'), 1, 50) and c['min'] > c['max']:
+            e.append(f'Potager, {n} : le minimum dépasse le maximum.')
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(c.get('couleur'))):
+            e.append(f'Potager, {n} : une couleur, comme #5a8fd8.')
+    return e
+
+
 def verifier(nom, d):
     """Les erreurs d'un fichier avant de l'enregistrer : une liste de phrases, vide si tout va bien."""
     e, avant = [], lire(os.path.join(CONTENU, nom), {})
@@ -242,6 +269,7 @@ def verifier(nom, d):
                     e.append(f'Journée : « {k} » doit être un entier de 0 à {b}.')
         e += verifier_service(d, ids)
         e += verifier_decor(d)
+        e += verifier_potager(d, ids)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
         for r in d.get('recettes', []):

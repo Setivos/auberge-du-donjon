@@ -136,7 +136,7 @@ static void equipeRepas(float dt) {
     if (v && EQU.porte) { x = v->x - .5f; z = v->z + .12f; } else if (v) { EQU.chope = v->ac == AC_BOIRE; x = EQU.chope ? .68f : fourMirabelle(); z = -3.1f; }
     if (q == EP_MIRABELLE) { if (EQU.z < -3.15f && (v || fabsf(EQU.x - mx) > .1f)) { equipeMarcher(EQU.x, -3.1f, p); return; } if (!v && fabsf(EQU.x - mx) > .1f) z = -3.1f; }      /* elle sort de derrière ses fourneaux, et y rentre, sans passer dans le comptoir */
     if (!equipeMarcher(x, z, p) && !(v && EQU.porte && hypotf(x - EQU.x, z - EQU.z) < .3f)) return;
-    if (v && EQU.porte) { v->serv = R_SERVI; EQU.cl = -1; EQU.porte = 0; if (!HAUT.on) sfx_item(); } else if (v) { v->serv = R_PORTE; EQU.porte = 1; EQU.ang = PI; } else EQU.ang = angleVers(EQU.ang, q == EP_MIRABELLE ? -.35f : 0, dt * 6);
+    if (v && EQU.porte) { v->serv = R_SERVI; EQU.cl = -1; EQU.porte = 0; if (!dehors()) sfx_item(); } else if (v) { v->serv = R_PORTE; EQU.porte = 1; EQU.ang = PI; } else EQU.ang = angleVers(EQU.ang, q == EP_MIRABELLE ? -.35f : 0, dt * 6);
 }
 static void vieHaut(VieS *v, float dt) {      /* à l'étage : de l'escalier à son lit, ou l'inverse, en passant par la porte */
     int r0 = chambreA(v->x, v->z), f; float X, Z, px = porteX(v->ch); chambrePos(v->ch, &X, &Z, &f); if (v->part && v->t > 0) { v->t -= dt; return; }
@@ -150,20 +150,20 @@ static void vieMaj(float dt) {
     for (int i = 0; i < VIE_N; i++) { VieS *v = &VIE[i]; if (v->et == V_HAUT) { vieHaut(v, dt); continue; }
         if (v->et == V_DEHORS) { if (nuitDort()) v->t = fminf(v->t, 2 + v->ch); if ((v->t -= dt) <= 0) { v->et = V_SALLE; v->x = PORTE_X; v->z = PORTE_Z; v->an.pret = 0; if (nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); } continue; }
         if (v->et != V_SALLE) continue;
-        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_MANGER) { int p0 = REPAS.po; if (!repasServir(v)) { if (v->part) vieAgir(v, AC_SORTIR); else vieChoisir(v); } else if (!HAUT.on) { if (REPAS.po > p0) { nombre(v->x, 1.8f, v->z, 0xffd447, 24, "+%d", REPAS.po - p0); etincelles(v->x, 1.4f, v->z, HX("#ffd447"), 5, 1.6f); } sfx_achat(); } } if (v->la && vieAssis(v->ac)) repasCommander(v); if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
+        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_MANGER) { int p0 = REPAS.po; if (!repasServir(v)) { if (v->part) vieAgir(v, AC_SORTIR); else vieChoisir(v); } else if (!dehors()) { if (REPAS.po > p0) { nombre(v->x, 1.8f, v->z, 0xffd447, 24, "+%d", REPAS.po - p0); etincelles(v->x, 1.4f, v->z, HX("#ffd447"), 5, 1.6f); } sfx_achat(); } } if (v->la && vieAssis(v->ac)) repasCommander(v); if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
         v->ang = angleVers(v->ang, v->ga, 1 - expf(-dt * 8)); if (v->serv || (v->t -= dt) > 0) continue; v->n++;
         if (v->part || (v->ch < 0 && (v->n >= 3 || passants() > passantsVoulus()))) vieAgir(v, AC_SORTIR); else if (v->ch >= 0 && nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); }
 }
 /* coule : l'horloge tourne (ni menu, ni question, ni bilan) */
 static int vieQuelquun(void); static void matinDire(void);
 static void journeeMaj(float dt, int coule) {
-    FONDU = fmaxf(0, FONDU - dt * 1.3f); vieMaj(dt); if (!coule) return; HEURE_F += dt * 60 / RJ.secondes; while (HEURE_F >= 1) { HEURE_F -= 1; P.heure = (P.heure + 1) % 1440;
+    FONDU = fmaxf(0, FONDU - dt * 1.3f); vieMaj(dt); if (!coule) return; HEURE_F += dt * 60 / RJ.secondes; while (HEURE_F >= 1) { HEURE_F -= 1; potagerAvancer(1); P.heure = (P.heure + 1) % 1440;
         if (P.heure == RJ.lever * 60) { chambresMatin(); vieLever(); message(0xffd7a0, "Le jour se lève."); matinDire(); sauvegarder(); } else if (P.heure == RJ.coucher * 60) message(0xb8c4ff, vieQuelquun() ? "La nuit tombe : les clients montent se coucher." : "La nuit tombe."); }
 }
 /* on attend, ou l'on dort, jusqu'à cette heure-là (en minutes) */
 static void tempsPasser(int but) {
     int d = (but - P.heure + 1440) % 1440, m = (RJ.lever * 60 - P.heure + 1440) % 1440; if (!d) return; if (!m) m = 1440; if (d >= 120 || m <= d) menageFinir(); if (m <= d) { chambresMatin(); if (d - m >= 30) MATINAUX.n = 0; if (d - m >= 120) menageFinir(); }
-    P.heure = but; HEURE_F = 0; FONDU = 1; HAUT.geste = 0; vieRecaler(); matinDire(); sauvegarder();
+    potagerAvancer((but - P.heure + 1440) % 1440); P.heure = but; HEURE_F = 0; FONDU = 1; HAUT.geste = JAR.geste = 0; vieRecaler(); matinDire(); sauvegarder();
 }
 static int vieQuelquun(void) { for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) return 1; return 0; }
 static const char *vieDire(const VieS *v) {

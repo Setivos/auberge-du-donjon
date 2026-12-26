@@ -7,7 +7,9 @@
 #define ET_Z1 1.f
 #define ET_L 3.9f
 static struct { int on, geste, ch; float t; } HAUT;
-static void hautFermer(void) { HAUT.on = HAUT.geste = 0; }
+static struct { int on, geste, lit, dern, page; float t; } JAR = {0, 0, 0, -1, 0, 0};      /* le jardin derrière l'auberge (potager.h) */
+static void hautFermer(void) { HAUT.on = HAUT.geste = JAR.on = JAR.geste = 0; }
+static int dehors(void) { return HAUT.on || JAR.on; }      /* le joueur n'est pas dans la salle */
 static struct { float x, z, ang, t; int ch, tache; Anim an; } MEN[2] = {{-3, .1f, 0, 0, -1, 0}, {3, -.3f, 0, 0, -1, 0}};
 static Bloc BLH[40]; static int NBLH; static Mesh M_DRAP[MAX_CHA][3], M_SALE[2], M_PLANCHE; static int DRAPS_PRETS;
 static const char *TACHE[3] = {"Refaire le lit", "Balayer", "Ramasser le linge"};

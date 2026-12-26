@@ -29,6 +29,7 @@
 #include "service.h"         /* les clients, leurs goûts, la cuisine */
 #include "chambres.h"
 #include "journee.h"         /* l'heure, la lumière, la vie des clients */
+#include "potager.h"         /* le jardin derrière l'auberge */
 #include "menus.h"
 #include "partage.h"         /* la partie partagée par le NAS */
 #include "galerie.h"
@@ -58,7 +59,7 @@ static void imageJeu(float dt) {
     if (ETAT == E_TITRE) { H.x = 0; H.z = 1; journeeMaj(dt, 0); aubergeMaj(dt, 0, 0); aubergeDessiner(0); }
     else if (ETAT == E_AUBERGE) {
         int tuto = P.tuto < 6 && libre && !SV.on; if (LIEU_ICI >= 100 && libre && !tuto && !SV.on) { lieuOuvrir(LIEU_ICI - 100); IN.a = IN.tap = 0; a = 0; } else if (libre && !tuto && !SV.on) { if (menu) { menuOuvrir(PG_EQUIP); IN.menu = 0; } else if (IN.y) { attendreDemander(); IN.y = 0; } else if (a && LIEU_ICI >= 0) { lieuOuvrir(LIEU_ICI); IN.a = 0; IN.tap = 0; a = 0; } }
-        if (!BILAN.on && !SV.fini) journeeMaj(dt, libre && !MN.on && !Q.on && !tuto); PERSO_LOIN = 1; if (HAUT.on) { chambresMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else chambresDessiner(); } else { aubergeMaj(dt, libre && !MN.on && !tuto, a && SV.on); aubergeDessiner(MN.on); } PERSO_LOIN = 0;
+        if (!BILAN.on && !SV.fini) journeeMaj(dt, libre && !MN.on && !Q.on && !tuto); PERSO_LOIN = 1; if (HAUT.on) { chambresMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else chambresDessiner(); } else if (JAR.on) { potagerMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else potagerDessiner(); } else { aubergeMaj(dt, libre && !MN.on && !tuto, a && SV.on); aubergeDessiner(MN.on); } PERSO_LOIN = 0;
     } else {
         if (libre) { presCalculer(); int tenu = DGT.att || AUTOTEST ? DGT.att : btTenu(touches[ACT_OK]) || SDL_GetKeyboardState(NULL)[SDL_SCANCODE_J] || SDL_GetKeyboardState(NULL)[SDL_SCANCODE_SPACE]; if (H.mort > 1.8f) remonter(1); else { if (a && (PRES_E || PRES_O >= 0) && agirPres()) { a = 0; tenu = 0; IN.a = IN.tap = 0; } if (PRES_E || PRES_O >= 0) tenu = 0; if (IN.b) rouler(); if (IN.y) boireTisane(); if (menu && ETAT == E_DESCENTE && !Q.on) { question(QU_REMONTER, "Une pause au milieu des monstres"); option("Continuer"); option("Abandonner (la moitié du sac se perd)"); option("Voir l'équipement, le sac, le bestiaire"); IN.menu = 0; } else if (ETAT == E_DESCENTE) descenteMaj(dt, a || tenu); } }
         if (ETAT == E_DESCENTE) { descenteDessiner(); PV_MEM = m4mul(PROJ, VUE); } else aubergeDessiner(0);

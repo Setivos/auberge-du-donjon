@@ -13,6 +13,7 @@ static struct {
     unsigned char chOuv[MAX_CHA], chEtat[MAX_CHA], chQui[MAX_CHA], chFait[MAX_CHA], chSoin[MAX_CHA]; int menage[2];      /* les chambres : achetée, CH_…, qui y dort, tâches faites (3 bits), tâches faites par le joueur ; menage : chambres que Colette et Balthazar peuvent encore refaire */
     int cliServis[12], cliCoeurs[12], habitue;                        /* les clients : servis, cœurs (un plat aimé, servi à temps) ; habitue : le plat de l'habitué (−1 : pas encore choisi) */
     unsigned char decor[MAX_DEC]; int decorMis[DE_N];                 /* le décor acheté ; celui qui est posé, par sorte (−1 : celui d'origine) */
+    int potObj[MAX_POT], potPousse[MAX_POT], potEau[MAX_POT], recoltes;      /* le potager : ce qui pousse (numéro + 1, 0 : rien), en centièmes de minute, arrosé */
     unsigned id; int tuto, heure;                                     /* heure : celle de l'auberge, en minutes (0 à 1439) */
 } P;
 static int JOUR_FORCE;
@@ -36,7 +37,15 @@ static int chambresOuvertes(void) { int n = 0; for (int i = 0; i < NCHA; i++) n 
 static int nuitPrix(int i) { return CHA[i].nuit * (100 + (P.chSoin[i] >= 3 ? CHR.soin : 0) + decorEffet(DF_NUIT)) / 100; }      /* ce que paie un client pour sa nuit */
 static int MATIN_OR, MATIN_N; static struct { int n, type[MAX_CHA]; } MATINAUX;      /* MATINAUX : ceux qui viennent de payer et descendent déjeuner (journee.h) */
 /* le matin : les clients paient et s'en vont ; l'équipe du ménage est reposée */
-static void chambresMatin(void) { P.heure = RJ.lever * 60; MATIN_OR = MATIN_N = 0; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { if (MATINAUX.n < MAX_CHA) MATINAUX.type[MATINAUX.n++] = P.chQui[i] % 12; MATIN_N++; MATIN_OR += nuitPrix(i); P.chEtat[i] = CH_SALE; P.chFait[i] = P.chSoin[i] = 0; } P.po += MATIN_OR; P.menage[0] = employe("colette"); P.menage[1] = employe("balthazar"); }
+/* le potager pousse avec l'horloge : minute par minute, plus vite s'il est arrosé, et chaque culture à son heure. L'eau sèche au lever, puis Lison repasse. */
+static int cultureDe(int obj) { for (int i = 0; i < NCUL; i++) if (CUL[i].objet == obj) return i; return -1; }
+static int potCulture(int i) { return P.potObj[i] > 0 ? cultureDe(P.potObj[i] - 1) : -1; }
+static int cultureOuverte(int c) { Objet *o = &OBJ[CUL[c].objet]; int m = monstreDe(o->source); return m < 0 || P.bete[m] > 0; }
+static int potPas(int c, int h, int eau) { int jour = h >= POT.jour0 * 60 && h < POT.jour1 * 60; return CUL[c].quand == 1 && !jour ? 0 : CUL[c].quand == 2 && jour ? 0 : 100 + (eau ? POT.eau : 0); }
+static void potagerAvancer(int minutes) {
+    int h = P.heure; for (int m = 0; m < minutes; m++) { for (int i = 0; i < POT.parcelles; i++) { int c = potCulture(i); if (c >= 0 && P.potPousse[i] < CUL[c].heures * 6000) P.potPousse[i] += potPas(c, h, P.potEau[i]); } h = (h + 1) % 1440; if (h == RJ.lever * 60) for (int i = 0; i < POT.parcelles; i++) P.potEau[i] = employe("lison") && P.potObj[i]; }
+}
+static void chambresMatin(void) { potagerAvancer((RJ.lever * 60 - P.heure + 1440) % 1440); P.heure = RJ.lever * 60; MATIN_OR = MATIN_N = 0; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { if (MATINAUX.n < MAX_CHA) MATINAUX.type[MATINAUX.n++] = P.chQui[i] % 12; MATIN_N++; MATIN_OR += nuitPrix(i); P.chEtat[i] = CH_SALE; P.chFait[i] = P.chSoin[i] = 0; } P.po += MATIN_OR; P.menage[0] = employe("colette"); P.menage[1] = employe("balthazar"); }
 static int panoplieMax(void) { int n = employe("fanette"); return n ? (n < 2 ? 2 : n > 3 ? 3 : n) : 3; }      /* combien de pièces pour une panoplie complète */
 static int LISON_OBJ = -1;
 
@@ -101,6 +110,9 @@ static void sauvegarder(void) {
     a = cJSON_AddArrayToObject(j, "chambres"); for (int i = 0; i < NCHA; i++) if (P.chOuv[i] || P.chEtat[i] || P.chSoin[i]) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "id", CHA[i].id); if (P.chOuv[i]) cJSON_AddTrueToObject(o, "ouverte"); cJSON_AddStringToObject(o, "etat", CH_ID[P.chEtat[i]]); if (P.chEtat[i] == CH_OCCUPEE) cJSON_AddStringToObject(o, "client", CLIENT_ID[P.chQui[i] % 12]); cJSON_AddNumberToObject(o, "fait", P.chFait[i]); cJSON_AddNumberToObject(o, "soin", P.chSoin[i]); cJSON_AddItemToArray(a, o); }
     a = cJSON_AddArrayToObject(j, "decor"); for (int i = 0; i < NDEC; i++) if (P.decor[i]) cJSON_AddItemToArray(a, cJSON_CreateString(DEC[i].id));
     a = cJSON_AddObjectToObject(j, "decorMis"); for (int s = 0; s < DE_N; s++) { const char *q = P.decorMis[s] >= 0 ? DEC[P.decorMis[s]].id : jstr(cJSON_GetObjectItem(AUTRES, "decorMis"), DE_ID[s], ""); if (*q) cJSON_AddStringToObject(a, DE_ID[s], q); }      /* (un modèle que cette console ne connaît pas reste posé chez l'autre) */
+    a = cJSON_AddArrayToObject(j, "potager"); for (int i = 0; i < MAX_POT; i++) { const cJSON *av = cJSON_GetArrayItem(cJSON_GetObjectItem(AUTRES, "potager"), i); const char *q = jstr(av, "objet", ""); if (P.potObj[i] <= 0 && *q && objetDe(q) < 0) { cJSON_AddItemToArray(a, cJSON_Duplicate(av, 1)); continue; }      /* (une plante d'un contenu plus récent) */
+        cJSON *k = cJSON_CreateObject(); if (P.potObj[i] > 0) { cJSON_AddStringToObject(k, "objet", OBJ[P.potObj[i] - 1].id); cJSON_AddNumberToObject(k, "pousse", P.potPousse[i]); cJSON_AddNumberToObject(k, "eau", P.potEau[i]); } cJSON_AddItemToArray(a, k); }
+    cJSON_AddNumberToObject(j, "recoltes", P.recoltes);
     a = cJSON_AddArrayToObject(j, "menage"); for (int k = 0; k < 2; k++) cJSON_AddItemToArray(a, cJSON_CreateNumber(P.menage[k]));
     a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf");
         q = cJSON_AddObjectToObject(o, "affixes"); for (int k = 0; k < 4; k++) if (v->e.aff[k] >= 0) cJSON_AddNumberToObject(q, AFF[v->e.aff[k]].id, v->e.val[k]); q = cJSON_AddArrayToObject(o, "teintes"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(TEI[v->e.teinte[k]].id));
@@ -123,6 +135,7 @@ static int partieCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "carte")) { int i = recetteDe(o->valuestring); if (i >= 0) P.carte[i] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "travaux")) for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, o->valuestring)) P.travaux[i] = 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) for (int i = 0; i < NDEC; i++) if (!strcmp(DEC[i].id, o->valuestring ? o->valuestring : "")) P.decor[i] = 1;
+    P.recoltes = (int)jnum(j, "recoltes", 0); for (int i = 0; i < MAX_POT; i++) { const cJSON *k = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "potager"), i); P.potObj[i] = objetDe(jstr(k, "objet", "")) + 1; if (P.potObj[i]) { P.potPousse[i] = (int)jnum(k, "pousse", 0); if (P.potPousse[i] < 0) P.potPousse[i] = 0; P.potEau[i] = jnum(k, "eau", 0) > 0; } }
     for (int s = 0; s < DE_N; s++) { const char *q = jstr(cJSON_GetObjectItem(j, "decorMis"), DE_ID[s], "?"); P.decorMis[s] = -1; for (int i = 0; i < NDEC; i++) if (DEC[i].sorte == s && !strcmp(DEC[i].id, q)) P.decorMis[s] = i; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, o->valuestring)) P.equipe[i] = 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "chambres")) for (int i = 0; i < NCHA; i++) if (!strcmp(CHA[i].id, jstr(o, "id", ""))) { P.chOuv[i] = cJSON_IsTrue(cJSON_GetObjectItem(o, "ouverte")); for (int k = 0; k < 3; k++) if (!strcmp(CH_ID[k], jstr(o, "etat", ""))) P.chEtat[i] = k; for (int k = 0; k < 12; k++) if (!strcmp(CLIENT_ID[k], jstr(o, "client", ""))) P.chQui[i] = k; P.chFait[i] = (int)jnum(o, "fait", 0) & 7; P.chSoin[i] = (int)jnum(o, "soin", 0) & 3; }
@@ -136,7 +149,7 @@ static int partieCharger(void) {
 /* un nouveau jour : le donjon se renouvelle, le potager donne, la vie revient */
 static int jourVerifier(void) {
     int j = jourDonjon(); ventsDuJour(j); if (P.jour == j) return 0;
-    int avant = P.jour; P.jour = j; P.heure = RJ.lever * 60; P.descentes = 0; P.recordJour = 0; P.service = 1; statsCalculer(); P.pv = (int)S.pvMax; if (P.tisanes < (travaux("cellier") ? 6 : 3)) P.tisanes = travaux("cellier") ? 6 : 3;
+    int avant = P.jour; P.jour = j; potagerAvancer(1440); P.heure = RJ.lever * 60; P.descentes = 0; P.recordJour = 0; P.service = 1; statsCalculer(); P.pv = (int)S.pvMax; if (P.tisanes < (travaux("cellier") ? 6 : 3)) P.tisanes = travaux("cellier") ? 6 : 3;
     if (travaux("potager")) { int l = objetDe("legumes"), h = objetDe("herbes"); if (l >= 0) P.reserve[l] += 5; if (h >= 0) P.reserve[h] += 3; } if (NCHA) { int o = MATIN_OR, n = MATIN_N; chambresMatin(); MATIN_OR += o; MATIN_N += n; } else if (travaux("chambres-1")) P.po += 40 + P.renom * 2;      /* (un contenu d'avant les chambres) */
     LISON_OBJ = -1; if (employe("lison")) { int l[MAX_OBJ], n = 0; for (int i = 0; i < NOBJ; i++) { int m = strcmp(OBJ[i].genre, "ingredient") ? -1 : monstreDe(OBJ[i].source); if (m >= 0 && P.bete[m] && !MON[m].boss) l[n++] = i; } unsigned r = djHacher((unsigned)j ^ P.id); if (n) { LISON_OBJ = l[djEntre(&r, 0, n - 1)]; P.reserve[LISON_OBJ] += employe("lison"); } }
     return avant != 0;
