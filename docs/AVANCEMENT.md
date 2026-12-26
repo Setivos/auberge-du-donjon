@@ -61,6 +61,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Les monstres alliés** : le monstre timide servi trois fois devient un ami ; on l'invite depuis le bestiaire et il se bat pendant le premier étage.
 - **Les fêtes** : Noël (15 décembre au 5 janvier), Halloween (20 octobre au 2 novembre), l'été (21 juin au 31 août). Un décor, un plat, des invités qui paient mieux, le jardin sous la neige à Noël.
 - **Le défi du jour** : page « Défi », le classement de la première descente entre les consoles reliées au même NAS. Il faut mettre à jour `serveur.py` et `admin.html` sur le NAS.
+- Combat : un gardien n'appelle plus de renforts sans fin (six au plus), un tir touche aussi le monstre collé au héros, et un monstre vidé par les épines meurt. Vu avec le robot sur 40 descentes de graines différentes (`AUBERGE_GRAINE`).
 - Tout se règle dans l'admin ; un NAS d'avant ce lot est complété par le jeu. Tests `decor`, `potager`, `epices`, `allies`, `fetes`, `classement`.
 
 ## Pas encore fait

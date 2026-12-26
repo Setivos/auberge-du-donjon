@@ -75,7 +75,7 @@ static void imageJeu(float dt) {
 }
 int main(int argc, char **argv) {
     (void)argc; (void)argv; platInit(); const char *test = getenv("AUBERGE_TEST"); AUTOTEST = test && *test; int partage = AUTOTEST && (!strcmp(test, "partage") || getenv("AUBERGE_GESTE")); { const char *j = getenv("AUBERGE_JOUR"); if (j) JOUR_FORCE = atoi(j); }
-    if (AUTOTEST) HASARDS = !strcmp(test, "economie"); if (AUTOTEST && !partage) { srand(42); char p[600]; snprintf(p, sizeof p, "%spartie.json", DATA_DIR); remove(p); } else srand((unsigned)time(NULL));
+    if (AUTOTEST) HASARDS = !strcmp(test, "economie"); if (AUTOTEST && !partage) { { const char *g = getenv("AUBERGE_GRAINE"); srand(g ? (unsigned)atoi(g) : 42); } char p[600]; snprintf(p, sizeof p, "%spartie.json", DATA_DIR); remove(p); } else srand((unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight"); SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0"); SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0"); SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
 #ifdef __ANDROID__
     TACTILE = 1; UI_GRAND = 1;
