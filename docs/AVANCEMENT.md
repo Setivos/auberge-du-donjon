@@ -42,6 +42,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 ## Fait (lot 7)
 - **Les repas hors du service** se servent vraiment : le plat (selon les goûts et l'heure) sort du garde-manger, son prix entre dans la bourse, et l'étiquette du client dit ce qu'il mange. Sans plat pour lui, il fait autre chose. Retirer un plat de la carte le met à l'abri.
 - Tant que la salle n'a pas servi, **dix plats restent gardés** pour le service. Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
+- **L'équipe travaille aussi hors du service** : Mirabelle cuisine les commandes une à une (pas quand elle boude), Octave remplit les chopes, Gaspard apporte ; sans lui, c'est Mirabelle. Le client paie en s'asseyant et attend son plat. Sans équipe, il est servi tout de suite. Cela n'ajoute pas d'or.
 - Mesuré sur 12 parties de trois soirées : 10,4 achats contre 10,8, donc pas d'or facile. Test `journee`.
 
 ## Pas encore fait

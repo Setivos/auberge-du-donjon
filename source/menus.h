@@ -176,6 +176,7 @@ static void horlogeDessiner(void) {
 }
 /* ce que fait chacun, au-dessus de ceux qui passent près de vous */
 static void vieEtiquettes(void) {
+    if (!HAUT.on && EQU.cuit >= 0) { float x, y; if (VERS(fourMirabelle(), 1.75f, -4.1f, &x, &y)) jauge(x - X_(32), y, X_(64), X_(11), fminf(1, EQU.t / EQU.d), 0xe08a2a); }
     float sx, sy, bd = HAUT.on ? 3 : 1.9f; VieS *q = NULL; for (int i = 0; i < VIE_N; i++) { VieS *v = &VIE[i]; if (v->et != (HAUT.on ? V_HAUT : V_SALLE) || !vieDire(v)) continue; float d = hypotf(v->x - H.x, v->z - H.z); if (d < bd) { bd = d; q = v; } if (v->ac == AC_SIESTE && v->la && !HAUT.on && VERS(v->x + .15f, 1.55f + .12f * sinf(TEMPS * 1.5f), v->z, &sx, &sy)) texteC("z z z", sx, sy, X_(17), C4(0xe8ecff, .9f)); }
     if (q && VERS(q->x, 2.0f, q->z, &sx, &sy)) etiquette(sx, sy - X_(16), CLI[q->type % (NCLI ? NCLI : 1)].nom, vieDire(q), 0, -1);
 }
