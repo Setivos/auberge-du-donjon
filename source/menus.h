@@ -5,7 +5,8 @@ static const char *PG_NOM[PG_N] = {"Équipement", "Teintures", "Réserve", "Cuis
 enum { E_TITRE, E_AUBERGE, E_DESCENTE }; static int ETAT;
 static struct { int on, page, sel, haut, em, zone; float defil; } MN;
 static struct { int on, sel, n, quoi; char titre[120]; char op[6][90]; } Q;       /* une question : quoi dit qui l'a posée */
-enum { QU_ESCALIER = 1, QU_MARCHAND, QU_MARMITE, QU_FIN, QU_REMONTER, QU_NOUVELLE };
+enum { QU_ESCALIER = 1, QU_MARCHAND, QU_MARMITE, QU_FIN, QU_REMONTER, QU_NOUVELLE, QU_PARTAGE, QU_CODE, QU_CONFLIT };
+static void partageRepondre(int q, int c); static void partageQuitter(int dire);      /* partage.h */
 static struct { int on, mort, or0, obj, perdus, tues, etage; char rec[3][48]; int nrec; } BILAN;
 static int MARCH_OBJ[3], MARCH_PRIX[5]; static Equip MARCH_E; static int MARCH_ETAGE, MARCH_JOUR, MARCH_DESC, MARCH_VU[5], MARMITE_FAITE;
 #define ENCRE 0x3a2a20
@@ -103,10 +104,11 @@ static void repondre(int c) {
     if (q == QU_FIN && c == 0) remonter(0); if (q == QU_REMONTER && c == 1) remonter(1);
     if (q == QU_MARCHAND) { if (c < 3 && !MARCH_VU[c] && payer(MARCH_PRIX[c] * 3)) { P.sac[MARCH_OBJ[c]] += 3; MARCH_VU[c] = 1; } if (c == 3 && !MARCH_VU[3] && payer(MARCH_PRIX[3])) { invAjouter(MARCH_E); MARCH_VU[3] = 1; } if (c == 4) { int t = strstr(Q.op[4], "Teinture") != NULL; if (payer(t ? 120 : 30)) { if (t) { for (int i = 0; i < NTEI; i++) if (!P.teinte[i] && !strcmp(TEI[i].obt, "marchand")) { P.teinte[i] = 1; break; } } else P.tisanes++; } } }
     if (q == QU_MARMITE && c < Q.n - 1) { int k = -1; for (int r = 0; r < NREC; r++) if (P.recette[r] && recettePossible(r, P.sac) > 0 && ++k == c) { for (int i = 0; i < REC[r].n; i++) P.sac[REC[r].ing[i]] -= REC[r].qte[i]; P.plat = r; statsCalculer(); soigner(S.pvMax * .5f); MARMITE_FAITE = 1; sfx_heal(); message(0x9cf08a, "%s : mangé sur le pouce !", REC[r].nom); break; } }
-    if (q == QU_NOUVELLE && c == 1) { partieNouvelle(); jourVerifier(); ETAT = E_AUBERGE; aubergeEntrer(); herosRefaire(); sauvegarder(); }
+    if (q == QU_PARTAGE || q == QU_CODE || q == QU_CONFLIT) partageRepondre(q, c);
+    if (q == QU_NOUVELLE && c == 1) { partageQuitter(0); partieNouvelle(); jourVerifier(); ETAT = E_AUBERGE; aubergeEntrer(); herosRefaire(); sauvegarder(); }
 }
 static void questionDessiner(void) {
-    float w = X_(620), h = X_(76 + 54 * Q.n), x = (ECR_L - w) / 2, y = (ECR_H - h) / 2; if (IN.haut) Q.sel = (Q.sel + Q.n - 1) % Q.n, sfx_move(); if (IN.bas) Q.sel = (Q.sel + 1) % Q.n, sfx_move(); rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f)); parchemin(x, y, w, h); float ta = X_(22); while (largeurTexte(Q.titre, ta) > w - X_(40)) ta *= .95f; texteC(Q.titre, ECR_L / 2.f, y + X_(20), ta, C4(ENCRE, 1)); int r = -1; for (int i = 0; i < Q.n; i++) if (bouton(Q.op[i], x + X_(24), y + X_(60 + 54 * i), w - X_(48), X_(44), i == Q.sel ? 0xc8283c : 0xb98452, i == Q.sel)) r = i; if (IN.a) r = Q.sel; if (IN.b) { Q.on = 0; sfx_back(); return; } if (r >= 0) { sfx_ok(); repondre(r); } }
+    float w = X_(620), h = X_(76 + 54 * Q.n), x = (ECR_L - w) / 2, y = (ECR_H - h) / 2; if (IN.haut) Q.sel = (Q.sel + Q.n - 1) % Q.n, sfx_move(); if (IN.bas) Q.sel = (Q.sel + 1) % Q.n, sfx_move(); rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f)); parchemin(x, y, w, h); float ta = X_(22); while (largeurTexte(Q.titre, ta) > w - X_(40)) ta *= .95f; texteC(Q.titre, ECR_L / 2.f, y + X_(20), ta, C4(ENCRE, 1)); int r = -1; for (int i = 0; i < Q.n; i++) if (bouton(Q.op[i], x + X_(24), y + X_(60 + 54 * i), w - X_(48), X_(44), i == Q.sel ? 0xc8283c : 0xb98452, i == Q.sel)) r = i; if (IN.a) r = Q.sel; if (IN.b && Q.quoi != QU_CONFLIT) { Q.on = 0; sfx_back(); return; } if (r >= 0) { sfx_ok(); repondre(r); } }
 static void bilanDessiner(void) {
     float w = X_(600), h = X_(400), x = (ECR_L - w) / 2, y = (ECR_H - h) / 2; char b[160]; rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f)); parchemin(x, y, w, h); int sv = SV.fini; texteC(sv ? "Le service est terminé" : BILAN.mort ? "Ramené par le monte-charge…" : "Retour à l'auberge !", ECR_L / 2.f, y + X_(24), X_(32), C4(!sv && BILAN.mort ? 0xb83a2a : 0x8a4a1c, 1)); float yy = y + X_(84);
 #define L(...) snprintf(b, sizeof b, __VA_ARGS__), texte(b, x + X_(44), yy, X_(21), C4(ENCRE, 1)), yy += X_(32)

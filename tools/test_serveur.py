@@ -1,5 +1,5 @@
 """Le serveur et le jeu ensemble, sur une copie du contenu : mot de passe, refus des erreurs, enregistrement du butin, puis la console qui le prend."""
-import json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp(prefix='auberge-'); PORT = 8931; U = f'http://127.0.0.1:{PORT}'; ERR = 0; COOKIE = ''
 shutil.copytree(R + '/contenu', T + '/contenu')
@@ -16,10 +16,10 @@ def req(p, d=None, **h):
         return r.status, r.read()
     except urllib.error.HTTPError as e:
         return e.code, e.read()
-def jouer():
-    env = {**os.environ, 'AUBERGE_NAS': U, 'AUBERGE_DATA': T + '/console', 'AUBERGE_CAPTURES': T, 'AUBERGE_TEST': 'nas', 'SDL_AUDIODRIVER': 'dummy', 'AUBERGE_LISSAGE': '0'}
+def jouer(test='nas', console='console', **plus):
+    env = {**os.environ, 'AUBERGE_NAS': U, 'AUBERGE_DATA': T + '/' + console, 'AUBERGE_CAPTURES': os.environ.get('AUBERGE_CAPTURES', T), 'AUBERGE_TEST': test, **plus, 'SDL_AUDIODRIVER': 'dummy', 'AUBERGE_LISSAGE': '0'}
     c = ['./build-pc/auberge'] if os.environ.get('DISPLAY') else ['xvfb-run', '-a', './build-pc/auberge']
-    return subprocess.run(c, cwd=R, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60).stdout
+    return subprocess.run(c, cwd=R, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60, encoding='utf-8').stdout
 try:
     for _ in range(50):
         try: req('/api/etat'); break
@@ -44,6 +44,26 @@ try:
     ok(req('/api/contenu/butin.json', b, **{'X-Version': 'vieux'})[0] == 409, "deux onglets ne s'écrasent pas")
     ok(len(os.listdir(T + '/donnees/sauvegardes')) == 1, "l'ancienne version est gardée")
     j = jouer(); ok('butin mie-dure 33' in j, 'au lancement suivant, la console a la nouvelle chance de butin'); ok('1 fichier(s) téléchargé(s)' in j, "elle n'a téléchargé que ce fichier")
+    # la partie partagée : deux consoles, puis un conflit
+    j = jouer('partage', 'salon', AUBERGE_GESTE='creer'); m = re.search(r'code (\d{6})', j); ok(m, 'le salon partage sa partie et reçoit un code'); code = m[1] if m else '000000'
+    ok('jeton 0' in jouer('partage', 'chambre', AUBERGE_GESTE='rejoindre', AUBERGE_CODE='999999' if code != '999999' else '111111'), 'un mauvais code ne donne rien')
+    ok('po 777, jeton 1' in jouer('partage', 'chambre', AUBERGE_GESTE='rejoindre', AUBERGE_CODE=code), 'la chambre rejoint la partie avec le code')
+    ok('jeton 0' in jouer('partage', 'grenier', AUBERGE_GESTE='rejoindre', AUBERGE_CODE=code), 'un code ne sert qu\'une fois')
+    ok('po 800, version 2, modifie 0' in jouer('partage', 'chambre', AUBERGE_GESTE='or800'), 'la chambre joue et envoie')
+    ok('po 800, version 2' in jouer('partage', 'salon', AUBERGE_GESTE='voir'), 'le salon retrouve la partie de la chambre')
+    f = [x for x in os.listdir(T + '/donnees/parties') if x.endswith('.json')][0]; g = json.load(open(T + '/donnees/parties/' + f, encoding='utf-8')); g['partie']['futur'] = 5; g['version'] += 1; json.dump(g, open(T + '/donnees/parties/' + f, 'w', encoding='utf-8'))
+    ok('futur 5' in jouer('partage', 'salon', AUBERGE_GESTE='or810') and json.load(open(T + '/donnees/parties/' + f, encoding='utf-8'))['partie'].get('futur') == 5, "ce qu'une version plus récente a ajouté n'est pas perdu")
+    jouer('partage', 'chambre', AUBERGE_GESTE='voir')
+    ok('modifie 1' in jouer('partage', 'chambre', AUBERGE_GESTE='or900', AUBERGE_NAS='http://127.0.0.1:9'), 'NAS éteint : la chambre joue quand même')
+    jouer('partage', 'salon', AUBERGE_GESTE='or850'); ok('po 850' in jouer('partage', 'chambre', AUBERGE_GESTE='voir'), "un conflit : la chambre prend l'autre partie")
+    ok(json.load(open(T + '/chambre/partie-avant.json', encoding='utf-8'))['po'] == 900, 'la partie écartée est gardée dans partie-avant.json')
+    jouer('partage', 'chambre', AUBERGE_GESTE='or910', AUBERGE_NAS='http://127.0.0.1:9'); jouer('partage', 'salon', AUBERGE_GESTE='or860'); ok('po 910' in jouer('partage', 'chambre', AUBERGE_GESTE='garder'), 'un conflit : la chambre garde la sienne')
+    ok('po 910' in jouer('partage', 'salon', AUBERGE_GESTE='voir'), 'et le salon la reçoit')
+    l = json.loads(req('/api/parties', {})[1]); ok(len(l) == 1 and l[0]['po'] == 910 and l[0]['consoles'] == 2 and 'jetons' not in l[0], "l'admin voit la partie, sans ses jetons")
+    ok(re.fullmatch(r'\d{6}', json.loads(req('/api/parties/code', {'id': l[0]['id']})[1])['code']), "l'admin peut donner un code"); g = COOKIE; COOKIE = ''; ok(req('/api/parties', {})[0] == 401 and req('/api/parties/code', {'id': l[0]['id']})[0] == 401, "sans connexion, l'admin des parties est fermé"); COOKIE = g
+    ok('inconnu' in json.loads(req('/api/partie', {'action': 'prendre', 'jeton': '../admin.x', 'version': 0})[1]), 'un faux jeton ne lit rien')
+    for _ in range(12): req('/api/partie', {'action': 'rejoindre', 'code': 'faux'})
+    ok('essais' in json.loads(req('/api/partie', {'action': 'rejoindre', 'code': 'faux'})[1])['erreur'], 'les codes ne se devinent pas à la chaîne')
     S.terminate(); S.wait(); ok('butin mie-dure 33' in jouer(), 'NAS éteint : elle joue avec sa copie')
 finally:
     S.kill(); shutil.rmtree(T, ignore_errors=True)

@@ -21,6 +21,7 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/donjon.h` | Le générateur d'étages, sans rien du moteur |
 | `source/donnees.h` | Lit `contenu/`, tire l'équipement et le butin |
 | `source/nas.h` | Prend sur le NAS ce qui a changé ; sans lui, on joue avec la copie |
+| `source/partage.h` | La partie partagée par le NAS : envoi, code, conflit |
 | `source/jeu.h` | La partie, les statistiques (`st("effet")` additionne équipement, affixes, panoplies, plat), la sauvegarde |
 | `source/modeles.h`, `monde.h`, `combat.h` | Modèles 3D, étage et caméra, monstres et coups |
 | `source/auberge.h`, `menus.h` | La salle et le service ; tout ce qui est en 2D |

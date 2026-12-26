@@ -13,6 +13,8 @@ static struct {
     unsigned id; int tuto;
 } P;
 static int JOUR_FORCE;
+static cJSON *AUTRES;                       /* ce que la partie contient et que cette version ne connaît pas (partie partagée avec une console plus récente) : rendu tel quel */
+static void partageNoter(const char *t);     /* partage.h */
 /* le jour du donjon : AAAAMMJJ, il change à RG.heure (5 h) */
 static int jourDonjon(void) { if (JOUR_FORCE) return JOUR_FORCE; time_t t = time(NULL) - RG.heure * 3600; struct tm *l = localtime(&t); return (l->tm_year + 1900) * 10000 + (l->tm_mon + 1) * 100 + l->tm_mday; }
 static int VENTS[4], NVENTS;
@@ -56,6 +58,7 @@ static int teinteGagner(const char *obt) { int n = 0; for (int i = 0; i < NTEI; 
 static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0; k < REC[r].n; k++) { int q = stock[REC[r].ing[k]] / REC[r].qte[k]; if (q < n) n = q; } return n; }
 
 static void partieNouvelle(void) {
+    cJSON_Delete(AUTRES); AUTRES = NULL;
     memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = -1; P.service = 1; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
     static const char *D[] = {"couteau-d-office", "toque-de-commis", "tablier-de-commis", "sabots-de-cuisine", "rouleau-a-patisserie"};
     for (int k = 0; k < 5; k++) { int p = pieceDe(D[k]); if (p < 0) continue; Equip e; memset(&e, 0, sizeof e); e.piece = p; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[p].teinte[m]; int i = invAjouter(e); P.inv[i].neuf = 0; if (k < 4) P.porte[PIE[p].em] = i; }
@@ -80,7 +83,8 @@ static void sauvegarder(void) {
     a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf");
         q = cJSON_AddObjectToObject(o, "affixes"); for (int k = 0; k < 4; k++) if (v->e.aff[k] >= 0) cJSON_AddNumberToObject(q, AFF[v->e.aff[k]].id, v->e.val[k]); q = cJSON_AddArrayToObject(o, "teintes"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(TEI[v->e.teinte[k]].id));
         for (int e = 0; e < EM_N; e++) if (P.porte[e] == i) cJSON_AddTrueToObject(o, "porte"); cJSON_AddItemToArray(a, o); }
-    char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee("partie.json", t)) SDL_Log("sauvegarde impossible"); free(t); } cJSON_Delete(j);
+    if (AUTRES) for (cJSON *x = AUTRES->child; x; x = x->next) if (!cJSON_GetObjectItem(j, x->string)) cJSON_AddItemToObject(j, x->string, cJSON_Duplicate(x, 1));
+    char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee("partie.json", t)) SDL_Log("sauvegarde impossible"); partageNoter(t); free(t); } cJSON_Delete(j);
 }
 static int partieCharger(void) {
     char *t = lireDonnee("partie.json"); cJSON *j = t ? cJSON_Parse(t) : NULL, *a, *o; free(t); if (!j) return 0;
@@ -99,7 +103,8 @@ static int partieCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipement")) { int p = pieceDe(jstr(o, "id", "")); if (p < 0 || P.ninv >= MAX_INV) continue; InvE v; memset(&v, 0, sizeof v); v.e.piece = p; v.e.rarete = rareteDe(jstr(o, "rarete", "")); v.plus = (int)jnum(o, "plus", 0); v.neuf = cJSON_IsTrue(cJSON_GetObjectItem(o, "neuf")); int k = 0; for (int m = 0; m < 4; m++) v.e.aff[m] = -1;
         cJSON *q; cJSON_ArrayForEach(q, cJSON_GetObjectItem(o, "affixes")) { int af = affixeDe(q->string); if (af >= 0 && k < 4) { v.e.aff[k] = af; v.e.val[k++] = q->valueint; } } for (int m = 0; m < 3; m++) { int te = teinteDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(o, "teintes"), m))); v.e.teinte[m] = te >= 0 ? te : PIE[p].teinte[m]; }
         if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte"))) P.porte[PIE[p].em] = P.ninv; P.inv[P.ninv++] = v; }
-    cJSON_Delete(j); teinteGagner("départ"); statsCalculer(); if (P.pv < 1) P.pv = (int)S.pvMax; return 1;
+    cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira");      /* (les seules clés connues qui peuvent manquer) */
+    teinteGagner("départ"); statsCalculer(); if (P.pv < 1) P.pv = (int)S.pvMax; return 1;
 }
 /* un nouveau jour : le donjon se renouvelle, le potager donne, la vie revient */
 static int jourVerifier(void) {

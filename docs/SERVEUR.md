@@ -6,6 +6,12 @@
 4. Dire aux consoles où est le NAS : variable GitHub `NAS_ADRESSE` (Settings → Secrets and variables → Actions → Variables), puis recompiler ; ou un fichier `serveur.txt` avec l'adresse, dans `sdmc:/switch/auberge-du-donjon/` sur Switch.
 
 Les consoles prennent les changements **au lancement**. NAS éteint : elles jouent avec leur copie. Chaque enregistrement garde l'ancien fichier dans `donnees/sauvegardes/` (40 par fichier). Mot de passe oublié : effacer `donnees/admin.json` et relancer.
+
+## La partie partagée
+Première console : écran titre → « Partie partagée » → partager ; un code à six chiffres s'affiche (dix minutes, une seule fois). Autre console : même menu, taper le code. L'admin → « Parties » donne aussi un code, par exemple si la première console est perdue.
+Les parties sont dans `donnees/parties/` (60 au plus) ; une copie par jour est gardée sept jours dans `donnees/parties/avant/`. Le NAS ne garde que l'empreinte des jetons des consoles.
+Il faut le `serveur.py` et l'`admin.html` de cette version : remplacer les deux fichiers sur le NAS, sans toucher à `contenu/` ni à `donnees/`, puis relancer le projet.
+
 Depuis Internet, passer par un reverse proxy en https.
 
 **Clé Android** : sans le secret `CLE_ANDROID` (un keystore en base64, alias `androiddebugkey`, mots de passe `android`), chaque APK a une clé d'essai différente : il faut désinstaller l'ancienne version, et la partie s'efface. Le secret est défini depuis le 26/12/2026 ; l'original est gardé par Steve, hors du dépôt. Ne pas le remplacer : les mises à jour ne s'installeraient plus.

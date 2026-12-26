@@ -18,6 +18,8 @@ DONNEES = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.join(ICI
 ADMIN, CODE = os.path.join(DONNEES, 'admin.json'), os.path.join(DONNEES, 'code-installation.txt')
 VERROU, SESSIONS, ESSAIS = threading.Lock(), {}, []
 EMPREINTES = {}
+CODES, ESSAIS_CODE = {}, []      # les codes pour rejoindre une partie : code -> (partie, fin)
+PARTIES_MAX, PARTIE_MAX = 60, 400_000
 TYPES = {'.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.ttf': 'font/ttf', '.png': 'image/png', '.ogg': 'audio/ogg'}
 COUPS = {'tranchant', 'contondant', 'perforant', 'feu', 'glace', 'foudre', 'eau', 'ombre', 'nature', 'neutre'}
 
@@ -154,6 +156,91 @@ def verifier(nom, d):
     return e[:12]
 
 
+def partie_fichier(i):
+    return os.path.join(DONNEES, 'parties', i + '.json')
+
+
+def empreinte(t):
+    return hashlib.sha256(t.encode()).hexdigest()
+
+
+def partie_ecrire(i, d, avant=None):
+    """Enregistre une partie ; la première version remplacée de chaque jour est gardée (7 jours), et toute version écartée par un joueur aussi."""
+    if avant:
+        dos = os.path.join(DONNEES, 'parties', 'avant')
+        c = os.path.join(dos, f"{i}-{time.strftime('%Y%m%d')}.json")
+        if not os.path.exists(c):
+            ecrire(c, json.dumps(avant, ensure_ascii=False))
+            for x in sorted(x for x in os.listdir(dos) if re.fullmatch(i + r'-\d{8}\.json', x))[:-7]:
+                os.remove(os.path.join(dos, x))
+    d['quand'] = int(time.time())
+    ecrire(partie_fichier(i), json.dumps(d, ensure_ascii=False))
+
+
+def code_nouveau(i):
+    for c in [c for c, (p, fin) in CODES.items() if fin < time.time() or p == i]:
+        del CODES[c]
+    while True:
+        c = f'{secrets.randbelow(10**6):06d}'
+        if c not in CODES:
+            CODES[c] = (i, time.time() + 600)
+            return c
+
+
+def partie_api(d):
+    """La partie partagée. Répond toujours 200 : le jeu ne lit que les réponses réussies ; « erreur » est une phrase pour le joueur."""
+    a, jeton, neuve = d.get('action'), str(d.get('jeton', '')), d.get('partie')
+    if a in ('creer', 'poser') and (not isinstance(neuve, dict) or not isinstance(neuve.get('reserve'), dict) or len(json.dumps(neuve)) > PARTIE_MAX):
+        return {'erreur': 'Cette partie est illisible.'}
+    if a == 'creer':
+        os.makedirs(os.path.join(DONNEES, 'parties'), exist_ok=True)
+        if sum(x.endswith('.json') for x in os.listdir(os.path.join(DONNEES, 'parties'))) >= PARTIES_MAX:
+            return {'erreur': 'Le NAS garde déjà trop de parties.'}
+        i, s = secrets.token_hex(8), secrets.token_urlsafe(24)
+        partie_ecrire(i, {'version': 1, 'jetons': [empreinte(s)], 'partie': neuve})
+        return {'ok': True, 'jeton': f'{i}.{s}', 'version': 1}
+    if a == 'rejoindre':
+        ESSAIS_CODE[:] = [t for t in ESSAIS_CODE if t > time.time() - 300]
+        if len(ESSAIS_CODE) >= 12:
+            return {'erreur': "Trop d'essais : attendez cinq minutes."}
+        i, fin = CODES.pop(str(d.get('code', '')), ('', 0))
+        g = lire(partie_fichier(i)) if i and fin > time.time() else None
+        if not g:
+            ESSAIS_CODE.append(time.time())
+            return {'erreur': "Ce code n'est pas le bon, ou il a expiré."}
+        s = secrets.token_urlsafe(24)
+        g['jetons'] = (g['jetons'] + [empreinte(s)])[-12:]
+        ecrire(partie_fichier(i), json.dumps(g, ensure_ascii=False))
+        return {'ok': True, 'jeton': f'{i}.{s}', 'version': g['version'], 'partie': g['partie']}
+    i, _, s = jeton.partition('.')
+    g = lire(partie_fichier(i)) if re.fullmatch(r'[0-9a-f]{16}', i) else None
+    if not g or not any(hmac.compare_digest(empreinte(s), x) for x in g['jetons']):
+        return {'erreur': 'Le NAS ne connaît plus cette partie.', 'inconnu': True}
+    if a == 'code':
+        return {'ok': True, 'code': code_nouveau(i)}
+    if a == 'quitter':
+        g['jetons'].remove(empreinte(s))
+        ecrire(partie_fichier(i), json.dumps(g, ensure_ascii=False))
+        return {'ok': True}
+    if a == 'prendre':
+        return {'ok': True, 'version': g['version']} if d.get('version') == g['version'] else {'ok': True, 'version': g['version'], 'partie': g['partie']}
+    if a == 'poser':
+        if d.get('version') != g['version']:
+            return {'conflit': True, 'version': g['version'], 'partie': g['partie']}
+        partie_ecrire(i, {**g, 'version': g['version'] + 1, 'partie': neuve}, g)
+        return {'ok': True, 'version': g['version'] + 1}
+    return {'erreur': 'Demande inconnue.'}
+
+
+def parties_liste():
+    dos, l = os.path.join(DONNEES, 'parties'), []
+    for x in os.listdir(dos) if os.path.isdir(dos) else []:
+        g = lire(os.path.join(dos, x)) if x.endswith('.json') else None
+        if g:
+            l.append({'id': x[:-5], 'quand': g.get('quand', 0), 'consoles': len(g['jetons']), **{k: g['partie'].get(k, 0) for k in ('niveau', 'po', 'renom', 'record')}})
+    return sorted(l, key=lambda p: -p['quand'])
+
+
 class Page(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
 
@@ -218,8 +305,19 @@ class Page(BaseHTTPRequestHandler):
         p = unquote(urlparse(self.path).path)
         if p == '/api/connexion':
             return self.connexion(d if isinstance(d, dict) else {})
+        if p == '/api/partie':
+            with VERROU:
+                return self.rendre(200, partie_api(d if isinstance(d, dict) else {}))
         if not self.connecte():
             return self.rendre(401, {'erreur': 'Il faut se connecter.'})
+        if p == '/api/parties':
+            return self.rendre(200, parties_liste())
+        if p == '/api/parties/code':
+            i = str(d.get('id', '')) if isinstance(d, dict) else ''
+            with VERROU:
+                if not re.fullmatch(r'[0-9a-f]{16}', i) or not os.path.exists(partie_fichier(i)):
+                    return self.rendre(404, {'erreur': "Cette partie n'existe plus."})
+                return self.rendre(200, {'code': code_nouveau(i)})
         m = re.fullmatch(r'/api/contenu/([a-z-]+\.json)', p)
         if m and os.path.isfile(os.path.join(CONTENU, m[1])):
             with VERROU:

@@ -8,10 +8,13 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Une **attaque à lui pour chaque gardien**, annoncée au sol.
 - Tests `employes` et `gardiens`.
 
+## Fait (lot 3)
+- La **partie partagée** par le NAS : écran titre → « Partie partagée », un code à six chiffres pour chaque autre console. Chaque sauvegarde part vers le NAS ; au lancement, la console prend la plus récente. Si deux consoles ont avancé chacune de leur côté, le jeu demande laquelle garder. NAS éteint : on joue sur la console, et ça repart au retour du NAS. L'admin liste les parties et peut donner un code.
+
 ## Pas encore fait
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
 - **Équilibre** réglé par des robots seulement. À revoir avec de vrais joueurs : or des premières descentes, prix des travaux et des employés, attaques des gardiens.
-- La partie reste **sur la console** : pas de compte ni de partie partagée par le NAS.
+- La partie partagée n'a été essayée qu'entre deux copies du jeu sur PC, pas entre une vraie Switch et un téléphone.
 - Musiques et bruitages : ceux du synthétiseur d'Animone.
 
 ## Idées pour la suite
@@ -28,4 +31,5 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - La salle ouvre une fois par descente : chaque moitié du jeu nourrit l'autre, sans répétition.
 - Le donjon du jour est commun, les échos sont personnels : on se compare et on peut rejouer autant qu'on veut.
 - Un employé se paie une seule fois, sans salaire. Gaspard attend la fin de « Parfait » pour prendre un plat : le joueur garde l'avantage.
+- La partie partagée se joue sur une console à la fois ; rien n'est fusionné, on choisit une des deux.
 - Le contenu est aussi dans le jeu : il se joue sans NAS.

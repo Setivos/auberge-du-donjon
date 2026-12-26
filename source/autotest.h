@@ -16,7 +16,17 @@ static void robot(void) { SANS_DESSIN = !AT_CAP[0];
     if (c && chemin((int)(c->x / CASE), (int)(c->z / CASE), &x, &z)) { } else { int o = -1; float od = 1e9f; for (int i = 0; i < D.no; i++) if (!COFFRE[i] && D.o[i].genre < DO_COFFRE_SECRET) { float d = hypotf(D.o[i].x * CASE + 1 - H.x, D.o[i].y * CASE + 1 - H.z); float x1, z1; if (o < 0 && chemin(D.o[i].x, D.o[i].y, &x1, &z1)) { od = d; o = i; } } if (o >= 0 && od < 1.4f) { IN.a = 1; return; } int g = bossVivant(); if (g >= 0 && o < 0) { if (!chemin((int)(BET[g].x / CASE), (int)(BET[g].z / CASE), &x, &z)) return; } else if (PRES_E && o < 0) { IN.a = 1; return; } else if (!(o >= 0 && chemin(D.o[o].x, D.o[o].y, &x, &z)) && !chemin(D.sx, D.sy, &x, &z)) return; } float l = hypotf(x, z); if (l > .05f) { IN.mx = x / l; IN.my = z / l; } if (PRES_E) IN.a = 1; }
 static void robotEquiper(void) { for (int e = 0; e < EM_N; e++) for (int i = 0; i < P.ninv; i++) if (PIE[P.inv[i].e.piece].em == e && (P.porte[e] < 0 || (PIE[P.inv[i].e.piece].atq + PIE[P.inv[i].e.piece].def) * puissance(&P.inv[i]) > (PIE[porteE(e)->e.piece].atq + PIE[porteE(e)->e.piece].def) * puissance(porteE(e)))) P.porte[e] = i; statsCalculer(); herosRefaire(); }
 static int autotestMaj(const char *t) {
-    AT_I++; if (AT_I == 5) { ETAT = E_TITRE; capture("01-titre"); }
+    AT_I++;
+    if (!strcmp(t, "partage")) {       /* une console qui partage sa partie, geste par geste (AUBERGE_GESTE) : tools/test_serveur.py */
+        const char *g = getenv("AUBERGE_GESTE"), *cd = getenv("AUBERGE_CODE"); static int k; k++; if (!g) return 1;
+        if (k == 1) { if (!strcmp(g, "creer")) { partieNouvelle(); P.tuto = 6; P.po = 777; PARTIE_LA = 1; if (partageCreer()) codeMontrer(); SDL_Log("code %.3s%s", Q.titre + 7, Q.titre + 11); return 0; } if (!strcmp(g, "rejoindre")) { SAISIE.on = 1; SAISIE.n = 0; } else { ETAT = E_AUBERGE; aubergeEntrer(); } }
+        if (!strcmp(g, "creer")) { if (k == 3) capture("80-code"); return k > 5; }
+        if (!strcmp(g, "rejoindre")) { if (SAISIE.on && SAISIE.n < 6 && cd) { int c = cd[SAISIE.n] - '0'; SAISIE.sel = c ? c - 1 : 10; IN.a = 1; if (SAISIE.n == 4) capture("81-saisie"); } if (k == 14) SDL_Log("po %d, jeton %d", P.po, PAR.jeton[0] != 0); return k > 14; }
+        if (k == 2 && !strncmp(g, "or", 2)) { P.po = atoi(g + 2); sauvegarder(); partageFinir(); }
+        if (Q.on && Q.quoi == QU_CONFLIT) { static int v; if (++v == 1) capture("82-conflit"); if (v == 3) { Q.sel = strstr(g, "garder") != NULL; IN.a = 1; } }
+        if (k == 12) { partageFinir(); SDL_Log("po %d, version %d, modifie %d, conflit %d", P.po, PAR.version, PAR.modifie, PAR.conflit); cJSON *x = AUTRES ? cJSON_GetObjectItem(AUTRES, "futur") : NULL; SDL_Log("futur %d", x ? x->valueint : 0); return 1; } return 0;
+    }
+    if (AT_I == 5) { ETAT = E_TITRE; capture("01-titre"); }
     if (AT_I == 8) { Q.quoi = QU_NOUVELLE; Q.n = 2; repondre(1); verifier(P.ninv == 5 && P.porte[EM_ARME] >= 0, "une nouvelle partie commence équipée"); if (strcmp(t, "base")) P.tuto = 6; } if (AT_I == 20) capture("02-auberge"); if (AT_I < 25) return 0;
     if (!strcmp(t, "base")) {
         static int pas; if (P.tuto < 6) { IN.a = 1; return 0; } if (pas == 0) { pas = AT_I; } int k = AT_I - pas; const int T0 = PG_N * 8 + 6;
