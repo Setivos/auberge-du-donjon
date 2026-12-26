@@ -25,14 +25,14 @@ static void butinLacher(const Butin *b, float x, float z) { if (b->po) { orGagne
 static unsigned RBUT = 1;
 static void soigner(float v) { float a = P.pv; P.pv = (int)clampf(P.pv + v, 0, S.pvMax); if (P.pv - a >= 1) nombre(H.x, 1.7f, H.z, 0x7be06a, 22, "+%d", (int)(P.pv - a)); }
 static void beteMeurt(int i, int coup) {
-    Bete b = BET[i]; MonstreT *m = &MON[b.t]; etincelles(b.x, .6f, b.z, m->c1, 14, 3); etincelles(b.x, .6f, b.z, v3(1, 1, 1), 5, 2); sfx_faint(); TUES++;
+    Bete b = BET[i]; MonstreT *m = &MON[b.t]; etincelles(b.x, .6f, b.z, m->c1, 14, 3); etincelles(b.x, .6f, b.z, v3(1, 1, 1), 5, 2); sfx_vaincu(); TUES++;
     if (m->id[0] && !b.petit) {
         static const float MB[4] = {1, 3, 2, 1.5f}; float bi = st("viande") + st("viande%") + st("legumes%") + (vent("fringale") ? 25 : 0), br = st("rare") + st("chance-butin%");
         Butin bu = butinTirer(tableDe(m->butin), &RBUT, coup, ETAGE, MB[b.var & 3], bi, br, &P.pitie); butinLacher(&bu, b.x, b.z);
         if (b.voleObj >= 0) solAjouter(b.voleObj, b.vole * 2, NULL, b.x, b.z);
         if (!P.bete[b.t]) message(0x9cf08a, "Bestiaire : %s !", m->nom); P.bete[b.t]++; P.xp += m->xp * (b.var == 1 ? 3 : 1);
         while (P.xp >= xpPour(P.niveau)) { P.xp -= xpPour(P.niveau); P.niveau++; statsCalculer(); P.pv = (int)S.pvMax; message(0xffd447, "Niveau %d ! Toute la vie revient.", P.niveau); sfx_level(); etincelles(H.x, 1, H.z, HX("#ffd447"), 24, 4); }
-        if (m->boss) { char o[60]; snprintf(o, sizeof o, "gardien:%s", m->id); int t = teinteGagner(o); snprintf(o, sizeof o, "biome:%s", m->biome); int t2 = teinteGagner(o); if (ETAGE == RG.etages) teinteGagner("donjon:25"); if (t || t2) message(0xff9ecb, "De nouvelles teintes pour l'équipement !"); message(0xffd447, "%s est vaincu !", m->nom); sfx_succes(); CAMR.secoue = .4f; setSong(SONG_VICTOIRE); }
+        if (m->boss) { char o[60]; snprintf(o, sizeof o, "gardien:%s", m->id); int t = teinteGagner(o); snprintf(o, sizeof o, "biome:%s", m->biome); int t2 = teinteGagner(o); if (ETAGE == RG.etages) teinteGagner("donjon:25"); if (t || t2) message(0xff9ecb, "De nouvelles teintes pour l'équipement !"); message(0xffd447, "%s est vaincu !", m->nom); sfx_gardien(); CAMR.secoue = .4f; musique(""); }
         int omb = 1; for (int k = 0; k < NMON; k++) if (MON[k].element == CO_OMBRE && !P.bete[k]) omb = 0; if (omb) teinteGagner("bestiaire:fantomes");
     }
     if (m->boss && !b.petit) NECL = 0; BET[i] = BET[--NBET];
@@ -44,7 +44,7 @@ static void etageEntrer(int e) {
     donjonGenerer(&D, graineEtage(P.jour, P.id, DESCENTE, e), e, &g, ch, nc, boss); RBUT = djHacher(D.graine ^ P.id ^ (AUTOTEST ? 0 : (unsigned)SDL_GetTicks()));
     for (int i = 0; i < D.nm; i++) { Bete *b = beteAjouter(D.m[i].sorte, D.m[i].x * CASE + 1, D.m[i].y * CASE + 1, D.m[i].variante, 0); if (b && MON[b->t].boss) b->ang = 0; }
     H.x = D.dx * CASE + 1; H.z = D.dy * CASE + 1; H.ang = 0; H.roule = H.coup = -1; H.flash = H.invul = H.lent = H.mort = 0; H.boucl = st("bouclier"); H.cloche = 1; CAMR.x = PLX = H.x; CAMR.z = PLZ = H.z; etageMaillage(); if (e > P.record) P.record = e; if (DESCENTE == 1 && e > P.recordJour) P.recordJour = e;
-    static const int CH[5] = {SONG_ROUTE, SONG_BOIS, SONG_ARCHIPEL, SONG_COMBAT, SONG_BRUME}; setSong(boss >= 0 ? SONG_COMBAT : CH[biomeDe(e)]);
+    musique(boss >= 0 ? "gardien" : BIO[biomeDe(e)].id);
 }
 static void descendre(int etage) { DESCENTE = ++P.descentes; TUES = BUTIN_N = OR_GAGNE = 0; memset(P.sac, 0, sizeof P.sac); statsCalculer(); P.tisanes += (int)st("tisanes"); memset(&H, 0, sizeof H); etageEntrer(etage); }
 
@@ -54,10 +54,10 @@ static int toucherHeros(float deg, int el, Bete *b) {
     if (hasard() * 100 < st("esquive")) { nombre(H.x, 1.7f, H.z, 0xffffff, 20, "Esquive"); H.invul = .4f; return 0; }
     static const char *RE[CO_N] = {0, 0, 0, 0, "feu", "glace", "foudre", 0, "ombre", 0}; float k = RG.defMoitie / (RG.defMoitie + S.def) * (1 - fminf(st("garde"), 60) / 100); if (RE[el]) { char a[24], c[24]; snprintf(a, sizeof a, "res-%s", RE[el]); snprintf(c, sizeof c, "resist-%s%%", RE[el]); k *= 1 - fminf(st(a) + st(c), 80) / 100; }
     deg = fmaxf(1, deg * k * (.9f + hasard() * .2f)); if (H.boucl > 0) { float p = fminf(H.boucl, deg); H.boucl -= p; deg -= p; nombre(H.x, 1.9f, H.z, 0x9fe4ff, 18, "Bouclier"); }
-    P.pv -= (int)ceilf(deg); if (deg >= 1) nombre(H.x, 1.7f, H.z, 0xff6a5a, 24, "-%d", (int)ceilf(deg)); H.flash = .2f; H.invul = .55f; CAMR.secoue = .22f; sfx_hit(1); etincelles(H.x, .8f, H.z, v3(1, .4f, .3f), 6, 2);
+    P.pv -= (int)ceilf(deg); if (deg >= 1) nombre(H.x, 1.7f, H.z, 0xff6a5a, 24, "-%d", (int)ceilf(deg)); H.flash = .2f; H.invul = .55f; CAMR.secoue = .22f; sfx_blesse(); etincelles(H.x, .8f, H.z, v3(1, .4f, .3f), 6, 2);
     if (b && st("epines") + st("epines%") > 0) { b->pv -= deg * (st("epines") + st("epines%")) / 100 + 1; b->flash = .1f; }
-    if (st("cloche") > 0 && H.cloche > 0 && P.pv < S.pvMax * .3f) { H.cloche = 0; for (int i = 0; i < NBET; i++) if (distH(&BET[i]) < 5) BET[i].etour = 2; nombre(H.x, 2.2f, H.z, 0xffd447, 26, "Ding !"); sfx_succes(); }
-    if (P.pv <= 0) { if (st("renaissance") > 0) { P.pv = (int)(S.pvMax / 2); P.plat = -1; statsCalculer(); message(0xffb347, "Le poulet divin vous relève !"); etincelles(H.x, 1, H.z, HX("#ffb347"), 40, 5); H.invul = 2; } else { P.pv = 0; H.mort = .01f; sfx_faint(); } }
+    if (st("cloche") > 0 && H.cloche > 0 && P.pv < S.pvMax * .3f) { H.cloche = 0; for (int i = 0; i < NBET; i++) if (distH(&BET[i]) < 5) BET[i].etour = 2; nombre(H.x, 2.2f, H.z, 0xffd447, 26, "Ding !"); sfx_cloche(); }
+    if (P.pv <= 0) { if (st("renaissance") > 0) { P.pv = (int)(S.pvMax / 2); P.plat = -1; statsCalculer(); message(0xffb347, "Le poulet divin vous relève !"); etincelles(H.x, 1, H.z, HX("#ffb347"), 40, 5); H.invul = 2; } else { P.pv = 0; H.mort = .01f; sfx_defaite(); } }
     return 1;
 }
 static void tirAjouter(float x, float z, float dx, float dz, float v, float deg, int el, int ami, V3 c, float r) { if (NTIR >= 120) return; Tir t = {x, z, .7f, dx * v, dz * v, 0, r, deg, el, ami, 0, -1, c}; TIR[NTIR++] = t; }
@@ -67,7 +67,7 @@ static void zoneAjouter(float x, float z, float r, float t, float deg, int el, i
 static int toucherBete(int i, float mult, int coup, float recul, int direct) {
     Bete *b = &BET[i]; MonstreT *m = &MON[b->t]; float dx = b->x - H.x, dz = b->z - H.z, l = hypotf(dx, dz); if (l < .01f) l = 1; dx /= l; dz /= l;
     float devant = -(sinf(b->ang) * dx + cosf(b->ang) * dz); int cache = m->cp == CP_EMBUSQUE && b->et == BE_CALME;
-    if (direct && m->cp == CP_DUELLISTE && b->pareOk && devant > .2f && b->etour <= 0 && b->gel <= 0 && !st("perce-garde")) { b->pareOk = 0; b->cool = 0; b->et = BE_CHASSE; b->phase = 0; nombre(b->x, 1.9f, b->z, 0xffffff, 20, "Paré !"); sfx_miss(); return 0; }
+    if (direct && m->cp == CP_DUELLISTE && b->pareOk && devant > .2f && b->etour <= 0 && b->gel <= 0 && !st("perce-garde")) { b->pareOk = 0; b->cool = 0; b->et = BE_CHASSE; b->phase = 0; nombre(b->x, 1.9f, b->z, 0xffffff, 20, "Paré !"); sfx_pare(); return 0; }
     float def = b->def * (1 - fminf(b->fragil, 60) / 100); float deg = S.atq * mult * RG.defMoitie / (RG.defMoitie + def) * (.92f + hasard() * .16f); unsigned c = 0xffffff; float g = 22;
     if (coup == m->faible) { deg *= RG.faible; c = 0xffe06a; g = 27; } if (cache) deg *= 1.5f; if (direct && st("dos") > 0 && devant < -.3f) { deg *= 2; c = 0xffb347; } if (m->element == CO_OMBRE) deg *= 1 + st("anti-fantome") / 100; if (m->boss) deg *= 1 + st("degats-gardien%") / 100; if (direct && H.vit > .8f) deg *= 1 + st("elan") / 100;
     if (m->cp == CP_GARDIEN && devant > .3f && b->et != BE_REPOS && b->etour <= 0 && !st("perce-garde") && direct) { deg *= .3f; c = 0xaab4c4; g = 18; }
@@ -84,21 +84,21 @@ static int toucherBete(int i, float mult, int coup, float recul, int direct) {
 static void frapper(void) {        /* le moment où le coup porte */
     int coup = S.coup; float por = (FAM[S.fam].portee + .25f) * (1 + st("portee") / 100), mult = FAM[S.fam].degats * 1.55f; int fini = H.combo % 3 == 0; if (fini) mult *= 1.4f; float sx = sinf(H.ang), sz = cosf(H.ang);
     if (st("alterne") > 0) { static const int A[3] = {CO_GLACE, CO_FEU, CO_FOUDRE}; coup = A[H.alterne++ % 3]; }
-    if (S.fam == FM_LOUCHE) { V3 c = elementC(coup); int n = fini ? 3 : 1; for (int k = 0; k < n; k++) { float a = H.ang + (k - (n - 1) / 2.f) * .22f; tirAjouter(H.x + sx * .5f, H.z + sz * .5f, sinf(a), cosf(a), 11, mult / (n > 1 ? 1.5f : 1), coup, 1, c, .24f); TIR[NTIR - 1].perce = st("perce") > 0; } sfx_throw(); return; }
-    sfx_miss(); float arc = st("tourne") > 0 ? -2 : S.fam == FM_BROCHE ? .75f - st("large") / 100 : S.fam == FM_ROULEAU ? -.1f : .2f; if (S.fam == FM_BROCHE && st("large") > 0) por += .4f; int touche = 0;
+    if (S.fam == FM_LOUCHE) { V3 c = elementC(coup); int n = fini ? 3 : 1; for (int k = 0; k < n; k++) { float a = H.ang + (k - (n - 1) / 2.f) * .22f; tirAjouter(H.x + sx * .5f, H.z + sz * .5f, sinf(a), cosf(a), 11, mult / (n > 1 ? 1.5f : 1), coup, 1, c, .24f); TIR[NTIR - 1].perce = st("perce") > 0; } sfx_louche(); return; }
+    sfx_epee(S.fam == FM_HACHOIR || S.fam == FM_POELE || S.fam == FM_ROULEAU); float arc = st("tourne") > 0 ? -2 : S.fam == FM_BROCHE ? .75f - st("large") / 100 : S.fam == FM_ROULEAU ? -.1f : .2f; if (S.fam == FM_BROCHE && st("large") > 0) por += .4f; int touche = 0;
     for (int i = NBET - 1; i >= 0; i--) { Bete *b = &BET[i]; float dx = b->x - H.x, dz = b->z - H.z, l = hypotf(dx, dz); if (l - b->r > por || b->y > 1.2f) continue; if (l > .3f && (dx * sx + dz * sz) / l < arc) continue; float bx = b->x, bz = b->z; touche++; toucherBete(i, mult, coup, fini ? 6 : 3, 1);
         if (st("onde") > 0 && fini) { for (int k = NBET - 1; k >= 0; k--) if (hypotf(BET[k].x - bx, BET[k].z - bz) < 2.4f && hypotf(BET[k].x - bx, BET[k].z - bz) > .05f) toucherBete(k, mult * st("onde") / 100, coup, 2, 0); etincelles(bx, .2f, bz, HX("#d8c8a8"), 14, 4); if (i > NBET) i = NBET; } }
     if (touche) CAMR.secoue = fmaxf(CAMR.secoue, fini ? .12f : .05f);
     if (st("renvoi") > 0) for (int i = 0; i < NTIR; i++) if (!TIR[i].ami && hypotf(TIR[i].x - H.x, TIR[i].z - H.z) < por + .5f) { TIR[i].ami = 1; TIR[i].dx *= -1.3f; TIR[i].dz *= -1.3f; TIR[i].deg = mult; }
     /* un mur fissuré, un tonneau */
-    int cx = (int)floorf((H.x + sx * 1.3f) / CASE), cz = (int)floorf((H.z + sz * 1.3f) / CASE); if (cx >= 0 && cz >= 0 && cx < DJ_N && cz < DJ_N && D.c[cz][cx] == DC_FISSURE) { D.c[cz][cx] = DC_COULOIR; etincelles(cx * CASE + 1, 1, cz * CASE + 1, HX("#9a8a78"), 30, 4); CAMR.secoue = .3f; sfx_hit(1); sfx_quete(); message(0xffd447, "Un passage secret !"); etageMaillage(); }
-    for (int i = 0; i < D.no; i++) if (D.o[i].genre == DO_TONNEAU && !COFFRE[i]) { float x = D.o[i].x * CASE + 1, z = D.o[i].y * CASE + 1, dx = x - H.x, dz = z - H.z, l = hypotf(dx, dz); if (l < por + .4f && (l < .4f || (dx * sx + dz * sz) / l > arc)) { COFFRE[i] = 1; etincelles(x, .5f, z, HX("#8a5f3c"), 14, 3); sfx_pop(); if (hasard() < .5f) { orGagner(1 + rand() % (3 + ETAGE)); sfx_achat(); } else if (hasard() < .25f) { int o = objetDe("potion"); if (o >= 0) solAjouter(o, 1, NULL, x, z); } } }
+    int cx = (int)floorf((H.x + sx * 1.3f) / CASE), cz = (int)floorf((H.z + sz * 1.3f) / CASE); if (cx >= 0 && cz >= 0 && cx < DJ_N && cz < DJ_N && D.c[cz][cx] == DC_FISSURE) { D.c[cz][cx] = DC_COULOIR; etincelles(cx * CASE + 1, 1, cz * CASE + 1, HX("#9a8a78"), 30, 4); CAMR.secoue = .3f; sfx_fracas(1); sfx_quete(); message(0xffd447, "Un passage secret !"); etageMaillage(); }
+    for (int i = 0; i < D.no; i++) if (D.o[i].genre == DO_TONNEAU && !COFFRE[i]) { float x = D.o[i].x * CASE + 1, z = D.o[i].y * CASE + 1, dx = x - H.x, dz = z - H.z, l = hypotf(dx, dz); if (l < por + .4f && (l < .4f || (dx * sx + dz * sz) / l > arc)) { COFFRE[i] = 1; etincelles(x, .5f, z, HX("#8a5f3c"), 14, 3); sfx_casse(); if (hasard() < .5f) { orGagner(1 + rand() % (3 + ETAGE)); sfx_achat(); } else if (hasard() < .25f) { int o = objetDe("potion"); if (o >= 0) solAjouter(o, 1, NULL, x, z); } } }
 }
 
 /* ---- les monstres ---- */
-static void beteTirs(Bete *b, int n, float ouv, float v) { MonstreT *m = &MON[b->t]; float a0 = atan2f(H.x - b->x, H.z - b->z); for (int k = 0; k < n; k++) { float a = n > 1 ? a0 - ouv / 2 + ouv * k / (n - (ouv < 6 ? 1 : 0)) : a0; tirAjouter(b->x, b->z, sinf(a), cosf(a), v, b->atq * .8f, m->element, 0, m->element >= CO_FEU ? elementC(m->element) : m->c2, .22f * fminf(1.4f, b->ech)); } sfx_throw(); }
+static void beteTirs(Bete *b, int n, float ouv, float v) { MonstreT *m = &MON[b->t]; float a0 = atan2f(H.x - b->x, H.z - b->z); for (int k = 0; k < n; k++) { float a = n > 1 ? a0 - ouv / 2 + ouv * k / (n - (ouv < 6 ? 1 : 0)) : a0; tirAjouter(b->x, b->z, sinf(a), cosf(a), v, b->atq * .8f, m->element, 0, m->element >= CO_FEU ? elementC(m->element) : m->c2, .22f * fminf(1.4f, b->ech)); } sfx_lance(); }
 static void beteFin(Bete *b, float repos, float cool) { b->et = BE_REPOS; b->tps = repos; b->cool = cool; b->y = 0; }
-static void onde(Bete *b, float r) { etincelles(b->x, .2f, b->z, HX("#e8d8b8"), 18, 5); CAMR.secoue = fmaxf(CAMR.secoue, .15f); if (distH(b) < r) toucherHeros(b->atq, MON[b->t].element, b); sfx_hit(1); }
+static void onde(Bete *b, float r) { etincelles(b->x, .2f, b->z, HX("#e8d8b8"), 18, 5); CAMR.secoue = fmaxf(CAMR.secoue, .15f); if (distH(b) < r) toucherHeros(b->atq, MON[b->t].element, b); sfx_fracas(.8f); }
 enum { GE_COUP, GE_FONCE, GE_SAUT, GE_TIR, GE_ONDE, GE_BOUM, GE_INVOQUE, GE_COURONNE, GE_SIGNE };
 static float gesteRayon(const Bete *b) { return (b->geste == GE_BOUM ? 2.3f : b->geste == GE_SAUT ? 1.35f : 1.9f) * fmaxf(.8f, b->ech); }
 static void eclatAjouter(float x, float z, float r, float t, const Bete *b, float k, int laisse, V3 c) { if (NECL >= 70 || mur(caseA(x, z))) return; Eclat e = {x, z, r, t, t, b->atq * k, MON[b->t].element, laisse, c}; ECLATS[NECL++] = e; }
@@ -121,7 +121,7 @@ static void beteMaj(int i, float dt) {
     float dot = (b->saigne > 0 ? S.atq * .12f : 0) + (b->brule > 0 ? b->brulD : 0) + (b->poison > 0 ? st("poison") : 0); if (b->saigne > 0) b->saigne -= dt; if (b->brule > 0) { b->brule -= dt; if (hasard() < dt * 8) etincelles(b->x, .8f * b->ech, b->z, HX("#ff7a2a"), 1, 1); } if (b->poison > 0) b->poison -= dt; if (dot > 0) { b->pv -= dot * dt; if (b->pv <= 0) { beteMeurt(i, b->brule > 0 ? CO_FEU : S.coup); return; } }
     if (b->gel > 0) { b->gel -= dt; return; } if (b->etour > 0) { b->etour -= dt; b->y = 0; if (b->et > BE_CHASSE) b->et = BE_CHASSE; return; } if (b->lent > 0) b->lent -= dt; if (b->fragil > 0) b->fragil -= dt * 3;
     float vit = b->vit * (b->lent > 0 ? .5f : 1) * dt; if (b->cool > 0) b->cool -= dt;
-    if (b->et == BE_CALME) { float vue = m->cp == CP_EMBUSQUE ? 2.6f : vent("silence") ? 2.5f : 7.5f; int meme = !b->salle || salleA(H.x, H.z) == b->salle; if (((d < vue && (meme || d < 4)) || (m->boss && b->salle && meme)) && H.mort <= 0) { b->et = BE_CHASSE; if (m->cp == CP_EMBUSQUE) { b->cool = 0; nombre(b->x, 1.8f, b->z, 0xff5a5a, 28, "!"); sfx_encounter(); } }
+    if (b->et == BE_CALME) { float vue = m->cp == CP_EMBUSQUE ? 2.6f : vent("silence") ? 2.5f : 7.5f; int meme = !b->salle || salleA(H.x, H.z) == b->salle; if (((d < vue && (meme || d < 4)) || (m->boss && b->salle && meme)) && H.mort <= 0) { b->et = BE_CHASSE; if (m->cp == CP_EMBUSQUE) { b->cool = 0; nombre(b->x, 1.8f, b->z, 0xff5a5a, 28, "!"); sfx_alerte(); } }
         else if (m->cp != CP_EMBUSQUE && !m->boss && !vent("silence")) { b->pas -= dt; if (b->pas < 0) { b->pas = 1 + hasard() * 3; float a = hasard() * 6.28f; b->dx = sinf(a); b->dz = cosf(a); if (hasard() < .5f) b->dx = b->dz = 0; } if (b->dx || b->dz) { if (bouger(&b->x, &b->z, b->dx * vit * .35f, b->dz * vit * .35f, b->r)) b->pas = 0; b->ang = angleVers(b->ang, atan2f(b->dx, b->dz), dt * 6); } } return; }
     if (d > 16 && !m->boss) { b->et = BE_CALME; return; }
     if (b->et == BE_REPOS) { b->tps -= dt; if (b->tps <= 0) b->et = BE_CHASSE; return; }
@@ -147,14 +147,14 @@ static void beteMaj(int i, float dt) {
     if (b->et == BE_ANNONCE) { b->tps -= dt; if (b->geste == GE_BOUM) { b->cx = b->x; b->cz = b->z; } if (b->tps > 0) return; b->et = BE_FRAPPE; b->tps = b->geste == GE_FONCE ? .5f : b->geste == GE_SAUT ? .5f : .12f; float rage = m->boss ? (b->pv < b->pvm * .5f ? .9f : 1.5f) : 1.6f + hasard();
         if (b->geste == GE_COUP) { if (d < b->r + 1.35f && dx * b->dx + dz * b->dz > .3f) toucherHeros(b->atq, m->element, b); beteFin(b, .35f, .9f); }
         if (b->geste == GE_TIR) { if (m->boss) beteTirs(b, 5, 1, 7); else beteTirs(b, m->pv > 80 ? 3 : 1, .5f, 6.5f); beteFin(b, .4f, rage + .4f); } if (b->geste == GE_COURONNE) { beteTirs(b, 14, 6.283f, 5.5f); beteFin(b, .5f, rage); }
-        if (b->geste == GE_SIGNE) { signature(b); sfx_throw(); beteFin(b, .9f, rage + .8f); }
+        if (b->geste == GE_SIGNE) { signature(b); sfx_signature(); beteFin(b, .9f, rage + .8f); }
         if (b->geste == GE_ONDE) { onde(b, gesteRayon(b) + .4f); beteFin(b, 1.1f, rage); }
         if (b->geste == GE_INVOQUE) { int t = m->boss ? D.m[0].sorte : b->t; for (int k = 0; k < (m->boss ? 3 : 1); k++) { float x = b->x, z = b->z; float a = hasard() * 6.28f; bouger(&x, &z, sinf(a) * 1.6f, cosf(a) * 1.6f, .4f); int bi = b - BET; Bete *n = beteAjouter(t, x, z, 0, 1); b = &BET[bi]; if (n) { n->et = BE_CHASSE; if (MON[n->t].boss) { n->pvm = n->pv = b->pvm * .03f; n->ech = .8f; n->r = .35f; } etincelles(x, .5f, z, v3(1, 1, 1), 8, 2); } } beteFin(b, .5f, rage + (m->boss ? 1 : 3)); }
-        if (b->geste == GE_BOUM) { etincelles(b->x, .6f, b->z, HX("#ff7a2a"), 40, 6); float x = b->x, z = b->z, a = b->atq; if (d < 2.4f) toucherHeros(a, CO_FEU, NULL); CAMR.secoue = .35f; sfx_hit(1); beteMeurt(i, CO_NEUTRE); for (int o = NBET - 1; o >= 0; o--) if (hypotf(BET[o].x - x, BET[o].z - z) < 2.4f) { BET[o].pv -= a * 2; BET[o].flash = .2f; if (BET[o].pv <= 0) beteMeurt(o, CO_FEU); } return; }
+        if (b->geste == GE_BOUM) { etincelles(b->x, .6f, b->z, HX("#ff7a2a"), 40, 6); float x = b->x, z = b->z, a = b->atq; if (d < 2.4f) toucherHeros(a, CO_FEU, NULL); CAMR.secoue = .35f; sfx_fracas(1); beteMeurt(i, CO_NEUTRE); for (int o = NBET - 1; o >= 0; o--) if (hypotf(BET[o].x - x, BET[o].z - z) < 2.4f) { BET[o].pv -= a * 2; BET[o].flash = .2f; if (BET[o].pv <= 0) beteMeurt(o, CO_FEU); } return; }
         return; }
     /* BE_FRAPPE : la charge et le saut */
     b->tps -= dt; if (b->geste == GE_FONCE) { float v = (m->boss ? 13 : 10) * dt; int bl = bouger(&b->x, &b->z, b->dx * v, b->dz * v, b->r); b->ang = atan2f(b->dx, b->dz); if (!b->touche && distH(b) < b->r + .55f) b->touche = toucherHeros(b->atq * 1.15f, m->element, b); if (bl) { etincelles(b->x, .5f, b->z, HX("#d8c8a8"), 8, 3); CAMR.secoue = fmaxf(CAMR.secoue, .12f); beteFin(b, m->boss ? 1.4f : 1.2f, 1.5f); b->etour = m->boss ? 1 : .8f; } else if (b->tps <= 0) beteFin(b, .6f, m->boss ? .9f : 1.6f + hasard()); }
-    else if (b->geste == GE_SAUT) { float u = 1 - b->tps / .5f; bouger(&b->x, &b->z, (b->cx - b->x) * dt * 6, (b->cz - b->z) * dt * 6, b->r); b->y = sinf(clampf(u, 0, 1) * PI) * 1.8f; if (b->tps <= 0) { b->y = 0; if (distH(b) < gesteRayon(b) + .2f) toucherHeros(b->atq, m->element, b); etincelles(b->x, .2f, b->z, m->c1, 10, 3); CAMR.secoue = fmaxf(CAMR.secoue, m->boss ? .25f : .06f); sfx_hit(m->boss); beteFin(b, m->boss ? .7f : .5f, m->boss ? .8f : 1 + hasard()); } }
+    else if (b->geste == GE_SAUT) { float u = 1 - b->tps / .5f; bouger(&b->x, &b->z, (b->cx - b->x) * dt * 6, (b->cz - b->z) * dt * 6, b->r); b->y = sinf(clampf(u, 0, 1) * PI) * 1.8f; if (b->tps <= 0) { b->y = 0; if (distH(b) < gesteRayon(b) + .2f) toucherHeros(b->atq, m->element, b); etincelles(b->x, .2f, b->z, m->c1, 10, 3); CAMR.secoue = fmaxf(CAMR.secoue, m->boss ? .25f : .06f); sfx_fracas(m->boss ? 1 : .35f); beteFin(b, m->boss ? .7f : .5f, m->boss ? .8f : 1 + hasard()); } }
     else beteFin(b, .3f, 1);
 }
 /* ---- une image de la descente ---- */
@@ -180,7 +180,7 @@ static void descenteMaj(float dt, int attaque) {
     int bi = biomeDe(ETAGE), sol = caseA(H.x, H.z); float v = S.marche * (H.lent > 0 && !st("anti-lent") ? .5f : 1) * (H.coup >= 0 ? .45f : 1); int eau = sol == DC_DANGER && bi == 2; if (eau && !st("marche-eau")) v *= .55f;
     if (H.mort <= 0) {
         if (H.roule >= 0) { H.roule += dt / .36f; bouger(&H.x, &H.z, H.rdx * 10 * S.roulade * dt, H.rdz * 10 * S.roulade * dt, .35f); if (st("traine") > 0 && hasard() < dt * 25) zoneAjouter(H.x, H.z, .7f, 2, S.atq * .5f, CO_FEU, 1, 0, HX("#ff7a2a")); if (H.roule >= 1) { H.roule = -1; H.rcool = .25f; } }
-        else { float mx = IN.mx, mz = IN.my, l = hypotf(mx, mz); int gl = (vent("sol-savonneux") || (bi == 4 && sol == DC_DANGER)) && !st("antiglisse"); float k = gl ? 1 - expf(-dt * 2.2f) : 1; H.glx += (mx * v - H.glx) * k; H.glz += (mz * v - H.glz) * k; { float ax = H.x, az = H.z; bouger(&H.x, &H.z, H.glx * dt, H.glz * dt, .35f); if (H.x == ax) H.glx *= .5f; if (H.z == az) H.glz *= .5f; } H.vit = l; H.marche += l * dt * 11; if (l > .15f && H.coup < 0) H.ang = angleVers(H.ang, atan2f(mx, mz), 1 - expf(-dt * 16)); }
+        else { float mx = IN.mx, mz = IN.my, l = hypotf(mx, mz); int gl = (vent("sol-savonneux") || (bi == 4 && sol == DC_DANGER)) && !st("antiglisse"); float k = gl ? 1 - expf(-dt * 2.2f) : 1; H.glx += (mx * v - H.glx) * k; H.glz += (mz * v - H.glz) * k; { float ax = H.x, az = H.z; bouger(&H.x, &H.z, H.glx * dt, H.glz * dt, .35f); if (H.x == ax) H.glx *= .5f; if (H.z == az) H.glz *= .5f; } H.vit = l; H.marche += l * dt * 11; sfx_marche(H.marche, eau ? B_PAS_EAU : bi == 1 || bi == 4 ? B_PAS_DOUX : B_PAS_PIERRE); if (l > .15f && H.coup < 0) H.ang = angleVers(H.ang, atan2f(mx, mz), 1 - expf(-dt * 16)); }
         if (attaque) attaquer(); if (H.coup >= 0) { H.coup += dt / H.coupT; if (H.coup > .35f && !H.porte) { H.porte = 1; frapper(); } if (H.coup >= 1) H.coup = -1; }
         int pres = 0; for (int i = 0; i < NBET; i++) pres |= BET[i].et != BE_CALME && distH(&BET[i]) < 9; if (!pres && (st("regen") > 0)) { H.regen += dt * S.pvMax * .012f * st("regen"); if (H.regen >= 1) { P.pv = (int)fminf(S.pvMax, P.pv + 1); H.regen = 0; } }
         if (sol == DC_DANGER && H.roule < 0) { float f = 1 - st("pieges") / 100, a = 6 + ETAGE * 1.8f; float cy = fmodf(TEMPS, 3); if (bi == 0) H.lent = .3f; if (bi == 1) { H.lent = .3f; if (H.invul <= 0) toucherHeros(a * .5f * f, CO_NATURE, NULL); } if (bi == 2 && cy < .7f && !st("marche-eau")) toucherHeros(a * f, CO_FOUDRE, NULL); if (bi == 3) toucherHeros(a * f, CO_FEU, NULL); }

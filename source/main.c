@@ -22,7 +22,7 @@
 #include "partage.h"         /* la partie partagée par le NAS */
 #include "autotest.h"
 #include "cJSON.c"
-static void bruitsMelanger(float *g, float *d) { (void)g; (void)d; }
+
 
 static void nasEcran(int i, int n) {
     SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e);
@@ -66,7 +66,7 @@ int main(int argc, char **argv) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1; manettesLancer(); renduInit(); texteInit(); audioInit(); nasSynchro(AUTOTEST ? NULL : nasEcran);
     if (!donneesCharger()) { SDL_Log("NAS : contenu illisible, on reprend celui du jeu"); CONTENU_NAS = 0; if (!donneesCharger()) return 1; }
-    objetsMaillages(); clientsMaillages(); employesMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; setSong(SONG_TITRE);
+    objetsMaillages(); clientsMaillages(); employesMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
     Uint64 avant = SDL_GetPerformanceCounter();
     while (!IN.quitter && !FINI) {
         entreesDebut(); SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e); entreesTenues(); Uint64 m = SDL_GetPerformanceCounter(); float dt = (float)(m - avant) / SDL_GetPerformanceFrequency(); avant = m; if (dt > .05f) dt = .05f; if (AUTOTEST) dt = 1 / 30.f; TEMPS += dt; memset(&STATS, 0, sizeof STATS);

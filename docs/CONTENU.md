@@ -10,3 +10,7 @@ Un nouveau `pouvoir`, vent ou agrandissement demande aussi du code (`st("…")`,
 **Employés** (`auberge.json`) : `prix`, ce qu'ils demandent pour venir (`renom`, `etage` déjà atteint, `travaux`), `valeur` (la force de l'effet) et `effet` (le texte affiché : le changer avec la valeur). `valeur` : gaspard, sa vitesse en % de celle du joueur ; mirabelle, % des clients qui veulent son plat ; bougon, plats en main (2 à 4) ; lison, ingrédients par matin ; octave, secondes ; fanette, pièces pour une panoplie complète (2 ou 3) ; baptiste, % ; plume, places. Sans `effet`, l'employé n'apparaît pas : un NAS qui a encore l'ancien `auberge.json` n'en montre aucun. Un nouvel employé demande aussi du code (`employe("…")`).
 
 Limites de lecture : en haut de `source/donnees.h`. Vérifier avec `tools/test_pc.sh generateur` et `tools/test_pc.sh betes`.
+
+## Les sons
+`musiques/<moment>.ogg` : `titre`, `auberge`, `service`, `gardien`, et une par biome, au nom de son `id` (un nouveau biome a besoin de la sienne). `sons/<nom>.ogg` ou `.wav` : les bruitages, dont la liste est `BRUITS` dans `source/moteur/audio.h`.
+Pour en changer un : mettre un autre fichier du même nom dans `contenu/` sur le NAS. Pour refaire ceux du jeu : `tools/sons/musiques.cx.js` et `bruits.cx.js` (la partition et les bruits, en texte), puis `tools/sons/faire.py`.
