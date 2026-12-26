@@ -163,91 +163,91 @@
   {
    "id": "tables-1",
    "nom": "Quatre tables de plus",
-   "prix": 150,
+   "prix": 200,
    "effet": "Quatre tables de plus"
   },
   {
    "id": "fourneau-1",
    "nom": "Deuxième fourneau",
-   "prix": 220,
+   "prix": 300,
    "effet": "Deux plats cuisent en même temps"
   },
   {
    "id": "cellier",
    "nom": "Le cellier",
-   "prix": 300,
+   "prix": 400,
    "effet": "Les tisanes sont offertes chaque matin"
   },
   {
    "id": "potager",
    "nom": "Le potager",
-   "prix": 350,
+   "prix": 500,
    "effet": "5 légumes et 3 herbes chaque matin"
   },
   {
    "id": "forge",
    "nom": "L'atelier de Baptiste",
-   "prix": 500,
+   "prix": 700,
    "effet": "Améliorer l'équipement, jusqu'à +10"
   },
   {
    "id": "teinturerie",
    "nom": "La teinturerie",
-   "prix": 450,
+   "prix": 600,
    "effet": "Teindre les trois zones de chaque pièce"
   },
   {
    "id": "chambres-1",
    "nom": "Trois chambres",
-   "prix": 800,
+   "prix": 1100,
    "effet": "Des clients dorment ici : de l'or chaque matin"
   },
   {
    "id": "scene",
    "nom": "La petite scène",
-   "prix": 900,
+   "prix": 1300,
    "effet": "Les clients patientent 15 % de plus"
   },
   {
    "id": "fourneau-2",
    "nom": "Le grand piano",
-   "prix": 1400,
+   "prix": 2000,
    "effet": "Deux fourneaux de plus"
   },
   {
    "id": "trophees",
    "nom": "La salle des trophées",
-   "prix": 1200,
+   "prix": 1700,
    "effet": "+1 % de dégâts par monstre battu 10 fois"
   },
   {
    "id": "terrasse",
    "nom": "La grande salle",
-   "prix": 1800,
+   "prix": 2500,
    "effet": "Quatre tables de plus"
   },
   {
    "id": "bains",
    "nom": "Les bains chauds",
-   "prix": 2500,
+   "prix": 3500,
    "effet": "10 % de vie en plus"
   },
   {
    "id": "ascenseur",
    "nom": "Le monte-plats",
-   "prix": 3000,
+   "prix": 4200,
    "effet": "Repartir d'après le dernier gardien battu"
   },
   {
    "id": "chambres-2",
    "nom": "La suite royale",
-   "prix": 5000,
+   "prix": 7000,
    "effet": "Le roi peut venir, et il paie triple"
   },
   {
    "id": "etoile",
    "nom": "L'enseigne étoilée",
-   "prix": 9000,
+   "prix": 12500,
    "effet": "Toute l'auberge brille : pourboires +50 %"
   }
  ]

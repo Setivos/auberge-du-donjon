@@ -30,7 +30,7 @@ static void beteMeurt(int i, int coup) {
         static const float MB[4] = {1, 3, 2, 1.5f}; float bi = st("viande") + st("viande%") + st("legumes%") + (vent("fringale") ? 25 : 0), br = st("rare") + st("chance-butin%");
         Butin bu = butinTirer(tableDe(m->butin), &RBUT, coup, ETAGE, MB[b.var & 3], bi, br, &P.pitie); butinLacher(&bu, b.x, b.z);
         if (b.voleObj >= 0) solAjouter(b.voleObj, b.vole * 2, NULL, b.x, b.z);
-        if (!P.bete[b.t]) message(0x9cf08a, "Bestiaire : %s !", m->nom); P.bete[b.t]++; P.xp += m->xp * (b.var == 1 ? 3 : 1);
+        if (!P.bete[b.t]) message(0x9cf08a, "Bestiaire : %s !", m->nom); P.bete[b.t]++; P.xp += (int)(m->xp * (b.var == 1 ? 3 : 1) * RG.mXp + .5f);
         while (P.xp >= xpPour(P.niveau)) { P.xp -= xpPour(P.niveau); P.niveau++; statsCalculer(); P.pv = (int)S.pvMax; message(0xffd447, "Niveau %d ! Toute la vie revient.", P.niveau); sfx_level(); etincelles(H.x, 1, H.z, HX("#ffd447"), 24, 4); }
         if (m->boss) { char o[60]; snprintf(o, sizeof o, "gardien:%s", m->id); int t = teinteGagner(o); snprintf(o, sizeof o, "biome:%s", m->biome); int t2 = teinteGagner(o); if (ETAGE == RG.etages) teinteGagner("donjon:25"); if (t || t2) message(0xff9ecb, "De nouvelles teintes pour l'équipement !"); message(0xffd447, "%s est vaincu !", m->nom); sfx_gardien(); CAMR.secoue = .4f; musique(""); }
         int omb = 1; for (int k = 0; k < NMON; k++) if (MON[k].element == CO_OMBRE && !P.bete[k]) omb = 0; if (omb) teinteGagner("bestiaire:fantomes");

@@ -6,6 +6,7 @@
 #   tools/test_pc.sh base         titre, auberge, toutes les pages du menu, sauvegarde, un service entier
 #   tools/test_pc.sh donjon       un robot descend les 25 étages (invulnérable)
 #   tools/test_pc.sh equilibre    un robot joue sans triche : jusqu'où va-t-on au début ?
+#   tools/test_pc.sh economie     plusieurs soirées de suite : le temps de tout construire (AUBERGE_SOIREES, AUBERGE_GRAINE)
 #   tools/test_pc.sh employes     l'équipe : chaque effet, un service sans le joueur
 #   tools/test_pc.sh gardiens     l'attaque à lui de chaque gardien
 #   tools/test_pc.sh tactile      de vrais doigts, sur un écran de téléphone
@@ -25,7 +26,7 @@ case "$1" in
   compiler) compiler;;
   generateur) generateur;;
   serveur) compiler; python3 tools/test_serveur.py;;
-  tout) generateur; compiler; jouer base; jouer donjon; jouer equilibre; jouer employes; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile); python3 tools/test_serveur.py; echo "TOUT EST BON";;
+  tout) generateur; compiler; jouer base; jouer donjon; jouer equilibre; jouer economie; jouer employes; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile); python3 tools/test_serveur.py; echo "TOUT EST BON";;
   tactile) compiler; export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile;;
   *) compiler; jouer "$1";;
 esac

@@ -12,10 +12,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - La **partie partagée** par le NAS : écran titre → « Partie partagée », un code à six chiffres pour chaque autre console. Chaque sauvegarde part vers le NAS ; au lancement, la console prend la plus récente. Si deux consoles ont avancé chacune de leur côté, le jeu demande laquelle garder. NAS éteint : on joue sur la console, et ça repart au retour du NAS. L'admin liste les parties et peut donner un code.
 - **Musiques et bruitages** à lui : 9 musiques autour d'un même motif (titre, auberge, service, gardien et une par biome) et 42 bruitages (bois, cuivre, vaisselle, cloche), des pas selon le sol. Un son par famille d'arme, un pour le plat prêt, le client qui part fâché, l'attaque signature…
 - Le bilan du service ne se ferme plus tout seul quand on martelait A.
+- **Équilibre** revu avec un robot qui joue des soirées entières (descente, service, achats : `test_pc.sh economie`). Avant : tout était acheté en 4 soirées, moins de deux heures. Maintenant : 4 ou 5 achats le premier soir, une vingtaine sur 23 après 7 soirées (environ 3 heures), le dernier gardien vers la 5e à 7e soirée. La salle rapporte plus que l'or du donjon au début ; plats plus chers, travaux plus chers, or du donjon et revente d'équipement plus bas, monstres plus durs avec les étages. `regles.json` a deux réglages de plus : `revente` et `experience`.
 
 ## Pas encore fait
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
-- **Équilibre** réglé par des robots seulement. À revoir avec de vrais joueurs : or des premières descentes, prix des travaux et des employés, attaques des gardiens.
+- **Équilibre** réglé par des robots seulement : ils esquivent un coup sur deux et ne choisissent pas leurs plats. À revoir avec de vrais joueurs.
+- Au retour des étages profonds, le garde-manger ne donne parfois que 5 à 10 plats : voir si ça gêne.
 - La partie partagée n'a été essayée qu'entre deux copies du jeu sur PC, pas entre une vraie Switch et un téléphone.
 - **Musiques et bruitages** vérifiés à la mesure (niveaux, notes, bouclage), pas encore écoutés par quelqu'un.
 

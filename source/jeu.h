@@ -52,7 +52,7 @@ static int sacCases(void) { int n = 0; for (int i = 0; i < NOBJ; i++) n += P.sac
 static int invAjouter(Equip e) { if (e.piece < 0) return -1; if (P.ninv >= MAX_INV) return -1; InvE i = {e, 0, 1}; P.inv[P.ninv] = i; return P.ninv++; }
 static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
 static int prixEquip(const InvE *i) { return (int)((8 + PIE[i->e.piece].niv * 4) * (1 + i->e.rarete * 1.1f) * (1 + .2f * i->plus)); }
-static int prixVente(const InvE *i) { return (int)(prixEquip(i) * (1 + employe("baptiste") / 100.f)); }
+static int prixVente(const InvE *i) { return (int)fmaxf(1, prixEquip(i) * RG.mVente * (1 + employe("baptiste") / 100.f)); }
 static int prixPlus(const InvE *i) { return (int)(fmaxf(.1f, 1 - employe("baptiste") / 100.f) * (20 + PIE[i->e.piece].niv * 9) * (1 + i->plus * .7f) * (1 + i->e.rarete * .4f)); }
 static int teinteGagner(const char *obt) { int n = 0; for (int i = 0; i < NTEI; i++) if (!P.teinte[i] && !strcmp(TEI[i].obt, obt)) { P.teinte[i] = 1; n = i + 1; } return n; }
 static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0; k < REC[r].n; k++) { int q = stock[REC[r].ing[k]] / REC[r].qte[k]; if (q < n) n = q; } return n; }
