@@ -27,6 +27,6 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/autotest.h` | Les scénarios et le robot qui joue |
 | `serveur/` | `serveur.py` (Python seul, port 8897), `admin.html`, `docker-compose.yml` |
 | `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre employes gardiens tactile betes serveur tout` |
-| `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS à chaque push sur `main` ; Release à la main (« publier ») |
+| `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS et Release v0.1.<n> à chaque push sur `main` ; « publier » pour une Release à la main |
 
 Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_CAPTURES`.

@@ -17,4 +17,4 @@ tools/test_pc.sh
 ```
 Commandes : flèches ou ZQSD/WASD, A (Entrée) frapper / agir, B (Échap) rouler / retour, Y (E) tisane, X (M) menu ; manette et écran tactile aussi.
 
-Le .nro, l'APK et le paquet du NAS sont en bas de chaque exécution de l'onglet **Actions** (« Artifacts »). Suite : [docs/SERVEUR.md](docs/SERVEUR.md), [docs/DONJON.md](docs/DONJON.md), [docs/CONTENU.md](docs/CONTENU.md), [docs/AVANCEMENT.md](docs/AVANCEMENT.md).
+Le .nro, l'APK et le paquet du NAS sont dans la dernière [Release](https://github.com/Setivos/auberge-du-donjon/releases/latest), créée à chaque push sur `main`. Suite : [docs/SERVEUR.md](docs/SERVEUR.md), [docs/DONJON.md](docs/DONJON.md), [docs/CONTENU.md](docs/CONTENU.md), [docs/AVANCEMENT.md](docs/AVANCEMENT.md).
