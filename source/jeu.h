@@ -11,6 +11,7 @@ static struct {
     int bete[MAX_MON]; int pitie, jour, descentes, record, recordJour, services, service;      /* service : on peut ouvrir la salle ce soir */
     unsigned char equipe[12]; int platMira, boude;                    /* platMira : la recette confiée à Mirabelle (−1 : aucune) ; boude : elle ne cuisine pas au prochain service */
     unsigned char chOuv[MAX_CHA], chEtat[MAX_CHA], chQui[MAX_CHA], chFait[MAX_CHA], chSoin[MAX_CHA]; int menage[2];      /* les chambres : achetée, CH_…, qui y dort, tâches faites (3 bits), tâches faites par le joueur ; menage : chambres que Colette et Balthazar peuvent encore refaire */
+    int cliServis[12], cliCoeurs[12], habitue;                        /* les clients : servis, cœurs (un plat aimé, servi à temps) ; habitue : le plat de l'habitué (−1 : pas encore choisi) */
     unsigned id; int tuto, heure;                                     /* heure : celle de l'auberge, en minutes (0 à 1439) */
 } P;
 static int JOUR_FORCE;
@@ -67,7 +68,7 @@ static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0
 
 static void partieNouvelle(void) {
     cJSON_Delete(AUTRES); AUTRES = NULL;
-    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = -1; P.service = 1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
+    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = P.habitue = -1; P.service = 1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
     static const char *D[] = {"couteau-d-office", "toque-de-commis", "tablier-de-commis", "sabots-de-cuisine", "rouleau-a-patisserie"};
     for (int k = 0; k < 5; k++) { int p = pieceDe(D[k]); if (p < 0) continue; Equip e; memset(&e, 0, sizeof e); e.piece = p; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[p].teinte[m]; int i = invAjouter(e); P.inv[i].neuf = 0; if (k < 4) P.porte[PIE[p].em] = i; }
     teinteGagner("départ"); static const char *R[] = {"tartine-de-cave", "pain-perdu", "soupe-a-l-ail", "raclette", "cidre-chaud"}; for (int k = 0; k < 5; k++) { int r = recetteDe(R[k]); if (r >= 0) P.recette[r] = P.carte[r] = 1; }
@@ -83,7 +84,8 @@ static void sauvegarder(void) {
 #define N(k) cJSON_AddNumberToObject(j, #k, P.k)
     N(po); N(niveau); N(xp); N(pv); N(tisanes); N(renom); N(pitie); N(jour); N(descentes); N(record); N(recordJour); N(services); N(service); N(tuto); N(boude); N(heure);
 #undef N
-    cJSON_AddNumberToObject(j, "id", P.id); if (P.plat >= 0) cJSON_AddStringToObject(j, "plat", REC[P.plat].id); if (P.platMira >= 0) cJSON_AddStringToObject(j, "platMira", REC[P.platMira].id);
+    cJSON_AddNumberToObject(j, "id", P.id); if (P.plat >= 0) cJSON_AddStringToObject(j, "plat", REC[P.plat].id); if (P.platMira >= 0) cJSON_AddStringToObject(j, "platMira", REC[P.platMira].id); if (P.habitue >= 0) cJSON_AddStringToObject(j, "habitue", REC[P.habitue].id);
+    a = cJSON_AddObjectToObject(j, "clients"); for (int i = 0; i < 12; i++) if (P.cliServis[i]) { cJSON *o = cJSON_AddObjectToObject(a, CLIENT_ID[i]); cJSON_AddNumberToObject(o, "servis", P.cliServis[i]); cJSON_AddNumberToObject(o, "coeurs", P.cliCoeurs[i]); }
     a = cJSON_AddObjectToObject(j, "reserve"); for (int i = 0; i < NOBJ; i++) if (P.reserve[i]) cJSON_AddNumberToObject(a, OBJ[i].id, P.reserve[i]);
     a = cJSON_AddObjectToObject(j, "bestiaire"); for (int i = 0; i < NMON; i++) if (P.bete[i]) cJSON_AddNumberToObject(a, MON[i].id, P.bete[i]);
     a = cJSON_AddArrayToObject(j, "teintes"); for (int i = 0; i < NTEI; i++) if (P.teinte[i]) cJSON_AddItemToArray(a, cJSON_CreateString(TEI[i].id));
@@ -102,7 +104,7 @@ static void sauvegarder(void) {
 }
 static int partieCharger(void) {
     char *t = lireDonnee("partie.json"); cJSON *j = t ? cJSON_Parse(t) : NULL, *a, *o; free(t); if (!j) return 0;
-    memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
+    memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); P.habitue = recetteDe(jstr(j, "habitue", "")); for (int i = 0; i < 12; i++) { o = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "clients"), CLIENT_ID[i]); P.cliServis[i] = (int)jnum(o, "servis", 0); P.cliCoeurs[i] = (int)jnum(o, "coeurs", 0); } for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
 #define N(k, d) P.k = (int)jnum(j, #k, d)
     N(po, 0); N(niveau, 1); N(xp, 0); N(pv, 100); N(tisanes, 3); N(renom, 0); N(pitie, 0); N(jour, 0); N(descentes, 0); N(record, 0); N(recordJour, 0); N(services, 0); N(service, 1); N(tuto, 0); N(boude, 0); N(heure, RJ.lever * 60); P.heure = ((P.heure % 1440) + 1440) % 1440; MATINAUX.n = 0;
 #undef N
@@ -119,7 +121,7 @@ static int partieCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipement")) { int p = pieceDe(jstr(o, "id", "")); if (p < 0 || P.ninv >= MAX_INV) continue; InvE v; memset(&v, 0, sizeof v); v.e.piece = p; v.e.rarete = rareteDe(jstr(o, "rarete", "")); v.plus = (int)jnum(o, "plus", 0); v.neuf = cJSON_IsTrue(cJSON_GetObjectItem(o, "neuf")); int k = 0; for (int m = 0; m < 4; m++) v.e.aff[m] = -1;
         cJSON *q; cJSON_ArrayForEach(q, cJSON_GetObjectItem(o, "affixes")) { int af = affixeDe(q->string); if (af >= 0 && k < 4) { v.e.aff[k] = af; v.e.val[k++] = q->valueint; } } for (int m = 0; m < 3; m++) { int te = teinteDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(o, "teintes"), m))); v.e.teinte[m] = te >= 0 ? te : PIE[p].teinte[m]; }
         if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte"))) P.porte[PIE[p].em] = P.ninv; P.inv[P.ninv++] = v; }
-    cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira");      /* (les seules clés connues qui peuvent manquer) */
+    cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira"); cJSON_DeleteItemFromObject(j, "habitue");      /* (les seules clés connues qui peuvent manquer) */
     teinteGagner("départ"); statsCalculer(); if (P.pv < 1) P.pv = (int)S.pvMax; return 1;
 }
 /* un nouveau jour : le donjon se renouvelle, le potager donne, la vie revient */

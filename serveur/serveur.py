@@ -61,6 +61,52 @@ def nombre(v, a, b):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and a <= v <= b
 
 
+GOUTS = {'simple', 'sucre', 'viande', 'mer', 'epice', 'ombre', 'raffine'}
+
+
+def gouts_faux(x):
+    g = x.get('gouts')
+    return g is not None and (not isinstance(g, list) or not g or any(k not in GOUTS for k in g))
+
+
+def verifier_service(d, ids):
+    """Les clients, les moments et les réglages du service (absents d'un contenu d'avant les goûts)."""
+    e, entier = [], lambda v, a, b: nombre(v, a, b) and v == int(v)
+    raretes = {r.get('id') for r in lire(os.path.join(CONTENU, 'butin.json'), {}).get('raretes', [])}
+    moments = d.get('moments', [])
+    if not isinstance(moments, list) or len(moments) > 4 or not all(isinstance(m, dict) for m in moments):
+        return ['Quatre moments au plus.']
+    for m in moments:
+        if gouts_faux(m):
+            e.append(f"{m.get('nom')} : envies à revoir.")
+        for k, a, b in (('debut', 0, 23), ('affluence', -80, 200), ('patience', -80, 200), ('pourboire', 0, 100)):
+            if not entier(m.get(k), a, b):
+                e.append(f"{m.get('nom')} : « {k} » doit être un entier de {a} à {b}.")
+    if [m.get('debut') for m in moments] != sorted({m.get('debut') for m in moments if nombre(m.get('debut'), 0, 23)}):
+        e.append("Les moments vont du plus tôt au plus tard, sans deux fois la même heure.")
+    for c in d.get('clients', []):
+        n = c.get('nom', '?')
+        if gouts_faux(c):
+            e.append(f'{n} : au moins un goût, parmi ceux qui existent.')
+        if 'coeurs' in c and not entier(c['coeurs'], 1, 99):
+            e.append(f'{n} : de 1 à 99 cœurs.')
+        if c.get('moment') and c['moment'] not in {m.get('id') for m in moments}:
+            e.append(f"{n} : moment inconnu « {c['moment']} ».")
+        g = c.get('cadeau')
+        if g is not None and (not isinstance(g, dict) or g.get('sorte') not in ('or', 'renom', 'objet', 'equipement') or not entier(g.get('nombre'), 1, 5 if g.get('sorte') == 'equipement' else 1e5)
+                              or (g['sorte'] == 'objet' and g.get('objet') not in ids('objets.json', 'objets')) or (g['sorte'] == 'equipement' and g.get('rarete') not in raretes)):
+            e.append(f'{n} : cadeau à revoir.')
+        p = c.get('phrases')
+        if p is not None and (not isinstance(p, dict) or any(not isinstance(p.get(k), list) or not 1 <= len(p[k]) <= 3 or any(not isinstance(t, str) or not t.strip() or len(t.encode()) > 71 for t in p[k]) for k in ('aime', 'content', 'decu'))):
+            e.append(f'{n} : de une à trois phrases courtes (60 lettres) pour chaque humeur.')
+    r = d.get('reglages_service')
+    if r is not None:
+        for k, b in (('envie_gout', 1000), ('envie_moment', 1000), ('plat_du_jour_demande', 100), ('plat_du_jour_prix', 100), ('pourboire_aime', 100), ('pourboire_geste', 100), ('brule_apres', 120), ('fidele_retour', 100), ('fidele_patience', 200)):
+            if not isinstance(r, dict) or not entier(r.get(k), 0, b):
+                e.append(f'Service : « {k} » doit être un entier de 0 à {b}.')
+    return e
+
+
 def verifier(nom, d):
     """Les erreurs d'un fichier avant de l'enregistrer : une liste de phrases, vide si tout va bien."""
     e, avant = [], lire(os.path.join(CONTENU, nom), {})
@@ -164,6 +210,7 @@ def verifier(nom, d):
             for k, a, b in (('secondes_par_heure', 5, 600), ('lever', 5, 11), ('coucher', 18, 23)):
                 if not isinstance(r, dict) or not nombre(r.get(k), a, b) or r[k] != int(r[k]):
                     e.append(f'Journée : « {k} » doit être un entier de {a} à {b}.')
+        e += verifier_service(d, ids)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
         for r in d.get('recettes', []):
@@ -172,6 +219,10 @@ def verifier(nom, d):
                 e.append(f"{r.get('nom')} : de 1 à 5 ingrédients qui existent, de 1 à 99.")
             if not nombre(r.get('prix'), 0, 1e6):
                 e.append(f"{r.get('nom')} : prix à revoir.")
+            if gouts_faux(r):
+                e.append(f"{r.get('nom')} : au moins un goût, parmi ceux qui existent.")
+            if r.get('geste', 'saisir') not in ('saisir', 'remuer', 'assaisonner'):
+                e.append(f"{r.get('nom')} : geste inconnu.")
     if nom == 'objets.json':
         utilises = {l['objet'] for t in lire(os.path.join(CONTENU, 'butin.json'), {}).get('tables', {}).values() for l in t['lignes'] if 'objet' in l}
         utilises |= {k for r in lire(os.path.join(CONTENU, 'recettes.json'), {}).get('recettes', []) for k in r['ingredients']}

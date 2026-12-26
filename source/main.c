@@ -25,6 +25,7 @@
 #include "gens.h"
 #include "combat.h"
 #include "auberge.h"
+#include "service.h"         /* les clients, leurs goûts, la cuisine */
 #include "chambres.h"
 #include "journee.h"         /* l'heure, la lumière, la vie des clients */
 #include "menus.h"

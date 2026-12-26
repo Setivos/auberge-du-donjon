@@ -3,62 +3,314 @@
   {
    "id": "habitue",
    "nom": "L'habitué",
-   "idee": "Demande toujours la même chose ; laisse un pourboire régulier et des rumeurs du donjon."
+   "idee": "Demande toujours le même plat. S'il manque à la carte, il fait la tête.",
+   "gouts": [
+    "simple"
+   ],
+   "coeurs": 5,
+   "cadeau": {
+    "sorte": "or",
+    "nombre": 200
+   },
+   "phrases": {
+    "aime": [
+     "Comme d'habitude, parfait !",
+     "Toujours aussi bon !"
+    ],
+    "content": [
+     "Merci, chef."
+    ],
+    "decu": [
+     "Ce n'est pas mon plat..."
+    ]
+   }
   },
   {
    "id": "famille",
    "nom": "La famille nombreuse",
-   "idee": "Quatre plats d'un coup, peu de patience pour les petits."
+   "idee": "Quatre plats d'un coup, peu de patience pour les petits.",
+   "gouts": [
+    "simple",
+    "sucre"
+   ],
+   "coeurs": 5,
+   "cadeau": {
+    "sorte": "objet",
+    "objet": "legumes",
+    "nombre": 12
+   },
+   "phrases": {
+    "aime": [
+     "Les petits en redemandent !",
+     "Tout le monde se régale !"
+    ],
+    "content": [
+     "Finissez vos assiettes !"
+    ],
+    "decu": [
+     "Les petits ont trop attendu..."
+    ]
+   }
   },
   {
    "id": "aventurier",
    "nom": "L'aventurier blessé",
-   "idee": "Paie en équipement s'il est servi vite."
+   "idee": "Rêve de viande. Paie en équipement s'il est servi vite.",
+   "gouts": [
+    "viande"
+   ],
+   "coeurs": 5,
+   "cadeau": {
+    "sorte": "equipement",
+    "rarete": "rare",
+    "nombre": 1
+   },
+   "phrases": {
+    "aime": [
+     "Ça, ça répare un héros !",
+     "De la vraie viande, enfin !"
+    ],
+    "content": [
+     "Ça tient au corps."
+    ],
+    "decu": [
+     "Je saigne encore, moi..."
+    ]
+   }
   },
   {
    "id": "critique",
    "nom": "Le critique masqué",
-   "idee": "Incognito. Une étoile de plus ou de moins pour l'auberge."
+   "idee": "Incognito. Aime les plats raffinés ; son avis compte pour le renom.",
+   "gouts": [
+    "raffine"
+   ],
+   "coeurs": 3,
+   "cadeau": {
+    "sorte": "renom",
+    "nombre": 15
+   },
+   "phrases": {
+    "aime": [
+     "Quelle finesse... Je note !",
+     "Un accord remarquable."
+    ],
+    "content": [
+     "Correct. Sans plus."
+    ],
+    "decu": [
+     "Je note : décevant."
+    ]
+   }
   },
   {
    "id": "princesse",
    "nom": "La princesse en fugue",
-   "idee": "Ne veut que du sucré ; donne la teinte Fraise."
+   "idee": "Ne veut que du sucré ; donne la teinte Fraise.",
+   "gouts": [
+    "sucre"
+   ],
+   "exigeant": true,
+   "coeurs": 3,
+   "cadeau": {
+    "sorte": "objet",
+    "objet": "chantilly-ferme",
+    "nombre": 2
+   },
+   "phrases": {
+    "aime": [
+     "Du sucre ! Encore !",
+     "Meilleur qu'au palais !"
+    ],
+    "content": [
+     "C'est mignon."
+    ],
+    "decu": [
+     "Au palais, on sert vite..."
+    ]
+   }
   },
   {
    "id": "fantome",
    "nom": "Le fantôme poli",
-   "idee": "Vient après minuit, ne mange que des plats d'ombre."
+   "idee": "Ne vient que le soir, et ne mange que des plats d'ombre.",
+   "gouts": [
+    "ombre"
+   ],
+   "exigeant": true,
+   "moment": "soir",
+   "coeurs": 4,
+   "cadeau": {
+    "sorte": "objet",
+    "objet": "truffe-noire",
+    "nombre": 1
+   },
+   "phrases": {
+    "aime": [
+     "Délicieusement lugubre !",
+     "J'en ai des frissons !"
+    ],
+    "content": [
+     "Fort aimable."
+    ],
+    "decu": [
+     "J'ai attendu un siècle..."
+    ]
+   }
   },
   {
    "id": "marchand",
    "nom": "Le marchand pressé",
-   "idee": "Paie double, part au bout de trente secondes."
+   "idee": "Paie double, mais n'attend pas. Aime ce qui est simple.",
+   "gouts": [
+    "simple"
+   ],
+   "coeurs": 4,
+   "cadeau": {
+    "sorte": "or",
+    "nombre": 300
+   },
+   "phrases": {
+    "aime": [
+     "Vite et bien : j'achète !",
+     "Excellente affaire !"
+    ],
+    "content": [
+     "Bon. Je file !"
+    ],
+    "decu": [
+     "Le temps, c'est de l'or !"
+    ]
+   }
   },
   {
    "id": "sorciere",
    "nom": "La sorcière d'en face",
-   "idee": "Échange des plats contre des affixes."
+   "idee": "Aime ce qui pique. Fidèle, elle offre une pièce pleine d'affixes.",
+   "gouts": [
+    "epice"
+   ],
+   "coeurs": 4,
+   "cadeau": {
+    "sorte": "equipement",
+    "rarete": "epique",
+    "nombre": 1
+   },
+   "phrases": {
+    "aime": [
+     "Ça pique, j'adore !",
+     "Hi hi hi ! Quel feu !"
+    ],
+    "content": [
+     "Il manque un crapaud."
+    ],
+    "decu": [
+     "Je pourrais vous maudire..."
+    ]
+   }
   },
   {
    "id": "monstre-timide",
    "nom": "Le monstre timide",
-   "idee": "Un monstre du bestiaire, avec un faux nez. Le servir le rend ami."
+   "idee": "Un monstre du bestiaire, avec un faux nez. Il aime ce qui vient de l'eau.",
+   "gouts": [
+    "mer"
+   ],
+   "coeurs": 4,
+   "cadeau": {
+    "sorte": "objet",
+    "objet": "tentacule-tendre",
+    "nombre": 3
+   },
+   "phrases": {
+    "aime": [
+     "Comme chez moi, sous l'eau !",
+     "Oh... c'est pour moi ?"
+    ],
+    "content": [
+     "M-merci..."
+    ],
+    "decu": [
+     "Je dérange, peut-être..."
+    ]
+   }
   },
   {
    "id": "troupe",
    "nom": "La troupe de musiciens",
-   "idee": "Joue pour toute la salle : les clients patientent mieux."
+   "idee": "Joue pour toute la salle : les clients patientent mieux. Aime la viande et le piment.",
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "coeurs": 3,
+   "cadeau": {
+    "sorte": "or",
+    "nombre": 250
+   },
+   "phrases": {
+    "aime": [
+     "Une chanson pour le chef !",
+     "Ça mérite un rappel !"
+    ],
+    "content": [
+     "La, la, la... pas mal !"
+    ],
+    "decu": [
+     "On a joué le ventre vide..."
+    ]
+   }
   },
   {
    "id": "chat",
    "nom": "Le chat de l'auberge",
-   "idee": "Ne paie jamais. Tout le monde l'aime."
+   "idee": "Ne paie jamais. Tout le monde l'aime. Lui aime le poisson.",
+   "gouts": [
+    "mer"
+   ],
+   "coeurs": 2,
+   "cadeau": {
+    "sorte": "objet",
+    "objet": "sardine-doree",
+    "nombre": 2
+   },
+   "phrases": {
+    "aime": [
+     "Rrrrrrr...",
+     "Miaou !"
+    ],
+    "content": [
+     "Mrrr."
+    ],
+    "decu": [
+     "Pfff !"
+    ]
+   }
   },
   {
    "id": "roi",
    "nom": "Le roi en vacances",
-   "idee": "Rare. Commande un banquet complet prévu la veille."
+   "idee": "Rare. Prend toujours le plat le plus cher, et paie triple.",
+   "gouts": [
+    "raffine"
+   ],
+   "coeurs": 2,
+   "cadeau": {
+    "sorte": "or",
+    "nombre": 1500
+   },
+   "phrases": {
+    "aime": [
+     "Digne de ma couronne !",
+     "Nous sommes comblé !"
+    ],
+    "content": [
+     "Nous avons mangé."
+    ],
+    "decu": [
+     "Faire attendre un roi !"
+    ]
+   }
   }
  ],
  "employes": [
@@ -398,5 +650,55 @@
   "secondes_par_heure": 30,
   "lever": 7,
   "coucher": 22
+ },
+ "moments": [
+  {
+   "id": "matin",
+   "nom": "Petit-déjeuner",
+   "debut": 5,
+   "gouts": [
+    "sucre",
+    "simple"
+   ],
+   "affluence": 20,
+   "patience": -15,
+   "pourboire": 0
+  },
+  {
+   "id": "midi",
+   "nom": "Déjeuner",
+   "debut": 11,
+   "gouts": [
+    "mer",
+    "viande"
+   ],
+   "affluence": 0,
+   "patience": 0,
+   "pourboire": 0
+  },
+  {
+   "id": "soir",
+   "nom": "Dîner",
+   "debut": 17,
+   "gouts": [
+    "raffine",
+    "ombre",
+    "epice"
+   ],
+   "affluence": -15,
+   "patience": 20,
+   "pourboire": 10
+  }
+ ],
+ "reglages_service": {
+  "envie_gout": 60,
+  "envie_moment": 20,
+  "plat_du_jour_demande": 35,
+  "plat_du_jour_prix": 10,
+  "pourboire_aime": 12,
+  "pourboire_geste": 8,
+  "brule_apres": 12,
+  "fidele_retour": 15,
+  "fidele_patience": 20
  }
 }

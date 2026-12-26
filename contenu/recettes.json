@@ -1,5 +1,5 @@
 {
- "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente.",
+ "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente. « gouts » : qui l'aime (simple, sucre, viande, mer, epice, ombre, raffine) ; « geste » : ce qu'on fait au fourneau (saisir, remuer, assaisonner).",
  "recettes": [
   {
    "id": "tartine-de-cave",
@@ -13,7 +13,11 @@
    "bonus": {
     "effet": "pv%",
     "valeur": 5
-   }
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "soupe-a-l-ail",
@@ -27,7 +31,12 @@
    "bonus": {
     "effet": "resist-ombre%",
     "valeur": 15
-   }
+   },
+   "gouts": [
+    "ombre",
+    "simple"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "pain-perdu",
@@ -42,7 +51,12 @@
    "bonus": {
     "effet": "pv%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "sucre",
+    "simple"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "raclette",
@@ -56,7 +70,11 @@
    "bonus": {
     "effet": "def%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "pattes-croustillantes",
@@ -70,7 +88,11 @@
    "bonus": {
     "effet": "vitesse%",
     "valeur": 5
-   }
+   },
+   "gouts": [
+    "viande"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "cidre-chaud",
@@ -84,7 +106,11 @@
    "bonus": {
     "effet": "resist-glace%",
     "valeur": 12
-   }
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "poelee-de-bolets",
@@ -99,7 +125,11 @@
    "bonus": {
     "effet": "atq%",
     "valeur": 6
-   }
+   },
+   "gouts": [
+    "ombre"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "escargots-au-beurre",
@@ -113,7 +143,11 @@
    "bonus": {
     "effet": "def%",
     "valeur": 12
-   }
+   },
+   "gouts": [
+    "raffine"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "tourte-sauvage",
@@ -128,7 +162,11 @@
    "bonus": {
     "effet": "pv%",
     "valeur": 12
-   }
+   },
+   "gouts": [
+    "viande"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "roti-aux-morilles",
@@ -143,7 +181,12 @@
    "bonus": {
     "effet": "atq%",
     "valeur": 10
-   }
+   },
+   "gouts": [
+    "viande",
+    "raffine"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "omelette-truffee",
@@ -158,7 +201,11 @@
    "bonus": {
     "effet": "critique%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "raffine"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "brochette-du-samourai",
@@ -172,7 +219,11 @@
    "bonus": {
     "effet": "critique%",
     "valeur": 6
-   }
+   },
+   "gouts": [
+    "mer"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "moules-geantes",
@@ -187,7 +238,11 @@
    "bonus": {
     "effet": "pv%",
     "valeur": 14
-   }
+   },
+   "gouts": [
+    "mer"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "salade-de-poulpe",
@@ -201,7 +256,11 @@
    "bonus": {
     "effet": "vitesse%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "mer"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "bisque-de-crabe",
@@ -216,7 +275,12 @@
    "bonus": {
     "effet": "def%",
     "valeur": 16
-   }
+   },
+   "gouts": [
+    "mer",
+    "raffine"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "matelote-electrique",
@@ -230,7 +294,12 @@
    "bonus": {
     "effet": "degats-foudre",
     "valeur": 12
-   }
+   },
+   "gouts": [
+    "mer",
+    "epice"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "chili-infernal",
@@ -245,7 +314,12 @@
    "bonus": {
     "effet": "degats-feu",
     "valeur": 14
-   }
+   },
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "pave-de-la-forge",
@@ -259,7 +333,12 @@
    "bonus": {
     "effet": "resist-feu%",
     "valeur": 25
-   }
+   },
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "poulet-divin",
@@ -274,7 +353,11 @@
    "bonus": {
     "effet": "renaissance",
     "valeur": 1
-   }
+   },
+   "gouts": [
+    "viande"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "the-des-chauves-souris",
@@ -288,7 +371,11 @@
    "bonus": {
     "effet": "vol-vie%",
     "valeur": 2
-   }
+   },
+   "gouts": [
+    "ombre"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "caramel-de-forge",
@@ -302,7 +389,11 @@
    "bonus": {
     "effet": "vitesse%",
     "valeur": 7
-   }
+   },
+   "gouts": [
+    "sucre"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "glace-pilee-vanille",
@@ -317,7 +408,11 @@
    "bonus": {
     "effet": "resist-feu%",
     "valeur": 30
-   }
+   },
+   "gouts": [
+    "sucre"
+   ],
+   "geste": "remuer"
   },
   {
    "id": "choux-chantilly",
@@ -332,7 +427,11 @@
    "bonus": {
     "effet": "pv%",
     "valeur": 20
-   }
+   },
+   "gouts": [
+    "sucre"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "fish-and-chips",
@@ -347,7 +446,12 @@
    "bonus": {
     "effet": "chance-butin%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "mer",
+    "simple"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "cornichons-furieux",
@@ -361,7 +465,11 @@
    "bonus": {
     "effet": "epines%",
     "valeur": 15
-   }
+   },
+   "gouts": [
+    "epice"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "banquet-de-croute",
@@ -375,7 +483,11 @@
    "bonus": {
     "effet": "def%",
     "valeur": 18
-   }
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "jambon-des-ombres",
@@ -389,7 +501,12 @@
    "bonus": {
     "effet": "atq%",
     "valeur": 16
-   }
+   },
+   "gouts": [
+    "ombre",
+    "viande"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "carpaccio-du-kraken",
@@ -403,7 +520,12 @@
    "bonus": {
     "effet": "critique%",
     "valeur": 12
-   }
+   },
+   "gouts": [
+    "mer",
+    "raffine"
+   ],
+   "geste": "assaisonner"
   },
   {
    "id": "steak-de-dragon",
@@ -418,7 +540,12 @@
    "bonus": {
     "effet": "degats-feu",
     "valeur": 30
-   }
+   },
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "geste": "saisir"
   },
   {
    "id": "coupe-royale",
@@ -434,7 +561,12 @@
    "bonus": {
     "effet": "tout%",
     "valeur": 8
-   }
+   },
+   "gouts": [
+    "sucre",
+    "raffine"
+   ],
+   "geste": "assaisonner"
   }
  ]
 }

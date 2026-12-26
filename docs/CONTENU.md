@@ -13,6 +13,8 @@ Un nouveau `pouvoir`, vent ou agrandissement demande aussi du code (`st("…")`,
 
 **La journée** (`auberge.json`, `reglages_journee`) : `secondes_par_heure` (secondes réelles pour une heure de l'auberge, 5 à 600), `lever` (5 à 11 h : les dormeurs paient et descendent déjeuner) et `coucher` (18 à 23 h). Absent : 30, 7 et 22. Qui fait quoi à quelle heure est dans `source/journee.h` (`ENVIE`, `QUI`).
 
+**Les goûts et le service** : `gouts` (simple, sucre, viande, mer, epice, ombre, raffine) sur les recettes, les clients et les moments ; `geste` d'une recette : saisir, remuer ou assaisonner. Dans `auberge.json` : un client a aussi `exigeant` (ne vient que si la carte a ce qu'il aime), `moment` (ne vient qu'à celui-là), `coeurs` (pour devenir fidèle), `cadeau` (`sorte` : or, renom, objet ou equipement ; `nombre` ; `objet` ou `rarete`) et `phrases` (`aime`, `content`, `decu` : trois au plus, 71 octets chacune ; la police n'a pas le caractère « … », écrire trois points). `moments` : quatre au plus, du plus tôt au plus tard ; `affluence`, `patience` et `pourboire` en %. `reglages_service` : `envie_gout` et `envie_moment` (le poids qui s'ajoute aux 10 d'un plat ordinaire), `plat_du_jour_demande`, `plat_du_jour_prix`, `pourboire_aime`, `pourboire_geste`, `fidele_retour`, `fidele_patience` (en %), `brule_apres` (secondes, 0 : jamais). Ce qui manque à un contenu du NAS plus ancien se prend dans celui du jeu (`completer`, `source/donnees.h`). L'ordre des douze clients ne change pas : le code les connaît par leur place.
+
 Limites de lecture : en haut de `source/donnees.h`. Vérifier avec `tools/test_pc.sh generateur` et `tools/test_pc.sh betes`.
 
 ## Les sons

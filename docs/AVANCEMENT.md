@@ -30,7 +30,17 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Qui a pris une **chambre** veille en bas ou sort, monte se coucher à 22 h par l'escalier et le couloir, dort, se lève à 7 h, paie, déjeune et repart. La nuit se paie donc au lever du jour, ou au retour du donjon si l'on descend avant ; toujours une seule fois par service.
 - `auberge.json` a `reglages_journee` (durée d'une heure, lever, coucher), modifiable dans l'admin. Test `journee`.
 
+## Fait (lot 6)
+- **Les goûts** : chaque client a les siens, chaque plat aussi (`gouts`). Un cœur sur la commande dit qu'il aime ce plat ; servi à temps, il donne un cœur et un meilleur pourboire. La princesse et le fantôme ne viennent que si la carte leur plaît, l'habitué veut toujours le même plat, la famille en commande quatre et paie chacun.
+- **Le geste** : pendant la cuisson, le fourneau demande de saisir (1 appui), assaisonner (2) ou remuer (3). Le rater ne coûte rien. Un plat prêt oublié 12 secondes **brûle** : il faut le refaire, sans repayer les ingrédients.
+- **Les réactions** : une phrase, un petit bond ou une mine triste. Assez de cœurs font un **fidèle** : un cadeau une fois, puis il revient plus souvent et patiente mieux. Page « Clients » dans le menu.
+- **L'ardoise** : sonner la cloche demande le plat du jour (un tiers des clients le prennent, il se paie 10 % de plus).
+- **Petit-déjeuner, déjeuner, dîner** : le moment est celui de l'heure où l'on sonne ; envies, patience, affluence et pourboires changent. Sonner le matin ne fait plus sauter à midi.
+- Équilibre comparé sur 12 parties de trois soirées : 930 or par service au lieu de 810, avec un robot qui réussit tous les gestes ; autant d'achats qu'avant (10,8 contre 10,6).
+- Tout se règle dans l'admin (Auberge, Recettes). Un NAS d'avant ce lot marche : le jeu complète avec son propre contenu, sans toucher aux prix du NAS. Test `cuisine`.
+
 ## Pas encore fait
+- **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
 - **Équilibre** réglé par des robots seulement : ils esquivent un coup sur deux et ne choisissent pas leurs plats. À revoir avec de vrais joueurs.
 - Au retour des étages profonds, le garde-manger ne donne parfois que 5 à 10 plats : voir si ça gêne.
@@ -52,6 +62,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Le donjon du jour est commun, les échos sont personnels : on se compare et on peut rejouer autant qu'on veut.
 - Les clients de passage sont pour l'ambiance : ils ne paient rien et ne prennent rien au garde-manger ; sinon, attendre rapporterait plus que descendre. Ils n'arrivent qu'après le premier service.
 - L'horloge de l'auberge n'a rien à voir avec le jour du donjon, qui change toujours à 5 h, heure réelle.
+- La salle ouvre toujours une seule fois par descente, quel que soit le moment : on choisit son moment, on ne sert pas trois fois.
 - Un employé se paie une seule fois, sans salaire. Gaspard attend la fin de « Parfait » pour prendre un plat : le joueur garde l'avantage.
 - La partie partagée se joue sur une console à la fois ; rien n'est fusionné, on choisit une des deux.
 - Le contenu est aussi dans le jeu : il se joue sans NAS.
