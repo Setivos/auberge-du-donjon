@@ -58,7 +58,7 @@ static int repasChoisir(int type) {
 /* il est à table : le plat sort du garde-manger, l'or entre dans la bourse. 0 : il n'y a plus rien */
 static int repasServir(VieS *v) {
     if (v->plat < 0 || !carteStock(v->plat)) v->plat = repasChoisir(v->type); if (v->plat < 0) return 0; Recette *r = &REC[v->plat]; for (int i = 0; i < r->n; i++) P.reserve[r->ing[i]] -= r->qte[i];
-    int p = v->type == CL_CHAT ? 0 : (r->prix * RJ.repas + 50) / 100; P.po += p; REPAS.n++; REPAS.po += p; return 1;
+    int p = v->type == CL_CHAT ? 0 : (r->prix * RJ.repas * (100 + decorEffet(DF_REPAS)) / 100 + 50) / 100; P.po += p; REPAS.n++; REPAS.po += p; return 1;
 }
 
 /* ---- la vie des clients ---- */

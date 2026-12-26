@@ -50,7 +50,7 @@ static void clientArrive(void) {
     int t[12], nt = 0; for (int i = 0; i < AUB_TABLES; i++) { int pris = 0; for (int k = 0; k < 20; k++) pris |= SV.c[k].et && SV.c[k].table == i; if (!pris) t[nt++] = i; } int l[MAX_REC], n = carteListe(l); if (!nt || !n) return;
     for (int k = 0; k < 20; k++) if (!SV.c[k].et) { ClientS *c = &SV.c[k]; memset(c, 0, sizeof *c); c->et = 1; c->type = clientType(l, n); c->table = t[rand() % nt]; c->x = -7; c->z = 4.7f;
         for (int q = c->type == 1 ? 4 : 1; q > 0 && (n = carteListe(l)) > 0; q--) { int r = platChoisir(c->type, l, n); c->com[c->ncom++] = r; for (int i = 0; i < REC[r].n; i++) P.reserve[REC[r].ing[i]] -= REC[r].qte[i]; } c->manque = c->type == 0 && c->com[0] != P.habitue;
-        int troupe = 0; for (int i = 0; i < 20; i++) troupe |= SV.c[i].et && SV.c[i].type == 9; c->patM = c->pat = (c->type == 6 ? 17 : c->type == 1 ? 18 + 7 * c->ncom : c->type == 0 ? 36 : 30) * (1 + (travaux("scene") ? .15f : 0) + (troupe ? .2f : 0) + (fidele(c->type) ? RS.patience / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].patience / 100.f : 0)); return; }
+        int troupe = 0; for (int i = 0; i < 20; i++) troupe |= SV.c[i].et && SV.c[i].type == 9; c->patM = c->pat = (c->type == 6 ? 17 : c->type == 1 ? 18 + 7 * c->ncom : c->type == 0 ? 36 : 30) * (1 + (travaux("scene") ? .15f : 0) + (troupe ? .2f : 0) + decorEffet(DF_PATIENCE) / 100.f + (fidele(c->type) ? RS.patience / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].patience / 100.f : 0)); return; }
 }
 
 /* ---- ce qu'ils en disent ---- */
@@ -103,7 +103,7 @@ static void fourneauAgir(void) {
     if (SV.nporte >= platsMax()) for (int p = 0; p < SV.nporte; p++) { int n = 0; for (int k = 0; k < 20; k++) if (SV.c[k].et == 1 || SV.c[k].et == 2) n += veut(&SV.c[k], SV.porte[p] & 255); if (!n) { porteRetirer(p); nombre(H.x, 2, H.z, 0xd8c4a0, 20, "Plus personne n'en veut"); sfx_back(); return; } }
 }
 static void serviceMaj(float dt, int action) {
-    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0)); }
+    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f); }
     int attente = 0; for (int k = 0; k < 20; k++) { ClientS *c = &SV.c[k]; if (!c->et) continue; float tx, tz; tablePos(c->table, &tx, &tz); tx -= .85f; c->t += dt; c->ditT -= dt;
         if (c->et == 1 || c->et == 4) { float gx = c->et == 1 ? tx : -7, gz = c->et == 1 ? tz : 4.9f, dx = gx - c->x, dz = gz - c->z, l = hypotf(dx, dz); if (l < .1f) { if (c->et == 4) c->et = 0; else { c->et = 2; c->x = tx; c->z = tz; c->ang = PI / 2; sfx_client(); } } else { float v = fminf(l, 3.2f * dt); c->x += dx / l * v; c->z += dz / l * v; c->ang = atan2f(dx, dz); } }
         else if (c->et == 2) { c->pat -= dt; if (c->pat < c->patM * .3f && !c->presse) { c->presse = 1; COPIE(c->dit, "C'est long..."); c->ditT = 2.2f; } if (c->pat <= 0) { c->et = 4; SV.partis++; if (P.renom > 0) P.renom--; nombre(c->x, 1.8f, c->z, 0xff6a5a, 24, "Trop long !"); clientDire(c, HU_DECU); sfx_fache(); } }

@@ -35,8 +35,9 @@ static void sonsVerifier(void) {
     SDL_LockAudioDevice(AUD); if (MF.v) MF.fondu = 1; audioCB(NULL, (Uint8 *)t, sizeof t); SDL_UnlockAudioDevice(AUD); for (int i = 0; i < SR * 4; i++) { if (abs(t[i]) > haut) haut = abs(t[i]); e += (double)t[i] * t[i]; }
     SDL_Log("mélange : crête %d, moyenne %.0f", haut, sqrt(e / (SR * 4))); verifier(haut > 2000 && haut < 30000, "musique et bruitages ensemble, sans saturer"); musique(avant);
 }
+#include "essais.h"
 static int autotestMaj(const char *t) {
-    AT_I++;
+    AT_I++; { int e = essais(t); if (e >= 0) return e; }
     if (!strcmp(t, "partage")) {       /* une console qui partage sa partie, geste par geste (AUBERGE_GESTE) : tools/test_serveur.py */
         const char *g = getenv("AUBERGE_GESTE"), *cd = getenv("AUBERGE_CODE"); static int k; k++; if (!g) return 1;
         if (k == 1) { if (!strcmp(g, "creer")) { partieNouvelle(); P.tuto = 6; P.po = 777; PARTIE_LA = 1; if (partageCreer()) codeMontrer(); SDL_Log("code %.3s%s", Q.titre + 7, Q.titre + 11); return 0; } if (!strcmp(g, "rejoindre")) { SAISIE.on = 1; SAISIE.n = 0; } else { ETAT = E_AUBERGE; aubergeEntrer(); } }

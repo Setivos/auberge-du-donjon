@@ -107,6 +107,33 @@ def verifier_service(d, ids):
     return e
 
 
+DECOR_FORMES = {'table': ('ronde', 'nappe', 'tonneau', 'champignon', 'marbre'), 'tapis': ('comptoir', 'allee', 'rond'), 'mur': ('crepi', 'papier')}
+
+
+def verifier_decor(d):
+    """Les tables, les tapis et les murs à choisir (absents d'un contenu d'avant la décoration)."""
+    e, l = [], d.get('decor')
+    if l is None:
+        return e
+    if not isinstance(l, list) or not 3 <= len(l) <= 40 or not all(isinstance(x, dict) for x in l):
+        return ['Décor : de trois à quarante modèles.']
+    for x in l:
+        n = x.get('nom', '?')
+        if x.get('forme') not in DECOR_FORMES.get(x.get('sorte'), ()):
+            e.append(f'{n} : sorte ou forme inconnue.')
+        for k, b in (('prix', 1e6), ('renom', 1e5), ('valeur', 100)):
+            if not nombre(x.get(k), 0, b) or x[k] != int(x[k]):
+                e.append(f'{n} : « {k} » doit être un entier de 0 à {b:g}.')
+        if x.get('effet') not in ('', 'patience', 'pourboire', 'affluence', 'nuit', 'repas'):
+            e.append(f'{n} : effet inconnu.')
+        if not (isinstance(x.get('couleurs'), list) and len(x['couleurs']) == 3 and all(re.fullmatch(r'#[0-9a-fA-F]{6}', str(c)) for c in x['couleurs'])):
+            e.append(f'{n} : trois couleurs, comme #5a8fd8.')
+    for s in DECOR_FORMES:
+        if not any(x.get('sorte') == s and x.get('prix') == 0 for x in l):
+            e.append(f'Décor : il faut au moins un modèle gratuit pour « {s} ».')
+    return e
+
+
 def verifier(nom, d):
     """Les erreurs d'un fichier avant de l'enregistrer : une liste de phrases, vide si tout va bien."""
     e, avant = [], lire(os.path.join(CONTENU, nom), {})
@@ -214,6 +241,7 @@ def verifier(nom, d):
                 if isinstance(r, dict) and k in r and (not nombre(r[k], 0, b) or r[k] != int(r[k])):
                     e.append(f'Journée : « {k} » doit être un entier de 0 à {b}.')
         e += verifier_service(d, ids)
+        e += verifier_decor(d)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
         for r in d.get('recettes', []):

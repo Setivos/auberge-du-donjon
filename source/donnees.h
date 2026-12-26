@@ -49,6 +49,13 @@ typedef struct { char id[16], nom[32]; int debut, gouts, affluence, patience, po
 #define MAX_MOM 4
 static Moment MOM[MAX_MOM]; static int NMOM;
 static struct { int envie, envieMoment, jour, jourPrix, aime, geste, brule, retour, patience; } RS;
+/* le décor de la salle (auberge.json : « decor ») : une sorte, une forme, trois couleurs, un effet */
+enum { DE_TABLE, DE_TAPIS, DE_MUR, DE_N }; static const char *DE_ID[DE_N] = {"table", "tapis", "mur"}, *DE_NOM[DE_N] = {"Tables", "Tapis", "Murs"};
+enum { TF_RONDE, TF_NAPPE, TF_TONNEAU, TF_CHAMPIGNON, TF_MARBRE, TF_N, AF_COMPTOIR = 0, AF_ALLEE, AF_ROND, AF_N, MF_CREPI = 0, MF_PAPIER, MF_N }; static const char *FORME_ID[DE_N][TF_N] = {{"ronde", "nappe", "tonneau", "champignon", "marbre"}, {"comptoir", "allee", "rond", "", ""}, {"crepi", "papier", "", "", ""}};
+enum { DF_RIEN, DF_PATIENCE, DF_POURBOIRE, DF_AFFLUENCE, DF_NUIT, DF_REPAS, DF_N }; static const char *DF_ID[DF_N] = {"", "patience", "pourboire", "affluence", "nuit", "repas"};
+#define MAX_DEC 40
+typedef struct { char id[24], nom[40], motif[16]; int sorte, forme, prix, renom, effet, val; V3 c[3]; } Decor;
+static Decor DEC[MAX_DEC]; static int NDEC;
 typedef struct { char id[24], nom[32], metier[24], idee[120], effet[90], travaux[24]; int prix, renom, etage, val; } Employe;      /* renom, etage (record), travaux : ce qu'il demande pour venir */
 
 static Objet OBJ[MAX_OBJ]; static int NOBJ;       static MonstreT MON[MAX_MON]; static int NMON;
@@ -75,8 +82,8 @@ static int affixeDe(const char *id) { for (int i = 0; id && i < NAFF; i++) if (!
 static int rareteDe(const char *id) { static const char *R[RA_N] = {"commun", "peu-commun", "rare", "epique", "legendaire"}; return dansListe(id, R, RA_N, 0); }
 /* un contenu du NAS d'avant les goûts : ce qui lui manque se prend dans celui du jeu, article par article, sans rien remplacer */
 static void completer(cJSON *j, const char *fichier, const char *liste) {
-    if (!CONTENU_NAS) return; CONTENU_NAS = 0; cJSON *k = lireJSON(fichier), *a, *b, *x; CONTENU_NAS = 1; static const char *HAUT_[] = {"moments", "reglages_service"};
-    for (int i = 0; i < 2; i++) if ((x = cJSON_GetObjectItem(k, HAUT_[i])) && !cJSON_GetObjectItem(j, HAUT_[i])) cJSON_AddItemToObject(j, HAUT_[i], cJSON_Duplicate(x, 1));
+    if (!CONTENU_NAS) return; CONTENU_NAS = 0; cJSON *k = lireJSON(fichier), *a, *b, *x; CONTENU_NAS = 1; static const char *HAUT_[] = {"moments", "reglages_service", "decor"};
+    for (unsigned i = 0; i < sizeof HAUT_ / sizeof *HAUT_; i++) if ((x = cJSON_GetObjectItem(k, HAUT_[i])) && !cJSON_GetObjectItem(j, HAUT_[i])) cJSON_AddItemToObject(j, HAUT_[i], cJSON_Duplicate(x, 1));
     cJSON_ArrayForEach(a, cJSON_GetObjectItem(k, liste)) cJSON_ArrayForEach(b, cJSON_GetObjectItem(j, liste)) if (!strcmp(jstr(a, "id", "?"), jstr(b, "id", ""))) cJSON_ArrayForEach(x, a) if (!cJSON_GetObjectItem(b, x->string)) cJSON_AddItemToObject(b, x->string, cJSON_Duplicate(x, 1));
     cJSON_Delete(k);
 }
@@ -84,7 +91,7 @@ static int goutsLire(const cJSON *o) { int m = 0; cJSON *g; cJSON_ArrayForEach(g
 #define LISTE(j, cle) cJSON *x; cJSON_ArrayForEach(x, cJSON_GetObjectItem(j, cle))
 
 static int donneesCharger(void) {
-    NOBJ = NMON = NPIE = NAFF = NTEI = NREC = NTAB = NVEN = NBIO = NPAN = NTRA = NCLI = NEMP = NCHA = NMOM = 0;
+    NOBJ = NMON = NPIE = NAFF = NTEI = NREC = NTAB = NVEN = NBIO = NPAN = NTRA = NCLI = NEMP = NCHA = NMOM = NDEC = 0;
     cJSON *j = lireJSON("regles.json"); if (!j) return 0;
     RG.defMoitie = jnum(j, "def_moitie", 60); RG.faible = jnum(j, "faiblesse", 1.5f); RG.crit = jnum(j, "critique", 1.75f); RG.critBase = jnum(j, "critique_base", 5); RG.invul = jnum(j, "roulade_invulnerable", .28f);
     RG.mOr = jnum(j, "or", 1); RG.mVente = jnum(j, "revente", 1); RG.mXp = jnum(j, "experience", 1); RG.mPv = jnum(j, "monstres_pv", 1); RG.mAtq = jnum(j, "monstres_atq", 1); RG.mPvE = jnum(j, "monstres_pv_par_etage", 0); RG.mAtqE = jnum(j, "monstres_atq_par_etage", 0); RG.pvBase = (int)jnum(j, "pv_base", 100); RG.pvNiv = (int)jnum(j, "pv_par_niveau", 12); RG.sac = (int)jnum(j, "sac_depart", 16); cJSON_Delete(j);
@@ -124,6 +131,7 @@ static int donneesCharger(void) {
     { LISTE(j, "chambres") if (NCHA < MAX_CHA) { Chambre *c = &CHA[NCHA++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->effet, jstr(x, "effet", "")); COPIE(c->travaux, jstr(x, "travaux", "")); c->prix = (int)jnum(x, "prix", 0); c->renom = (int)jnum(x, "renom", 0); c->nuit = (int)jnum(x, "nuit", 0); COPIE(c->motif, jstr(x, "motif", "fleurs")); c->royal = NCHA == MAX_CHA; for (int k = 0; k < 2; k++) { const char *h = cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "couleurs"), k)); c->c[k] = couleurHex(h ? h : k ? "#fff4dc" : "#c8283c"); } } }
     { cJSON *r = cJSON_GetObjectItem(j, "reglages_chambres"); CHR.clients = (int)jnum(r, "clients", 50); CHR.soin = (int)jnum(r, "soin", 0); CHR.trouvaille = (int)jnum(r, "trouvaille", 0); }
     { cJSON *r = cJSON_GetObjectItem(j, "reglages_journee"); RJ.secondes = (int)clampf(jnum(r, "secondes_par_heure", 30), 5, 600); RJ.lever = (int)clampf(jnum(r, "lever", 7), 5, 11); RJ.coucher = (int)clampf(jnum(r, "coucher", 22), 18, 23); RJ.repas = (int)clampf(jnum(r, "repas_prix", 100), 0, 300); RJ.gardes = (int)clampf(jnum(r, "plats_gardes", 10), 0, 99); }
+    { LISTE(j, "decor") if (NDEC < MAX_DEC) { Decor *d = &DEC[NDEC++]; memset(d, 0, sizeof *d); COPIE(d->id, jstr(x, "id", "")); COPIE(d->nom, jstr(x, "nom", "")); COPIE(d->motif, jstr(x, "motif", "")); d->sorte = dansListe(jstr(x, "sorte", ""), DE_ID, DE_N, 0); d->forme = dansListe(jstr(x, "forme", ""), FORME_ID[d->sorte], TF_N, 0); d->prix = (int)jnum(x, "prix", 0); d->renom = (int)jnum(x, "renom", 0); d->effet = dansListe(jstr(x, "effet", ""), DF_ID, DF_N, 0); d->val = (int)clampf(jnum(x, "valeur", 0), 0, 100); for (int k = 0; k < 3; k++) { const char *h = cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "couleurs"), k)); d->c[k] = couleurHex(h ? h : "#e8d8b8"); } } }
     { LISTE(j, "employes") if (NEMP < 12 && *jstr(x, "effet", "")) { Employe *e = &EMP[NEMP++]; COPIE(e->id, jstr(x, "id", "")); COPIE(e->nom, jstr(x, "nom", "")); COPIE(e->metier, jstr(x, "metier", "")); COPIE(e->idee, jstr(x, "idee", "")); COPIE(e->effet, jstr(x, "effet", "")); COPIE(e->travaux, jstr(x, "travaux", ""));      /* sans « effet » : un contenu d'avant les employés */
         e->prix = (int)jnum(x, "prix", 0); e->renom = (int)jnum(x, "renom", 0); e->etage = (int)jnum(x, "etage", 0); e->val = (int)jnum(x, "valeur", 1); if (e->val < 1) e->val = 1; } } cJSON_Delete(j);
     return NOBJ && NMON && NPIE && NTAB && NREC && NBIO;

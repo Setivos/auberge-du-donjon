@@ -702,5 +702,237 @@
   "brule_apres": 12,
   "fidele_retour": 15,
   "fidele_patience": 20
- }
+ },
+ "decor": [
+  {
+   "id": "tables-chene",
+   "nom": "Tables de chêne",
+   "sorte": "table",
+   "forme": "ronde",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#b07a46",
+    "#d8404a",
+    "#f4e8cf"
+   ]
+  },
+  {
+   "id": "tables-nappe",
+   "nom": "Grandes nappes",
+   "sorte": "table",
+   "forme": "nappe",
+   "prix": 350,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 6,
+   "couleurs": [
+    "#e8f0f8",
+    "#4a7ac0",
+    "#e8b84a"
+   ],
+   "motif": "vichy"
+  },
+  {
+   "id": "tables-tonneau",
+   "nom": "Tonneaux de la cave",
+   "sorte": "table",
+   "forme": "tonneau",
+   "prix": 550,
+   "renom": 15,
+   "effet": "affluence",
+   "valeur": 6,
+   "couleurs": [
+    "#a8683a",
+    "#c88a4a",
+    "#d0a062"
+   ]
+  },
+  {
+   "id": "tables-champignon",
+   "nom": "Champignons géants",
+   "sorte": "table",
+   "forme": "champignon",
+   "prix": 1400,
+   "renom": 60,
+   "effet": "repas",
+   "valeur": 10,
+   "couleurs": [
+    "#d8483c",
+    "#fff4e0",
+    "#f0e2c4"
+   ]
+  },
+  {
+   "id": "tables-marbre",
+   "nom": "Guéridons de marbre",
+   "sorte": "table",
+   "forme": "marbre",
+   "prix": 3200,
+   "renom": 120,
+   "effet": "pourboire",
+   "valeur": 12,
+   "couleurs": [
+    "#f2eef0",
+    "#c86a8a",
+    "#e8b84a"
+   ]
+  },
+  {
+   "id": "tapis-rouge",
+   "nom": "Tapis du comptoir",
+   "sorte": "tapis",
+   "forme": "comptoir",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#c8485a",
+    "#e8c078",
+    "#c8485a"
+   ]
+  },
+  {
+   "id": "tapis-prairie",
+   "nom": "Allée de la prairie",
+   "sorte": "tapis",
+   "forme": "allee",
+   "prix": 300,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 4,
+   "couleurs": [
+    "#5a9a58",
+    "#f0e2a0",
+    "#ffd447"
+   ]
+  },
+  {
+   "id": "tapis-marin",
+   "nom": "Tapis du grand large",
+   "sorte": "tapis",
+   "forme": "rond",
+   "prix": 900,
+   "renom": 40,
+   "effet": "repas",
+   "valeur": 8,
+   "couleurs": [
+    "#2f7a9a",
+    "#e8f0e8",
+    "#ff8a5a"
+   ]
+  },
+  {
+   "id": "tapis-etoiles",
+   "nom": "Tapis des étoiles",
+   "sorte": "tapis",
+   "forme": "rond",
+   "prix": 2200,
+   "renom": 90,
+   "effet": "nuit",
+   "valeur": 10,
+   "couleurs": [
+    "#34305e",
+    "#c8a8f0",
+    "#ffe08a"
+   ]
+  },
+  {
+   "id": "tapis-royal",
+   "nom": "Allée royale",
+   "sorte": "tapis",
+   "forme": "allee",
+   "prix": 4500,
+   "renom": 160,
+   "effet": "pourboire",
+   "valeur": 10,
+   "couleurs": [
+    "#8a1c3c",
+    "#e8b84a",
+    "#fff0c8"
+   ]
+  },
+  {
+   "id": "murs-creme",
+   "nom": "Murs crépis",
+   "sorte": "mur",
+   "forme": "crepi",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#f2e2c0",
+    "#7a4f2e",
+    "#a89c90"
+   ]
+  },
+  {
+   "id": "murs-fleurs",
+   "nom": "Papier à fleurs",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 400,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 5,
+   "couleurs": [
+    "#f8dcd6",
+    "#b07a46",
+    "#d86a7a"
+   ],
+   "motif": "fleurs"
+  },
+  {
+   "id": "murs-rayures",
+   "nom": "Rayures de fête",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 750,
+   "renom": 30,
+   "effet": "affluence",
+   "valeur": 6,
+   "couleurs": [
+    "#f6e0a0",
+    "#5a8a9a",
+    "#c8483c"
+   ],
+   "motif": "rayures"
+  },
+  {
+   "id": "murs-foret",
+   "nom": "Murs de la forêt",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 1600,
+   "renom": 70,
+   "effet": "nuit",
+   "valeur": 10,
+   "couleurs": [
+    "#a8c89a",
+    "#6a4a32",
+    "#e8d890"
+   ],
+   "motif": "mousse"
+  },
+  {
+   "id": "murs-nuit",
+   "nom": "Murs de minuit",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 3800,
+   "renom": 140,
+   "effet": "pourboire",
+   "valeur": 10,
+   "couleurs": [
+    "#5a5a9a",
+    "#3c2c4a",
+    "#f0c85a"
+   ],
+   "motif": "fleurs"
+  }
+ ]
 }

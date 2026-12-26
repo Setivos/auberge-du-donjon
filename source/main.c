@@ -24,6 +24,7 @@
 #include "modeles.h"
 #include "gens.h"
 #include "combat.h"
+#include "decor.h"           /* les tables, les tapis et les murs choisis */
 #include "auberge.h"
 #include "service.h"         /* les clients, leurs goûts, la cuisine */
 #include "chambres.h"

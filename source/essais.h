@@ -1,0 +1,17 @@
+/* essais.h — les scénarios de la décoration, du potager, du dernier biome, des monstres alliés, des fêtes et du défi du jour (autotest.h les appelle) */
+#pragma once
+static int essaiDecor(void) {      /* acheter, poser, l'effet exact, la sauvegarde, et une image de chaque modèle */
+    static int k; k++; int n0 = -1; if (k == 1) {
+        P.tuto = 6; ETAT = E_AUBERGE; P.po = 0; P.renom = 0; verifier(NDEC >= 15, "le décor est dans le contenu"); int t = -1; for (int i = 0; i < NDEC; i++) if (DEC[i].effet == DF_PATIENCE && DEC[i].sorte == DE_TABLE) t = i; verifier(!decorChoisir(t) && P.decorMis[DE_TABLE] < 0, "sans or, pas de nouvelles tables"); P.po = 100000;
+        for (int i = 0; i < NDEC; i++) if (DEC[i].renom > 0) { verifier(!decorChoisir(i), "sans renom non plus"); break; } P.renom = 500; verifier(decorChoisir(t) && P.po == 100000 - DEC[t].prix && decorEffet(DF_PATIENCE) == DEC[t].val, "les tables se posent, leur effet compte"); int po = P.po; decorChoisir(decorOrigine(DE_TABLE)); decorChoisir(t); verifier(P.po == po, "ce qu'on possède se repose sans payer");
+        for (int i = 0; i < NDEC; i++) if (DEC[i].effet == DF_NUIT) { int a = nuitPrix(0); decorChoisir(i); verifier(nuitPrix(0) == CHA[0].nuit * (100 + decorEffet(DF_NUIT)) / 100 && nuitPrix(0) > a, "les nuits se paient mieux"); break; } for (int i = 0; i < NDEC; i++) if (DEC[i].effet == DF_POURBOIRE) { float a = st("pourboire%"); decorChoisir(i); verifier(st("pourboire%") == a + DEC[i].val, "les pourboires montent"); break; }
+        int m[DE_N]; memcpy(m, P.decorMis, sizeof m); sauvegarder(); memset(&P, 0, sizeof P); verifier(partieCharger() && !memcmp(m, P.decorMis, sizeof m) && P.decor[t], "le décor se sauvegarde et se relit"); char *f = lireDonnee("partie.json"); cJSON *j = cJSON_Parse(f); free(f); cJSON_DeleteItemFromObject(j, "decor"); cJSON_DeleteItemFromObject(j, "decorMis"); f = cJSON_Print(j); ecrireDonnee("partie.json", f); free(f); cJSON_Delete(j); verifier(partieCharger() && P.decorMis[0] < 0 && !P.decor[t], "une partie d'avant garde le décor d'origine");
+        f = lireDonnee("partie.json"); j = cJSON_Parse(f); free(f); cJSON_AddItemToObject(j, "decor", cJSON_CreateStringArray((const char *[]){"tables-de-demain"}, 1)); cJSON *q = cJSON_AddObjectToObject(j, "decorMis"); cJSON_AddStringToObject(q, "table", "tables-de-demain"); f = cJSON_Print(j); ecrireDonnee("partie.json", f); free(f); cJSON_Delete(j); partieCharger(); sauvegarder(); f = lireDonnee("partie.json"); int v = 0; for (char *s = f; (s = strstr(s, "tables-de-demain")); s++) v++; free(f); verifier(v == 2, "un décor inconnu de cette console n'est pas perdu");
+        P.renom = 500; P.po = 100000; for (int i = 0; i < NTRA; i++) P.travaux[i] = 1; aubergeMaillage(); H.x = 0; H.z = 3; memset(MSG, 0, sizeof MSG); }
+    if (k > 10) { int i = (k - 10) / 6, q = (k - 10) % 6; int s = i; if (s < 5) { if (q == 1) for (int e = 0; e < DE_N; e++) { n0 = 0; for (int d = 0; d < NDEC; d++) if (DEC[d].sorte == e && n0++ == s) decorChoisir(d); memset(MSG, 0, sizeof MSG); } if (q == 5) { char b[40]; snprintf(b, sizeof b, "90-decor-%d", s); capture(b); } } else if (s == 5) { if (q == 1) { menuOuvrir(PG_DECOR); MN.sel = 3; } if (q == 5) capture("91-page-decor"); } else return 1; }
+    return 0;
+}
+static int essais(const char *t) {      /* −1 : ce n'est pas un des miens */
+    if (!strcmp(t, "decor")) return essaiDecor();
+    return -1;
+}
