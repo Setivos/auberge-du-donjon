@@ -1,7 +1,7 @@
 name: Tester et compiler (PC, Switch, Android)
 
 # À chaque push : les tests, puis le .nro, l'APK et le paquet du NAS, à télécharger en bas de la page de l'exécution (« Artifacts »).
-# À la main avec « publier » : en plus, une Release v0.1.<n>.
+# Sur `main`, si tout a réussi : en plus, une Release v0.1.<n>. Depuis une autre branche : à la main, avec « publier ».
 on:
   push:
     branches: [main]
@@ -110,7 +110,7 @@ jobs:
         with: {name: nas, path: auberge-nas.zip}
 
   release:
-    if: inputs.publier
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.publier
     needs: [switch, android, nas]
     runs-on: ubuntu-latest
     steps:
@@ -120,6 +120,9 @@ jobs:
         with:
           tag_name: v0.1.${{ github.run_number }}
           name: L'Auberge du Donjon v0.1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
             f/auberge-du-donjon.nro
             f/auberge-du-donjon.apk
