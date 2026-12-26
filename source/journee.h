@@ -1,8 +1,8 @@
 /* journee.h — l'heure qui passe à l'auberge, et la vie des clients en dehors du service.
    P.heure compte les minutes du jour (0 à 1439) ; elle avance dans l'auberge et pendant le service, jamais dans un menu. On revient du donjon
    au matin. Qui a pris une chambre dîne, veille, monte se coucher, dort, se lève, paie, déjeune et reprend la route ; des gens de passage
-   entrent, mangent, boivent, font leurs courses, bavardent, font la sieste et ressortent, chacun à ses heures. Tout cela est pour l'œil :
-   ils ne prennent rien au garde-manger, et seules les chambres paient. Leurs choix se tirent avec djRand, jamais rand() : les robots de l'équilibre n'y voient rien. */
+   entrent, mangent, boivent, font leurs courses, bavardent, font la sieste et ressortent, chacun à ses heures. Qui mange
+   prend un plat de la carte au garde-manger et le paie, sans pourboire ; le reste est pour l'œil. Leurs choix se tirent avec djRand, jamais rand() : les robots de l'équilibre n'y voient rien. */
 #pragma once
 enum { AC_FLANER, AC_MANGER, AC_BOIRE, AC_SIESTE, AC_LIVRE, AC_BAVARDER, AC_COURSES, AC_TABLEAU, AC_CHAT, AC_MUSIQUE, AC_SORTIR, AC_MONTER, AC_N };
 enum { V_LIBRE, V_SALLE, V_DEHORS, V_HAUT, V_LIT };
@@ -11,7 +11,7 @@ enum { V_LIBRE, V_SALLE, V_DEHORS, V_HAUT, V_LIT };
 #define PORTE_Z 4.8f
 #define ESC_BAS 5.15f       /* le pied de l'escalier ; en haut : ESC_HAUT, au bout du couloir */
 #define ESC_HAUT 6.25f
-typedef struct { int et, type, ch, part, ac, place, la, n; float x, z, ang, gx, gz, ga, t, marche; Anim an; SoupleA sa; } VieS;      /* ch : sa chambre, −1 sinon ; part : il a payé, il s'en va après son petit déjeuner ; la : arrivé où il allait ; n : ce qu'il a déjà fait */
+typedef struct { int et, type, ch, part, ac, place, la, n, plat; float x, z, ang, gx, gz, ga, t, marche; Anim an; SoupleA sa; } VieS;      /* ch : sa chambre, −1 sinon ; part : il a payé, il s'en va après son petit déjeuner ; la : arrivé où il allait ; n : ce qu'il a déjà fait */
 static VieS VIE[VIE_N]; static unsigned VIE_R = 12345; static float VIE_T, HEURE_F, FONDU; static Mesh M_CHOPE, M_CIEL, M_COLLINES, M_ASTRE;
 
 /* ---- l'heure ---- */
@@ -44,20 +44,36 @@ static void vitresDessiner(int ou) {
         if (n > .75f) for (int e = 0; e < 4; e++) { static const float E[4][2] = {{-.7f, .75f}, {-.25f, .4f}, {.3f, .8f}, {.75f, .35f}}; float s = .014f + .004f * sinf(TEMPS * 2 + e * 2 + i); dessiner(&M_ASTRE, m4mul(M, m4mul(m4trans(v3(E[e][0] * l, E[e][1] * H1, .022f)), m4echelle(v3(s, s, 1)))), .9f, .93f, 1, 1); } }
 }
 
+/* ---- les repas hors du service ---- */
+static struct { int n, po; } REPAS;      /* depuis le lancement ; vieRecaler annonce ce qui s'est ajouté d'un coup */
+/* combien de plats de la carte on peut encore faire en tout, les ingrédients communs comptés une fois */
+static int platsRestants(void) { static int s[MAX_OBJ]; int n = 0; memcpy(s, P.reserve, sizeof s); for (int r = 0; r < NREC; r++) if (P.recette[r] && P.carte[r]) { int q = recettePossible(r, s); n += q; for (int i = 0; i < REC[r].n; i++) s[REC[r].ing[i]] -= q * REC[r].qte[i]; } return n; }
+/* le plat qu'il prendrait à cette heure, selon ses goûts ; −1 : rien pour lui, ou rien de trop avant le service à venir */
+static int repasChoisir(int type) {
+    if (SV.on || (P.service && platsRestants() <= RJ.gardes)) return -1; int l[MAX_REC], w[MAX_REC], n = carteListe(l), m = momentDe(P.heure), som = 0;
+    for (int i = 0; i < n; i++) { int aime = clientAime(type, l[i]); w[i] = type < NCLI && CLI[type].exigeant && !aime ? 0 : 10 + (aime ? RS.envie : 0) + (m >= 0 && (MOM[m].gouts & REC[l[i]].gouts) ? RS.envieMoment : 0); som += w[i]; } if (!som) return -1;
+    int r = djEntre(&VIE_R, 0, som - 1), i = 0; while (r >= w[i]) r -= w[i++]; return l[i];
+}
+/* il est à table : le plat sort du garde-manger, l'or entre dans la bourse. 0 : il n'y a plus rien */
+static int repasServir(VieS *v) {
+    if (v->plat < 0 || !carteStock(v->plat)) v->plat = repasChoisir(v->type); if (v->plat < 0) return 0; Recette *r = &REC[v->plat]; for (int i = 0; i < r->n; i++) P.reserve[r->ing[i]] -= r->qte[i];
+    int p = v->type == CL_CHAT ? 0 : (r->prix * RJ.repas + 50) / 100; P.po += p; REPAS.n++; REPAS.po += p; return 1;
+}
+
 /* ---- la vie des clients ---- */
 static int vieAssis(int ac) { return ac == AC_MANGER || ac == AC_BOIRE || ac == AC_SIESTE; }
 static int viePris(const VieS *v, int ac, int place) { for (int i = 0; i < VIE_N; i++) { VieS *o = &VIE[i]; if (o == v || o->et != V_SALLE || o->place != place) continue; if (o->ac == ac || (vieAssis(ac) && vieAssis(o->ac))) return 1; } return 0; }
 static float vieDuree(int ac) { float u = djUn(&VIE_R); return ac == AC_MANGER ? 20 + 10 * u : ac == AC_SIESTE ? 24 + 12 * u : ac == AC_MUSIQUE ? 40 + 20 * u : ac == AC_BOIRE ? 14 + 10 * u : 8 + 9 * u; }
 /* se mettre en route vers une activité ; 0 si la place est prise */
 static int vieAgir(VieS *v, int ac) {
-    int pl = 0; float x = 0, z = 0, a = 0; static const float LIBRE[6][2] = {{0, 1.6f}, {-3, -2.3f}, {3, -1.7f}, {0, -1.6f}, {-6, 3.6f}, {3.1f, 3.4f}};
+    int pl = 0; float x = 0, z = 0, a = 0; int plat = -1; if (ac == AC_MANGER && (plat = repasChoisir(v->type)) < 0) return 0; static const float LIBRE[6][2] = {{0, 1.6f}, {-3, -2.3f}, {3, -1.7f}, {0, -1.6f}, {-6, 3.6f}, {3.1f, 3.4f}};
     if (vieAssis(ac)) { int l[12], n = 0; for (int i = 0; i < AUB_TABLES && n < 12; i++) if (!viePris(v, ac, i)) l[n++] = i; if (!n) return 0; pl = l[djEntre(&VIE_R, 0, n - 1)]; tablePos(pl, &x, &z); x -= .85f; a = PI / 2; }
     else if (ac == AC_FLANER) { pl = djEntre(&VIE_R, 0, 5); x = LIBRE[pl][0]; z = LIBRE[pl][1]; a = djUn(&VIE_R) * 2 * PI; }
     else if (ac == AC_BAVARDER) { pl = viePris(v, ac, 0); x = pl ? 3.72f : 2.98f; z = -2.2f; a = pl ? -PI / 2 : PI / 2; }
     else if (ac == AC_LIVRE) { x = 1.9f; z = -3.35f; a = 2.6f; } else if (ac == AC_COURSES) { x = 5.1f; z = 2.25f; a = PI / 2; } else if (ac == AC_TABLEAU) { x = -6.5f; z = .95f; a = -PI / 2; } else if (ac == AC_CHAT) { x = 2.85f; z = 3.85f; a = 1.98f; }
     else if (ac == AC_MUSIQUE) { if (v->type != 9) return 0; if (travaux("scene")) { x = -4.95f; z = 4.6f; } else { x = -3.1f; z = 3.7f; } a = .25f; }
     else if (ac == AC_SORTIR) { x = PORTE_X; z = PORTE_Z; } else if (ac == AC_MONTER) { x = ESC_BAS; z = ESC_Z; }
-    if (ac != AC_FLANER && ac < AC_SORTIR && viePris(v, ac, pl)) return 0; v->ac = ac; v->place = pl; v->gx = x; v->gz = z; v->ga = a; v->la = 0; v->marche = 0; v->t = vieDuree(ac); return 1;
+    if (ac != AC_FLANER && ac < AC_SORTIR && viePris(v, ac, pl)) return 0; v->ac = ac; v->plat = plat; v->place = pl; v->gx = x; v->gz = z; v->ga = a; v->la = 0; v->marche = 0; v->t = vieDuree(ac); return 1;
 }
 /* ce qu'on a envie de faire, selon l'heure */
 static void vieChoisir(VieS *v) {
@@ -67,7 +83,7 @@ static void vieChoisir(VieS *v) {
     for (int essai = 0; essai < 6 && som > 0; essai++) { int r = djEntre(&VIE_R, 0, som - 1), i = 0; while (r >= w[i]) r -= w[i++]; if (vieAgir(v, i)) return; } vieAgir(v, AC_FLANER);
 }
 static VieS *vieNouveau(int type, int ch) { for (int i = 0; i < VIE_N; i++) if (!VIE[i].et) { VieS *v = &VIE[i]; memset(v, 0, sizeof *v); v->et = V_SALLE; v->type = type; v->ch = ch; v->x = PORTE_X; v->z = PORTE_Z; v->ang = PI / 2; return v; } return NULL; }
-static void vieArriver(VieS *v) { v->x = v->gx; v->z = v->gz; v->ang = v->ga; v->la = 1; }
+static void vieArriver(VieS *v) { if (v->ac == AC_MANGER && !repasServir(v) && !vieAgir(v, AC_BOIRE)) vieAgir(v, AC_FLANER); v->x = v->gx; v->z = v->gz; v->ang = v->ga; v->la = 1; }
 static VieS *vieDe(int ch) { for (int i = 0; i < VIE_N; i++) if (VIE[i].et && VIE[i].ch == ch && !VIE[i].part) return &VIE[i]; return NULL; }
 static int vieAuLit(int ch) { VieS *v = vieDe(ch); return v && v->et == V_LIT; }
 /* les gens de passage : combien à cette heure, et lesquels. Avant le premier service, personne ne connaît l'auberge */
@@ -79,9 +95,10 @@ static VieS *passantVenir(void) {
 }
 /* tout le monde à sa place d'un coup : on entre dans l'auberge, on a passé le temps, le service est fini */
 static void vieRecaler(void) {
-    memset(VIE, 0, sizeof VIE); AUB_TABLES = nbTables(); VIE_T = 4; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { VieS *v = vieNouveau(P.chQui[i] % CL_N, i); if (!v) break; if (nuitDort()) { v->et = V_LIT; continue; } vieChoisir(v); vieArriver(v); if (v->ac == AC_SORTIR) v->et = V_DEHORS; }
+    int n0 = REPAS.n, p0 = REPAS.po; memset(VIE, 0, sizeof VIE); AUB_TABLES = nbTables(); VIE_T = 4; for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) { VieS *v = vieNouveau(P.chQui[i] % CL_N, i); if (!v) break; if (nuitDort()) { v->et = V_LIT; continue; } vieChoisir(v); vieArriver(v); if (v->ac == AC_SORTIR) v->et = V_DEHORS; }
     for (int i = 0; i < MATINAUX.n; i++) { VieS *v = vieNouveau(MATINAUX.type[i], -1); if (!v) break; v->part = 1; if (vieAgir(v, AC_MANGER) || vieAgir(v, AC_FLANER)) vieArriver(v); } MATINAUX.n = 0;
     for (int n = passantsVoulus(); n > 0; n--) { VieS *v = passantVenir(); if (!v) break; vieChoisir(v); vieArriver(v); v->t *= .3f + .7f * djUn(&VIE_R); }
+    if ((n0 = REPAS.n - n0) > 0) message(0xffd447, n0 > 1 ? "À table : %d plats servis, +%d or" : "À table : %d plat servi, +%d or", n0, REPAS.po - p0);
 }
 /* la cloche a sonné : ceux qui traînaient laissent leur table */
 static void vieService(void) { for (int i = 0; i < VIE_N; i++) if (VIE[i].et == V_SALLE) { VIE[i].part = 1; vieAgir(&VIE[i], AC_SORTIR); } }
@@ -102,7 +119,7 @@ static void vieMaj(float dt) {
     for (int i = 0; i < VIE_N; i++) { VieS *v = &VIE[i]; if (v->et == V_HAUT) { vieHaut(v, dt); continue; }
         if (v->et == V_DEHORS) { if (nuitDort()) v->t = fminf(v->t, 2 + v->ch); if ((v->t -= dt) <= 0) { v->et = V_SALLE; v->x = PORTE_X; v->z = PORTE_Z; v->an.pret = 0; if (nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); } continue; }
         if (v->et != V_SALLE) continue;
-        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
+        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_MANGER) { int p0 = REPAS.po; if (!repasServir(v)) { if (v->part) vieAgir(v, AC_SORTIR); else vieChoisir(v); } else if (!HAUT.on) { if (REPAS.po > p0) { nombre(v->x, 1.8f, v->z, 0xffd447, 24, "+%d", REPAS.po - p0); etincelles(v->x, 1.4f, v->z, HX("#ffd447"), 5, 1.6f); } sfx_achat(); } } if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
         v->ang = angleVers(v->ang, v->ga, 1 - expf(-dt * 8)); if ((v->t -= dt) > 0) continue; v->n++;
         if (v->part || (v->ch < 0 && (v->n >= 3 || passants() > passantsVoulus()))) vieAgir(v, AC_SORTIR); else if (v->ch >= 0 && nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); }
 }
@@ -120,7 +137,7 @@ static void tempsPasser(int but) {
 static int vieQuelquun(void) { for (int i = 0; i < NCHA; i++) if (P.chEtat[i] == CH_OCCUPEE) return 1; return 0; }
 static const char *vieDire(const VieS *v) {
     static const char *T[AC_N] = {"flâne", "mange", "boit un verre", "fait la sieste", "feuillette le grand livre", "bavarde", "fait ses courses", "lit le tableau", "caresse le chat", "joue un air", "sort", "monte se coucher"};
-    if (v->et == V_HAUT) return v->part ? "descend déjeuner" : "va se coucher"; if (v->ac == AC_SORTIR) return v->ch >= 0 && !v->part ? "va prendre l'air" : "s'en va"; if (v->ac == AC_MONTER) return T[AC_MONTER]; if (!v->la) return NULL; if (v->ac == AC_FLANER && v->type == CL_FANTOME) return "hante la salle, très poliment"; if (v->ac == AC_MANGER) { int h = P.heure / 60; return h < 11 ? "prend son petit déjeuner" : h < 17 ? "déjeune" : "dîne"; } if (v->ac == AC_BAVARDER && !viePris(v, AC_BAVARDER, !v->place)) return "attend quelqu'un"; return T[v->ac];
+    if (v->et == V_HAUT) return v->part ? "descend déjeuner" : "va se coucher"; if (v->ac == AC_SORTIR) return v->ch >= 0 && !v->part ? "va prendre l'air" : "s'en va"; if (v->ac == AC_MONTER) return T[AC_MONTER]; if (!v->la) return NULL; if (v->ac == AC_FLANER && v->type == CL_FANTOME) return "hante la salle, très poliment"; if (v->ac == AC_MANGER) { static char b[120]; int h = P.heure / 60; snprintf(b, sizeof b, "%s : %s", h < 11 ? "petit déjeuner" : h < 17 ? "déjeune" : "dîne", v->plat >= 0 ? REC[v->plat].nom : "..."); return b; } if (v->ac == AC_BAVARDER && !viePris(v, AC_BAVARDER, !v->place)) return "attend quelqu'un"; return T[v->ac];
 }
 static void vieDessiner(int haut) {
     for (int i = 0; i < VIE_N; i++) { VieS *v = &VIE[i]; if (v->et != (haut ? V_HAUT : V_SALLE)) continue; Etat e = ETAT0; float y = 0; int la = v->la && !haut; if (la) {

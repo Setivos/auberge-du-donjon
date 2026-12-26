@@ -210,6 +210,9 @@ def verifier(nom, d):
             for k, a, b in (('secondes_par_heure', 5, 600), ('lever', 5, 11), ('coucher', 18, 23)):
                 if not isinstance(r, dict) or not nombre(r.get(k), a, b) or r[k] != int(r[k]):
                     e.append(f'Journée : « {k} » doit être un entier de {a} à {b}.')
+            for k, b in (('repas_prix', 300), ('plats_gardes', 99)):      # (absents d'un contenu d'avant les repas payés)
+                if isinstance(r, dict) and k in r and (not nombre(r[k], 0, b) or r[k] != int(r[k])):
+                    e.append(f'Journée : « {k} » doit être un entier de 0 à {b}.')
         e += verifier_service(d, ids)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')

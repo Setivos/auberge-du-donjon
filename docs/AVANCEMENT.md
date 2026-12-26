@@ -39,6 +39,11 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Équilibre comparé sur 12 parties de trois soirées : 930 or par service au lieu de 810, avec un robot qui réussit tous les gestes ; autant d'achats qu'avant (10,8 contre 10,6).
 - Tout se règle dans l'admin (Auberge, Recettes). Un NAS d'avant ce lot marche : le jeu complète avec son propre contenu, sans toucher aux prix du NAS. Test `cuisine`.
 
+## Fait (lot 7)
+- **Les repas hors du service** se servent vraiment : le plat (selon les goûts et l'heure) sort du garde-manger, son prix entre dans la bourse, et l'étiquette du client dit ce qu'il mange. Sans plat pour lui, il fait autre chose. Retirer un plat de la carte le met à l'abri.
+- Tant que la salle n'a pas servi, **dix plats restent gardés** pour le service. Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
+- Mesuré sur 12 parties de trois soirées : 10,4 achats contre 10,8, donc pas d'or facile. Test `journee`.
+
 ## Pas encore fait
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
@@ -60,7 +65,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.
 - La salle ouvre une fois par descente : chaque moitié du jeu nourrit l'autre, sans répétition.
 - Le donjon du jour est commun, les échos sont personnels : on se compare et on peut rejouer autant qu'on veut.
-- Les clients de passage sont pour l'ambiance : ils ne paient rien et ne prennent rien au garde-manger ; sinon, attendre rapporterait plus que descendre. Ils n'arrivent qu'après le premier service.
+- Hors du service, qui mange prend un plat de la carte au garde-manger et le paie, sans pourboire ni cœur : le service rapporte plus pour le même plat, et attendre ne rapporte que ce que le garde-manger contient. Les autres occupations ne coûtent et ne paient rien. Les clients de passage n'arrivent qu'après le premier service.
 - L'horloge de l'auberge n'a rien à voir avec le jour du donjon, qui change toujours à 5 h, heure réelle.
 - La salle ouvre toujours une seule fois par descente, quel que soit le moment : on choisit son moment, on ne sert pas trois fois.
 - Un employé se paie une seule fois, sans salaire. Gaspard attend la fin de « Parfait » pour prendre un plat : le joueur garde l'avantage.

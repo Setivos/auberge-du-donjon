@@ -649,7 +649,9 @@
  "reglages_journee": {
   "secondes_par_heure": 30,
   "lever": 7,
-  "coucher": 22
+  "coucher": 22,
+  "repas_prix": 100,
+  "plats_gardes": 10
  },
  "moments": [
   {

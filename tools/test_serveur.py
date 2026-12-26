@@ -43,7 +43,7 @@ try:
     for k, v in (('nuit', -1), ('travaux', 'nexiste-pas'), ('couleurs', ['bleu'])):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'une chambre fausse est refusée ({k} = {v})'); g[k] = s
     g = a['reglages_journee']
-    for k, v in (('secondes_par_heure', 0), ('lever', 14), ('coucher', 22.5)):
+    for k, v in (('secondes_par_heure', 0), ('lever', 14), ('coucher', 22.5), ('repas_prix', -1), ('plats_gardes', 200)):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'une journée fausse est refusée ({k} = {v})'); g[k] = s
     for g, k, v in ((a['clients'][0], 'gouts', ['caillou']), (a['clients'][0], 'cadeau', {'sorte': 'objet', 'objet': 'nexiste-pas', 'nombre': 1}), (a['clients'][0], 'phrases', {'aime': []}), (a['moments'][1], 'debut', 3), (a['reglages_service'], 'brule_apres', -1)):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'un service faux est refusé ({k} = {v})'); g[k] = s
