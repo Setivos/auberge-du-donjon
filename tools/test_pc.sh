@@ -10,6 +10,7 @@
 #   tools/test_pc.sh gardiens     l'attaque à lui de chaque gardien
 #   tools/test_pc.sh tactile      de vrais doigts, sur un écran de téléphone
 #   tools/test_pc.sh betes        une image par monstre
+#   tools/test_pc.sh galerie      tous les personnages et tous les monstres, de près, en mouvement
 #   tools/test_pc.sh serveur      le serveur, son admin, et le jeu qui prend son contenu
 #   tools/test_pc.sh tout         tout ce qui a un verdict
 set -e

@@ -1,68 +1,34 @@
-/* modeles.h — les modèles 3D : monstres (« formes » de monstres.json), héros et armes aux trois couleurs choisies, décors de chaque biome */
+/* modeles.h — les modèles 3D : les formes de monstres.json, les armes et la tenue du héros aux trois couleurs choisies, les clients (gens.h) */
 #pragma once
-static M4 poser3(float x, float y, float z, float a, float e) { return m4mul(m4trans(v3(x, y, z)), m4mul(m4rotY(a), m4echelle(v3(e, e, e)))); }
-static V3 jv3(cJSON *a, float d) { return a ? v3((float)cJSON_GetArrayItem(a, 0)->valuedouble, (float)cJSON_GetArrayItem(a, 1)->valuedouble, (float)cJSON_GetArrayItem(a, 2)->valuedouble) : v3(d, d, d); }
-static void formesAjouter(Constr *c, cJSON *formes, V3 c1, V3 c2) {
-    cJSON *f; cJSON_ArrayForEach(f, formes) {
-        V3 p = jv3(cJSON_GetObjectItem(f, "p"), 0), t = jv3(cJSON_GetObjectItem(f, "t"), .1f), r = jv3(cJSON_GetObjectItem(f, "r"), 0); const char *g = jstr(f, "f", "sphere"), *k = jstr(f, "c", "1");
-        V3 col = !strcmp(k, "1") ? c1 : !strcmp(k, "2") ? c2 : couleurHex(k); float lum = jnum(f, "lum", 0), haut = jnum(f, "haut", t.x) / (t.x > .001f ? t.x : 1);
-        for (int m = 0; m < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); m++) { if (m) { p.x = -p.x; r.y = -r.y; r.z = -r.z; } M4 mt = transfo(p, r, t); float gr = fmaxf(t.x, fmaxf(t.y, t.z));
-            if (!strcmp(g, "boite")) cBoite(c, mt, col, lum); else if (!strcmp(g, "cylindre")) cTronc(c, mt, 1, haut, col, lum, 12); else if (!strcmp(g, "cone")) cTronc(c, mt, 1, 0, col, lum, 8); else if (!strcmp(g, "prisme")) cPrisme(c, mt, col, lum);
-            else cSphere(c, mt, col, lum, gr > .2f ? 14 : gr > .08f ? 10 : 6, gr > .2f ? 9 : gr > .08f ? 6 : 4); } }
-}
-static Mesh envoyerVide(Constr *c) { Mesh m = envoyer(c); free(c->v); c->v = NULL; c->n = c->cap = 0; return m; }
-static Mesh *monstreMesh(int i) { MonstreT *m = &MON[i]; if (!m->mesh.vbo) { Constr c = {0}; formesAjouter(&c, m->formes, m->c1, m->c2); m->mesh = envoyerVide(&c); } return &m->mesh; }
-
-#define HX(h) couleurHex(h)
-#define BT(px,py,pz,tx,ty,tz,col) cBoite(c, transfo(v3(px,py,pz), v3(0,0,0), v3(tx,ty,tz)), col, 0)
-#define SP3(px,py,pz,tx,ty,tz,col) cSphere(c, transfo(v3(px,py,pz), v3(0,0,0), v3(tx,ty,tz)), col, 0, 12, 8)
-#define CY(px,py,pz,r,h,col) cTronc(c, transfo(v3(px,py,pz), v3(0,0,0), v3(r,h,r)), 1, 1, col, 0, 12)
 static V3 teinteV(const InvE *i, int k) { return i ? TEI[i->e.teinte[k]].c : v3(.8f, .8f, .8f); }
-/* l'arme, tenue par le manche à l'origine, pointée vers +y */
+/* l'arme, tenue par le manche à l'origine, pointée vers +y, le tranchant vers +z */
 static void armeFormes(Constr *c, const InvE *i) {
-    if (!i) return; const Piece *p = &PIE[i->e.piece]; V3 a = teinteV(i, 0), b = teinteV(i, 1), d = teinteV(i, 2); float g = 1 + p->niv * .012f; float lum = i->e.rarete >= RA_EPIQUE ? .25f : 0;
-    CY(0, 0, 0, .035f, .26f, b);
+    if (!i) return; const Piece *p = &PIE[i->e.piece]; V3 a = teinteV(i, 0), b = teinteV(i, 1), d = teinteV(i, 2), cl = assombrir(a, 1.25f), so = assombrir(b, .7f); float g = 1 + p->niv * .012f, lum = i->e.rarete >= RA_EPIQUE ? .25f : 0; M4 M = m4id();
+    TX(TX_BOIS, 2); TOUR(M, b, 12, {-.15f, 0}, {-.145f, .03f}, {-.12f, .04f}, {-.09f, .032f}, {0, .036f}, {.09f, .031f}, {.13f, .034f}); TX(TX_CUIR, 3); for (int k = 0; k < 4; k++) cTronc(c, FO(0, -.06f + k * .045f, 0, 8, 0, 0, .039f, .016f, .039f), 1, 1, so, 0, 10);
     switch (p->fam) {
-    case FM_COUTEAU: cBoite(c, transfo(v3(0, .36f * g, 0), v3(0, 0, 0), v3(.02f, .24f * g, .06f)), a, lum); BT(0, .34f * g, .062f, .012f, .2f * g, .012f, d); cPrisme(c, transfo(v3(0, .66f * g, 0), v3(0, 90, 0), v3(.06f, .07f, .02f)), a, lum); break;
-    case FM_HACHOIR: cBoite(c, transfo(v3(0, .4f, .1f), v3(0, 0, 0), v3(.025f, .22f * g, .17f * g)), a, lum); BT(0, .5f, .2f, .032f, .03f, .03f, d); BT(0, .1f, 0, .04f, .03f, .04f, d); break;
-    case FM_ROULEAU: cTronc(c, transfo(v3(0, .48f * g, 0), v3(0, 0, 0), v3(.11f * g, .56f * g, .11f * g)), 1, 1, a, lum, 12); CY(0, .24f * g, 0, .118f * g, .05f, d); CY(0, .72f * g, 0, .118f * g, .05f, d); CY(0, .82f * g, 0, .035f, .16f, b); break;
-    case FM_BROCHE: CY(0, .4f, 0, .03f, 1.2f, b); cTronc(c, transfo(v3(0, 1.17f, 0), v3(0, 0, 0), v3(.08f * g, .36f * g, .08f * g)), 1, 0, a, lum, 6); SP3(0, .96f, 0, .07f, .05f, .07f, d); break;
-    case FM_POELE: cTronc(c, transfo(v3(0, .5f * g, 0), v3(90, 0, 0), v3(.24f * g, .07f, .24f * g)), 1, 1.1f, a, lum, 14); cTronc(c, transfo(v3(0, .5f * g, .045f), v3(90, 0, 0), v3(.2f * g, .02f, .2f * g)), 1, 1, d, 0, 14); break;
-    default: CY(0, .3f, 0, .025f, .5f, b); cSphere(c, transfo(v3(0, .66f, .02f), v3(0, 0, 0), v3(.12f * g, .1f * g, .12f * g)), a, lum, 12, 8); cSphere(c, transfo(v3(0, .72f, .05f), v3(0, 0, 0), v3(.07f, .07f, .07f)), d, .8f, 10, 6); }
+    case FM_COUTEAU: { TX(TX_METAL, 2); cBoite(c, FO(0, .145f, .01f, 0, 0, 0, .045f, .022f, .075f), d, 0); float h = .5f * g; cBoite(c, FO(0, .15f + h / 2, 0, 0, 0, 0, .017f, h / 2, .05f), a, lum);
+        cPrisme(c, FO(0, .15f + h / 2, .066f, 90, 0, 0, .015f, .024f, h / 2), cl, lum); cPrisme(c, FO(0, .15f + h + .05f, .017f, 0, 90, 0, .07f, .06f, .015f), cl, lum); UNI; cBoite(c, FO(0, .15f + h * .42f, -.008f, 0, 0, 0, .019f, h * .36f, .008f), d, lum); break; }
+    case FM_HACHOIR: TX(TX_METAL, 1.8f); cTronc(c, FO(0, .17f, 0, 0, 0, 0, .04f, .06f, .04f), 1, 1.1f, d, 0, 12); cBoite(c, FO(0, .4f, .09f, 0, 0, 0, .021f, .21f * g, .15f * g), a, lum); cPrisme(c, FO(0, .4f, .09f + .185f * g, 90, 0, 0, .02f, .035f, .21f * g), cl, lum); cBoite(c, FO(0, .4f, .09f - .15f * g, 0, 0, 0, .028f, .215f * g, .018f), so, 0); UNI; cTronc(c, FO(0, .4f + .13f * g, .02f, 0, 0, 90, .035f, .046f, .035f), 1, 1, d, 0, 12); for (int k = 0; k < 2; k++) cSphere(c, FO(0, .3f + k * .06f, -.03f, 0, 0, 0, .027f, .014f, .014f), d, 0, 8, 5); break;
+    case FM_ROULEAU: TX(p->niv >= 8 && p->niv < 14 ? TX_PIERRE : TX_BOIS, 1.5f); { float r = .105f * g, l = .56f * g, y0 = .16f; const float P_[][2] = {{y0, 0}, {y0, r * .8f}, {y0 + .025f, r}, {y0 + l - .025f, r}, {y0 + l, r * .8f}, {y0 + l, 0}}; cTour(c, M, P_, 6, a, lum, 18); TX(TX_METAL, 1.5f); cTronc(c, FO(0, y0 + .09f, 0, 0, 0, 0, r * 1.05f, .045f, r * 1.05f), 1, 1, d, 0, 18); cTronc(c, FO(0, y0 + l - .09f, 0, 0, 0, 0, r * 1.05f, .045f, r * 1.05f), 1, 1, d, 0, 18); TX(TX_BOIS, 2); cTronc(c, FO(0, y0 + l + .06f, 0, 0, 0, 0, .032f, .13f, .032f), 1, 1.1f, b, 0, 12); cSphere(c, FO(0, y0 + l + .13f, 0, 0, 0, 0, .04f, .03f, .04f), b, 0, 10, 6); } break;
+    case FM_BROCHE: TX(TX_BOIS, 1.6f); cTronc(c, FO(0, .35f, 0, 0, 0, 0, .027f, 1.15f, .027f), 1, .9f, b, 0, 12); cSphere(c, FO(0, -.24f, 0, 0, 0, 0, .04f, .04f, .04f), d, 0, 10, 6); TX(TX_METAL, 1.8f); cTronc(c, FO(0, .93f, 0, 0, 0, 0, .042f, .1f, .042f), 1, .8f, d, 0, 12); cTronc(c, FO(0, .97f + .19f * g, 0, 0, 0, 0, .075f * g, .38f * g, .03f), 1, 0, a, lum, 4); cTronc(c, FO(0, .97f + .19f * g, 0, 0, 0, 0, .03f, .38f * g, .075f * g), 1, 0, cl, lum, 4); for (int s = -1; s <= 1; s += 2) cTronc(c, FO(.085f * s, .98f, 0, 0, 0, -34 * s, .02f, .14f, .02f), 1, 0, a, lum, 8); TX(TX_TISSU, 2); for (int s = -1; s <= 1; s += 2) cBoite(c, FO(.035f * s, .82f, 0, 0, 0, 12 * s, .018f, .07f, .008f), d, 0); break;
+    case FM_POELE: { TX(TX_METAL, 1.6f); float r = .235f * g; M4 t = FO(0, .22f + r, 0, 90, 0, 0, r, .07f, r); static const float P_[][2] = {{-.5f, 0}, {-.5f, .82f}, {-.35f, .92f}, {.5f, 1.06f}, {.5f, 1}, {-.2f, .87f}, {-.28f, .8f}, {-.28f, 0}}; cTour(c, t, P_, 8, a, lum, 22); TX(TX_MARTELE, 2); cTronc(c, FO(0, .22f + r, -.012f, 90, 0, 0, r * .72f, .012f, r * .72f), 1, 1, d, lum, 22); TX(TX_METAL, 2); cBoite(c, FO(0, .19f, 0, 0, 0, 0, .026f, .07f, .014f), so, 0); for (int k = 0; k < 2; k++) cSphere(c, FO(0, .16f + k * .06f, .014f, 0, 0, 0, .012f, .012f, .01f), d, 0, 7, 5); break; }
+    default: { TX(TX_BOIS, 2); cTronc(c, FO(0, .33f, 0, 0, 0, 0, .021f, .5f, .021f), 1, 1.15f, b, 0, 12); TX(TX_METAL, 2); cTronc(c, FO(0, .56f, 0, 0, 0, 0, .034f, .05f, .034f), 1, 1, d, 0, 12); static const float P_[][2] = {{-1, 0}, {-.95f, .35f}, {-.7f, .75f}, {-.2f, .98f}, {.1f, 1}, {.1f, .9f}, {-.2f, .87f}, {-.6f, .6f}, {-.8f, 0}}; cTour(c, FO(0, .68f, .02f, 38, 0, 0, .115f * g, .1f * g, .115f * g), P_, 9, a, lum, 18); UNI; cSphere(c, FO(0, .71f, .045f, 0, 0, 0, .07f, .07f, .07f), d, .8f, 14, 9); cSphere(c, FO(.05f, .83f, .07f, 0, 0, 0, .022f, .022f, .022f), d, .9f, 8, 5); cSphere(c, FO(-.04f, .88f, .03f, 0, 0, 0, .015f, .015f, .015f), d, .9f, 8, 5); break; } }
 }
-static struct { Mesh corps, jambe, arme, bras; } HM;
+/* ---- le héros : sa tenue suit ce qu'il porte, et les trois teintes de chaque pièce ---- */
+static struct { Perso p; Mesh arme; Anim an[2]; } HM;      /* an : dans le jeu, et dans le portrait des menus */
 static void herosRefaire(void) {
-    liberer(&HM.corps); liberer(&HM.jambe); liberer(&HM.arme); liberer(&HM.bras);
-    InvE *t = porteE(EM_TETE), *co = porteE(EM_CORPS), *pi = porteE(EM_PIEDS), *bi = porteE(EM_BIJOU); V3 peau = HX("#f2c39c"), noir = HX("#2a2028"), ch = HX("#8a4a2a"), c1 = teinteV(co, 0), c2 = teinteV(co, 1), c3 = teinteV(co, 2);
-    Constr k = {0}, *c = &k;
-    cTronc(c, transfo(v3(0, .56f, 0), v3(0, 0, 0), v3(.24f, .44f, .19f)), 1.05f, .8f, c2, 0, 14);                       /* le corps, et le tablier devant */
-    cTronc(c, transfo(v3(0, .52f, .035f), v3(0, 0, 0), v3(.235f, .4f, .185f)), 1.05f, .72f, c1, 0, 14); BT(0, .6f, .215f, .03f, .03f, .015f, c3); BT(0, .5f, .23f, .03f, .03f, .015f, c3);
-    if (co && PIE[co->e.piece].niv >= 12) { SP3(.23f, .76f, 0, .12f, .08f, .13f, c1); SP3(-.23f, .76f, 0, .12f, .08f, .13f, c1); }
-    SP3(0, 1.03f, 0, .27f, .26f, .25f, peau); SP3(0, 1.1f, -.06f, .285f, .25f, .24f, ch); SP3(.1f, 1.02f, .225f, .045f, .06f, .03f, noir); SP3(-.1f, 1.02f, .225f, .045f, .06f, .03f, noir); SP3(.115f, 1.045f, .252f, .014f, .018f, .01f, HX("#ffffff")); SP3(-.085f, 1.045f, .252f, .014f, .018f, .01f, HX("#ffffff"));
-    SP3(.17f, .94f, .19f, .04f, .025f, .02f, HX("#ff9d8a")); SP3(-.17f, .94f, .19f, .04f, .025f, .02f, HX("#ff9d8a")); SP3(0, .94f, .245f, .03f, .012f, .01f, HX("#b0503c"));
-    if (t) { V3 a = teinteV(t, 0), b = teinteV(t, 1), d = teinteV(t, 2); const char *id = PIE[t->e.piece].id;
-        if (strstr(id, "toque")) { CY(0, 1.32f, -.02f, .21f, .14f, b); CY(0, 1.42f, -.02f, .2f, .12f, a); SP3(0, 1.55f, -.02f, .29f, .15f, .28f, a); SP3(.14f, 1.6f, .08f, .13f, .11f, .13f, a); if (strstr(id, "etoil")) for (int s = 0; s < 5; s++) SP3(.21f * sinf(s * 1.25f - 2.5f), 1.33f, -.02f + .21f * cosf(s * 1.25f - 2.5f), .03f, .03f, .03f, d); }
-        else if (strstr(id, "marmite") || strstr(id, "heaume")) { cTronc(c, transfo(v3(0, 1.26f, -.02f), v3(0, 0, 0), v3(.31f, .24f, .3f)), 1, .92f, a, 0, 14); CY(0, 1.15f, -.02f, .33f, .04f, b); BT(.34f, 1.26f, 0, .05f, .03f, .06f, b); BT(-.34f, 1.26f, 0, .05f, .03f, .06f, b); SP3(0, 1.41f, 0, .05f, .05f, .05f, d); }
-        else if (strstr(id, "bonnet")) { SP3(0, 1.28f, -.02f, .37f, .2f, .36f, a); SP3(.2f, 1.38f, .15f, .06f, .05f, .06f, d); SP3(-.14f, 1.42f, .1f, .07f, .05f, .07f, d); CY(0, 1.17f, -.02f, .27f, .05f, b); }
-        else if (strstr(id, "lunettes")) { cTronc(c, transfo(v3(.11f, 1.12f, .25f), v3(80, 0, 0), v3(.08f, .05f, .08f)), 1, 1, a, 0, 12); cTronc(c, transfo(v3(-.11f, 1.12f, .25f), v3(80, 0, 0), v3(.08f, .05f, .08f)), 1, 1, a, 0, 12); CY(0, 1.13f, -.01f, .285f, .05f, b); }
-        else if (strstr(id, "capuche")) { SP3(0, 1.12f, -.09f, .33f, .32f, .27f, a); cTronc(c, transfo(v3(0, 1.4f, -.2f), v3(-50, 0, 0), v3(.13f, .28f, .13f)), 1, 0, a, 0, 10); BT(0, .82f, .2f, .05f, .03f, .02f, d); }
-        else { CY(0, 1.32f, -.02f, .22f, .1f, a); for (int s = 0; s < 6; s++) cTronc(c, transfo(v3(.2f * sinf(s * 1.047f), 1.43f, -.02f + .2f * cosf(s * 1.047f)), v3(0, 0, 0), v3(.05f, .15f, .05f)), 1, 0, a, .1f, 6); SP3(0, 1.32f, .2f, .04f, .04f, .03f, d); } }
-    if (bi) cSphere(c, transfo(v3(0, .77f, .19f), v3(0, 0, 0), v3(.045f, .045f, .03f)), teinteV(bi, 1), .4f, 8, 6);
-    HM.corps = envoyerVide(c);
-    V3 a = teinteV(pi, 0); CY(0, -.12f, 0, .075f, .22f, c2); SP3(0, -.25f, .05f, .1f, .08f, .15f, pi ? a : peau); BT(0, -.31f, .05f, .09f, .02f, .14f, pi ? teinteV(pi, 1) : peau); HM.jambe = envoyerVide(c);
-    cTronc(c, transfo(v3(0, -.11f, 0), v3(0, 0, 0), v3(.065f, .22f, .065f)), 1, 1.1f, c2, 0, 10); SP3(0, -.25f, 0, .075f, .075f, .075f, peau); HM.bras = envoyerVide(c);
-    armeFormes(c, porteE(EM_ARME)); HM.arme = envoyerVide(c);
+    InvE *t = porteE(EM_TETE), *co = porteE(EM_CORPS), *pi = porteE(EM_PIEDS), *bi = porteE(EM_BIJOU); Allure a; memset(&a, 0, sizeof a); V3 c1 = teinteV(co, 0), c2 = teinteV(co, 1), c3 = teinteV(co, 2);
+    a.peau = HX("#f4c8a4"); a.chev = HX("#8a4a2a"); a.oeil = HX("#4a7a3a"); a.coiffure = CO_EPIS; a.gros = 1; a.joues = 1; a.haut = co ? c2 : HX("#efe6d2"); a.bas = co ? assombrir(c2, .62f) : HX("#6a5a4a"); a.tab = c1; a.acc = c3; a.pied = pi ? teinteV(pi, 0) : HX("#8a5f3c"); a.tenue = TE_CEINTURE;
+    if (co) { const char *id = PIE[co->e.piece].id; if (strstr(id, "gilet")) { a.haut = c1; a.bas = c2; a.txHaut = TX_VICHY; a.tenue = TE_BOUTONS | TE_CEINTURE | TE_ECHARPE; } else if (strstr(id, "manteau")) { a.haut = c1; a.bas = c2; a.txHaut = TX_MOUSSE; a.tenue = TE_MANTEAU | TE_CEINTURE | TE_EPAULES; } else if (strstr(id, "veste")) { a.haut = c1; a.tab = c2; a.bas = assombrir(c2, .7f); a.tenue = TE_TABLIER | TE_BOUTONS | TE_ECHARPE; } else if (strstr(id, "cuirasse")) a.tenue = TE_PLASTRON | TE_EPAULES | TE_CEINTURE | TE_GANTS; else if (strstr(id, "robe")) { a.haut = c1; a.bas = c1; a.acc = c2; a.tenue = TE_ROBE | TE_CAPE | TE_CEINTURE; } else if (strstr(id, "fourrure")) { a.haut = c1; a.bas = c2; a.txHaut = TX_LAINE; a.tenue = TE_MANTEAU | TE_ECHARPE | TE_BOUTONS; } else if (strstr(id, "ignifuge")) a.tenue = TE_TABLIER | TE_GANTS | TE_EPAULES; else a.tenue = TE_TABLIER; }
+    if (t) { static const struct { const char *mot; int ch; } M[] = {{"etoil", CH_ETOILE}, {"toque", CH_TOQUE}, {"marmite", CH_MARMITE}, {"heaume", CH_CASQUE}, {"bonnet", CH_BONNET}, {"lunettes", CH_LUNETTES}, {"capuche", CH_CAPUCHE}}; const char *id = PIE[t->e.piece].id; a.chapeau = CH_COURONNE; for (int i = 0; i < 7; i++) if (strstr(id, M[i].mot)) { a.chapeau = M[i].ch; break; } a.ch1 = teinteV(t, 0); a.ch2 = teinteV(t, 1); a.ch3 = teinteV(t, 2); }
+    persoHumain(&a); Constr *c = &PX.c;
+    if (pi) for (int k = 0; k < 2; k++) { float x = PX.piv[B_PIED + k].x; UNI; TUBE(teinteV(pi, 1), 14, {x, .13f, -.008f, .05f, .05f}, {x, .132f, -.008f, .074f, .076f}, {x, .162f, -.008f, .074f, .076f}, {x, .163f, -.008f, .05f, .05f}); BOULE(x, .098f, .085f, .028f, .018f, .03f, teinteV(pi, 2), 8, 5); pPoids(B_PIED + k); }
+    if (bi) { UNI; TUBE(teinteV(bi, 0), 16, {0, .735f, .012f, .142f, .125f}, {0, .748f, .01f, .136f, .118f}); cSphere(c, transfo(v3(0, .7f, .158f), v3(0, 0, 0), v3(.032f, .036f, .02f)), teinteV(bi, 1), .4f, 10, 7); cSphere(c, transfo(v3(0, .738f, .14f), v3(0, 0, 0), v3(.014f, .014f, .014f)), teinteV(bi, 2), .2f, 8, 5); pPoids(B_TORSE); }
+    persoFin(&HM.p); liberer(&HM.arme); Constr k = {0}; armeFormes(&k, porteE(EM_ARME)); if (k.n) HM.arme = envoyerVide(&k);
 }
-/* le héros : phase de marche, coup (0 à 1, −1 : aucun), roulade (0 à 1, −1) */
-static void herosDessiner(V3 p, float ang, float marche, float vit, float coup, int combo, float roule, float ech, float r, float g, float b) {
-    float saut = fabsf(sinf(marche)) * .05f * vit; M4 m = poser3(p.x, p.y + saut, p.z, ang, ech);
-    if (roule >= 0) m = m4mul(m, m4mul(m4trans(v3(0, .55f, 0)), m4mul(m4rotX(roule * 2 * PI), m4trans(v3(0, -.55f, 0)))));
-    float tor = coup >= 0 ? sinf(coup * PI) * (combo % 2 ? -.5f : .5f) : 0; M4 mc = m4mul(m, m4rotY(tor));
-    dessiner(&HM.corps, mc, r, g, b, 1);
-    for (int k = -1; k <= 1; k += 2) dessiner(&HM.jambe, m4mul(m, m4mul(m4trans(v3(.11f * k, .33f, 0)), m4rotX(sinf(marche) * k * .8f * vit))), r, g, b, 1);
-    dessiner(&HM.bras, m4mul(mc, m4mul(m4trans(v3(-.27f, .75f, 0)), m4mul(m4rotZ(-.3f), m4rotX(-sinf(marche) * .7f * vit)))), r, g, b, 1);
-    float bx = -.3f + sinf(marche) * .5f * vit, bz = .25f, by = 0; int lance = S.fam == FM_BROCHE;
-    if (coup >= 0) { float u = coup < .35f ? coup / .35f : 1 - (coup - .35f) / .65f * .7f; if (lance || S.fam == FM_LOUCHE) { bx = -1.45f; by = 0; bz = .1f; mc = m4mul(mc, m4trans(v3(0, 0, .35f * u))); } else { bx = -2.2f + 1.3f * u; by = (combo % 2 ? 1 : -1) * (1.1f - 2.2f * u); } }
-    M4 br = m4mul(mc, m4mul(m4trans(v3(.27f, .75f, 0)), m4mul(m4rotY(by), m4mul(m4rotX(bx), m4rotZ(bz))))); dessiner(&HM.bras, br, r, g, b, 1);
-    dessiner(&HM.arme, m4mul(br, m4mul(m4trans(v3(0, -.25f, 0)), m4rotX(coup >= 0 ? (lance ? PI : PI * .8f) : .9f))), r, g, b, 1);
+static int herosStyle(void) { return S.fam == FM_BROCHE ? 2 : S.fam == FM_LOUCHE ? 3 : S.fam == FM_HACHOIR || S.fam == FM_ROULEAU ? 1 : 0; }
+/* n : 0 dans le jeu, 1 dans le portrait ; mains : si non nul, reçoit la place des deux paumes (les plats qu'on porte) */
+static void herosDessiner(int n, V3 p, float ang, const Etat *e, float ech, float r, float g, float b, V3 *mains) {
+    Anim *q = &HM.an[n]; M4 m; persoDessiner(&HM.p, q, e, p.x, p.y, p.z, ang, ech, r, g, b, &m); if (mains) for (int k = 0; k < 2; k++) mains[k] = m4point(persoMain(&HM.p, q, m, k), v3(0, 0, 0));
+    if (e->tient && HM.arme.vbo) dessiner(&HM.arme, m4mul(persoMain(&HM.p, q, m, 1), m4rotX(q->arme)), r, g, b, 1);
 }

@@ -23,7 +23,7 @@ enum { CP_FONCEUR, CP_SAUTEUR, CP_TIREUR, CP_EMBUSQUE, CP_ESSAIM, CP_GARDIEN, CP
 static const char *CP_ID[CP_N] = {"fonceur", "sauteur", "tireur", "embusque", "essaim", "gardien", "voleur", "soigneur", "poseur", "kamikaze", "duelliste", "invocateur", "gardien-etage"};
 
 typedef struct { char id[40], nom[48], genre[16], source[40]; int rarete, prix; } Objet;
-typedef struct { char id[40], nom[48], desc[200], butin[56], biome[24]; int e0, e1, boss, cp, pv, atq, def, xp, element, faible; float vit, taille; V3 c1, c2; cJSON *formes; Mesh mesh; } MonstreT;
+typedef struct { char id[40], nom[48], desc[200], butin[56], biome[24]; int e0, e1, boss, cp, pv, atq, def, xp, element, faible; float vit, taille; V3 c1, c2; cJSON *formes; char squelette[24], tx[2][16]; } MonstreT;
 typedef struct { char id[40], nom[48], trait[120], pouvoir[20]; int em, fam, niv, atq, def, val, coup; int teinte[3]; char zone[3][16]; } Piece;
 typedef struct { char id[24], nom[32], effet[24]; int sur, min, max; } Affixe;
 typedef struct { char id[24], nom[32], obt[40]; V3 c; } Teinte;
@@ -81,7 +81,7 @@ static int donneesCharger(void) {
     for (int k = 0; k < FM_N; k++) { cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "familles"), FM_ID[k]); FAM[k].cadence = jnum(f, "cadence", 1.5f); FAM[k].portee = jnum(f, "portee", 1.4f); FAM[k].degats = jnum(f, "degats", .8f); }
     cJSON_Delete(j);
     static cJSON *JM; JM = lireJSON("monstres.json");      /* gardé : les formes des modèles */
-    { LISTE(JM, "monstres") if (NMON < MAX_MON) { MonstreT *m = &MON[NMON++]; COPIE(m->id, jstr(x, "id", "")); COPIE(m->nom, jstr(x, "nom", "")); COPIE(m->desc, jstr(x, "description", "")); COPIE(m->butin, jstr(x, "butin", "")); COPIE(m->biome, jstr(x, "biome", ""));
+    { LISTE(JM, "monstres") if (NMON < MAX_MON) { MonstreT *m = &MON[NMON++]; COPIE(m->id, jstr(x, "id", "")); COPIE(m->nom, jstr(x, "nom", "")); COPIE(m->squelette, jstr(x, "squelette", "")); { cJSON *tx = cJSON_GetObjectItem(x, "textures"); for (int k = 0; k < 2; k++) { cJSON *q = cJSON_GetArrayItem(tx, k); COPIE(m->tx[k], cJSON_IsString(q) ? q->valuestring : ""); } } COPIE(m->desc, jstr(x, "description", "")); COPIE(m->butin, jstr(x, "butin", "")); COPIE(m->biome, jstr(x, "biome", ""));
         cJSON *e = cJSON_GetObjectItem(x, "etages"), *c = cJSON_GetObjectItem(x, "couleurs"); m->e0 = cJSON_GetArrayItem(e, 0)->valueint; m->e1 = cJSON_GetArrayItem(e, 1)->valueint; m->boss = cJSON_IsTrue(cJSON_GetObjectItem(x, "gardien"));
         m->cp = dansListe(jstr(x, "comportement", ""), CP_ID, CP_N, 0); m->pv = (int)jnum(x, "pv", 20); m->atq = (int)jnum(x, "atq", 5); m->def = (int)jnum(x, "def", 0); m->vit = jnum(x, "vitesse", 2); m->taille = jnum(x, "taille", 1); m->xp = (int)jnum(x, "xp", 5);
         m->element = dansListe(jstr(x, "element", ""), CO_ID, CO_N, 0); m->faible = dansListe(jstr(x, "faiblesse", ""), CO_ID, CO_N, 0); m->c1 = couleurHex(cJSON_GetStringValue(cJSON_GetArrayItem(c, 0))); m->c2 = couleurHex(cJSON_GetStringValue(cJSON_GetArrayItem(c, 1))); m->formes = cJSON_GetObjectItem(x, "formes"); } }

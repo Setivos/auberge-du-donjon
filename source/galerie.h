@@ -1,0 +1,22 @@
+/* galerie.h — AUBERGE_TEST=galerie : tous les personnages, leurs mouvements et tous les monstres, de près, une page par image.
+   Pour voir d'un coup d'œil ce qu'un changement de modèle abîme (tools/test_pc.sh galerie). */
+#pragma once
+#define GAL_COL 6
+#define GAL_T 26      /* images par page : le temps que les poses s'installent */
+static int GAL_PAGE = -1, GAL_N; static float GAL_DEPUIS;
+static int galeriePages(void) { return 6 + (NMON + 11) / 12 + 3; }
+static void galerieDessiner(void) {
+    static int vue = -1; static Anim an[24]; static SoupleA sa[24]; if (vue != GAL_PAGE) { vue = GAL_PAGE; GAL_N = 0; memset(an, 0, sizeof an); memset(sa, 0, sizeof sa); } GAL_N++; float f = (float)GAL_N / GAL_T, t = (GAL_N - GAL_T) / 30.f;
+    Ambiance a = ambianceBiome(0); a.brume = HX("#4a3f4a"); a.brumeProche = 40; a.brumeLoin = 90; a.ciel = v3(1, .95f, .88f); a.soleil = vnorm(v3(.45f, 1, .7f)); glClearColor(a.brume.x, a.brume.y, a.brume.z, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    int pg = GAL_PAGE - 6 - (NMON + 11) / 12;
+    if (pg >= 0) { a.brume = HX("#cfe3ec"); a.soleil = vnorm(v3(.3f, .75f, .8f)); a.ciel = v3(1, 1, 1); a.sol = HX("#d8c0a8"); a.soleilC = v3(1, .96f, .88f); glClearColor(a.brume.x, a.brume.y, a.brume.z, 1); glClear(GL_COLOR_BUFFER_BIT); LAMPE_R = 0; LAMPE_NOIR = 0; V3 ca = v3(0, 1.25f, 4.6f); scene3D(m4regard(ca, v3(0, .8f, 0), v3(0, 1, 0)), m4persp(.42f, ECR_L / (float)ECR_H, .1f, 60), ca, &a); for (int i = 0; i < 4; i++) { static const int Q[3][4] = {{-1, 0, 1, 4}, {101, 108, 105, 3}, {109, 7, 9, 11}}; int q = Q[pg][i]; Etat e = ETAT0; float x = i * .82f - 1.23f, an0 = i & 1 ? -.35f : .3f; dessinerOmbre(v3(x, 0, 0), .33f); if (q < 0) herosDessiner(0, v3(x, 0, 0), an0, &e, 1, 1, 1, 1, NULL); else persoDessiner(q > 99 ? &GENS_E[q - 100] : &GENS_C[q], &an[i], &e, x, 0, 0, an0, 1, 1, 1, 1, NULL); } return; }
+    V3 o = v3(0, .55f, 0), cam = v3(0, 5.6f, 7.6f); LAMPE_R = 0; LAMPE_NOIR = 0; scene3D(m4regard(cam, o, v3(0, 1, 0)), m4persp(.62f, ECR_L / (float)ECR_H, .1f, 90), cam, &a);
+    for (int i = 0; i < 12; i++) { float x = (i % GAL_COL - 2.5f) * 1.5f, z = i / GAL_COL ? 1.3f : -1.3f; Etat e = ETAT0; dessinerOmbre(v3(x, 0, z), .4f);
+        if (GAL_PAGE == 0) { if (i == CL_CHAT) soupleDessiner(&SOU_CHAT, &sa[i], 0, 0, 0, 0, x, 0, z, .3f, 1.2f, 1, 1, 1); else persoDessiner(&GENS_C[i], &an[i], &e, x, 0, z, .25f, 1, 1, 1, 1, NULL); }
+        else if (GAL_PAGE == 1) { static const int M[EP_N] = {GS_SALUER, GS_REMUER, GS_LAVER, GS_ARROSER, 0, GS_COUDRE, GS_MARTEAU, 0, GS_EPOUSSETER, GS_BALAYER}; e.geste = i < EP_N ? M[i] : i == 10 ? GS_APPELER : 0; if (i == EP_OCTAVE) soupleDessiner(&SOU_OCTAVE, &sa[i], 0, 0, 0, 0, x, 0, z, .25f, 1, 1, 1, 1); else if (i == EP_PLUME) soupleDessiner(&SOU_PLUME, &sa[i], 0, 0, 0, 0, x, 0, z, .5f, 1.2f, 1, 1, 1); else persoDessiner(i < EP_N ? &GENS_E[i] : i == 10 ? &GENS_EPICIERE : &GENS_MARCHAND, &an[i], &e, x, 0, z, .35f, 1, 1, 1, 1, NULL); }
+        else if (GAL_PAGE == 2) persoDessiner(i < 6 ? &GENS_C[i] : i < 10 ? &GENS_E[(int[]){0, 1, 2, 8}[i - 6]] : &GENS_C[i == 10 ? 11 : 8], &an[i], &e, x, 0, z, PI + .5f, 1, 1, 1, 1, NULL);        /* de dos */
+        else if (GAL_PAGE == 3 || GAL_PAGE == 4) { float ang = PI / 2, px = x; HM.an[0] = an[i]; e.tient = i != 9 && i != 10 && i != 11; int c = GAL_PAGE == 3; e.style = c ? herosStyle() : i % 4; if (c) { ang = .9f; if (i < 5) { float v = i == 0 ? 0 : i == 1 ? 1.6f : 5; ang = i < 3 ? 1.1f : -.8f; t += (i == 4) * -.12f; px = x + sinf(ang) * v * t; z += cosf(ang) * v * t; } if (i >= 5 && i < 9) { e.combo = (i - 5) % 3; e.coup = clampf((i == 8 ? .22f : .4f) * f, 0, 1); } if (i == 9) { e.assis = e.mange = 1; } if (i == 10) e.mort = f * 1.2f; if (i == 11) e.porte = 2; } else { e.coup = clampf((i < 4 ? .24f : i < 8 ? .4f : .62f) * f, 0, 1); e.combo = 0; ang = .6f; }
+            if (c && i == 0) e.roule = .45f * f; herosDessiner(0, v3(px, 0, z), ang, &e, 1, 1, 1, 1, NULL); an[i] = HM.an[0]; }
+        else if (GAL_PAGE == 5) { e.assis = i < 6; e.mange = i < 3; e.tient = i >= 6; persoDessiner(&GENS_C[(int[]){0, 1, 4, 11, 7, 9, 2, 3, 5, 6, 8, 1}[i]], &an[i], &e, x + (i >= 6) * 3.f * t, 0, z, i < 6 ? .6f : PI / 2, 1, 1, 1, 1, NULL); }
+        else { int m = (GAL_PAGE - 6) * 12 + i; if (m < NMON) soupleDessiner(monstreSouple(m), &sa[i], i % 3 == 1 && GAL_N > GAL_T / 2, i % 3 == 2 && GAL_N > GAL_T - 6, 0, 0, x + (i % 3 == 0) * 1.2f * t, 0, z, .4f, MON[m].boss ? .95f : 1, 1, 1, 1); } }
+}
