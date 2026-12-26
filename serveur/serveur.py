@@ -162,9 +162,37 @@ def verifier_decor(d):
     return e
 
 
+def verifier_fetes(d):
+    """Les fêtes de saison (absentes d'un contenu d'avant elles)."""
+    e, l = [], d.get('fetes')
+    if l is None:
+        return e
+    if not isinstance(l, list) or len(l) > 8 or not all(isinstance(x, dict) for x in l):
+        return ['Fêtes : huit au plus.']
+    for x in l:
+        n = x.get('nom', '?')
+        for k in ('du', 'au'):
+            m = re.fullmatch(r'(\d\d)-(\d\d)', str(x.get(k)))
+            if not m or not 1 <= int(m[1]) <= 12 or not 1 <= int(m[2]) <= 31:
+                e.append(f'{n} : la date « {k} » s\'écrit mois-jour, comme 12-25.')
+        if x.get('decor') not in ('sapin', 'citrouille', 'lampions'):
+            e.append(f'{n} : décor inconnu.')
+        for k, b in (('affluence', 200), ('invites', 100), ('prime', 500)):
+            if not nombre(x.get(k), 0, b):
+                e.append(f'{n} : « {k} » va de 0 à {b} %.')
+        if not (isinstance(x.get('phrases'), list) and len(x['phrases']) == 3 and all(isinstance(p, str) and 0 < len(p.encode()) < 72 for p in x['phrases'])):
+            e.append(f'{n} : trois phrases courtes (ravi, servi, déçu).')
+        if not (isinstance(x.get('couleurs'), list) and len(x['couleurs']) == 3 and all(re.fullmatch(r'#[0-9a-fA-F]{6}', str(c)) for c in x['couleurs'])):
+            e.append(f'{n} : trois couleurs, comme #5a8fd8.')
+    return e
+
+
 def verifier_potager(d, ids):
     """Le jardin derrière l'auberge (absent d'un contenu d'avant lui)."""
     e, p = [], d.get('potager')
+    a = d.get('reglages_allies')
+    if a is not None and not (isinstance(a, dict) and nombre(a.get('repas'), 0, 50) and nombre(a.get('force'), 1, 500) and nombre(a.get('cadence'), 20, 1000)):
+        e.append('Monstres alliés : repas de 0 à 50, force de 1 à 500 %, cadence de 20 à 1000 centièmes.')
     if p is None:
         return e
     if not isinstance(p, dict) or not isinstance(p.get('cultures'), list) or not 1 <= len(p['cultures']) <= 24:
@@ -297,6 +325,7 @@ def verifier(nom, d):
                     e.append(f'Journée : « {k} » doit être un entier de 0 à {b}.')
         e += verifier_service(d, ids)
         e += verifier_decor(d)
+        e += verifier_fetes(d)
         e += verifier_potager(d, ids)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')

@@ -1191,5 +1191,78 @@
   "critique_chance": 20,
   "critique_gain": 10,
   "surprise_chance": 35
- }
+ },
+ "reglages_allies": {
+  "repas": 3,
+  "force": 50,
+  "cadence": 130
+ },
+ "fetes": [
+  {
+   "id": "noel",
+   "nom": "Noël",
+   "annonce": "C'est Noël à l'auberge : la bûche est à la carte !",
+   "du": "12-15",
+   "au": "01-05",
+   "decor": "sapin",
+   "couleurs": [
+    "#e8404a",
+    "#ffd447",
+    "#5ab0f0"
+   ],
+   "affluence": 10,
+   "invites": 30,
+   "prime": 50,
+   "invite": "Le lutin en congé",
+   "phrases": [
+    "Meilleure que celle du patron !",
+    "Joyeuses fêtes, chef.",
+    "Même pas une bûche ?"
+   ]
+  },
+  {
+   "id": "halloween",
+   "nom": "Halloween",
+   "annonce": "C'est Halloween : on sert la soupe de citrouille.",
+   "du": "10-20",
+   "au": "11-02",
+   "decor": "citrouille",
+   "couleurs": [
+    "#ff8a2a",
+    "#8a4ac0",
+    "#ffc83a"
+   ],
+   "affluence": 10,
+   "invites": 30,
+   "prime": 50,
+   "invite": "Tête de citrouille",
+   "phrases": [
+    "De la soupe ! Pas ma famille, j'espère ?",
+    "Un délice, à en perdre la tête.",
+    "Un sort, alors."
+   ]
+  },
+  {
+   "id": "ete",
+   "nom": "L'été",
+   "annonce": "C'est l'été : la salade fraîche est à la carte.",
+   "du": "06-21",
+   "au": "08-31",
+   "decor": "lampions",
+   "couleurs": [
+    "#ff7a6a",
+    "#ffe08a",
+    "#4fc0c8"
+   ],
+   "affluence": 10,
+   "invites": 30,
+   "prime": 50,
+   "invite": "La vacancière",
+   "phrases": [
+    "Ah, ça sent les vacances !",
+    "Parfait avant la sieste.",
+    "Il faisait plus frais dehors."
+   ]
+  }
+ ]
 }

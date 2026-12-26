@@ -2,14 +2,13 @@
    le marchand ambulant, le critique déguisé, et ce qui arrive pendant un service (bagarre, souris, orage).
    Les nombres sont dans auberge.json (reglages_evenements, reglages_equipe, « quete » d'un client, « talent » d'un employé). */
 #pragma once
-static int HASARDS = 1;         /* 0 : ni surprise ni critique (les scénarios d'essai qui comptent tout) */
 static Mesh M_SOURIS, M_BALLOT;
 static int NOUVELLE;            /* une demande ou un banquet qu'on n'a pas encore regardé */
 
 /* ---- le banquet du roi : trois plats annoncés, à réunir avant quelques services ---- */
 static int banquetPret(void) { if (!P.banqN) return 0; static int s[MAX_OBJ]; memcpy(s, P.reserve, sizeof s); for (int k = 0; k < 3; k++) { int r = P.banq[k]; if (r < 0 || recettePossible(r, s) < 1) return 0; for (int i = 0; i < REC[r].n; i++) s[REC[r].ing[i]] -= REC[r].qte[i]; } return 1; }
 static void banquetAnnoncer(void) {
-    int l[MAX_REC], n = 0; for (int r = 0; r < NREC; r++) if (P.recette[r]) { int ok = 1; for (int i = 0; i < REC[r].n; i++) { int m = monstreDe(OBJ[REC[r].ing[i]].source); if (m >= 0 && MON[m].e0 > P.record) ok = 0; } if (ok) l[n++] = r; } if (n < 3) return;
+    int l[MAX_REC], n = 0; for (int r = 0; r < NREC; r++) if (P.recette[r] && !*REC[r].fete) { int ok = 1; for (int i = 0; i < REC[r].n; i++) { int m = monstreDe(OBJ[REC[r].ing[i]].source); if (m >= 0 && MON[m].e0 > P.record) ok = 0; } if (ok) l[n++] = r; } if (n < 3) return;
     for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (REC[l[j]].prix > REC[l[i]].prix) { int t = l[i]; l[i] = l[j]; l[j] = t; } int m = n / 2 < 4 ? (n < 4 ? n : 4) : n / 2;      /* parmi les plus chers qu'on sait faire */
     for (int k = 0; k < 3; k++) { int q = k + rand() % (m - k), t = l[k]; l[k] = l[q]; l[q] = t; P.banq[k] = l[k]; } P.banqN = RE.banqDelai; P.banqAttente = 0; NOUVELLE = 1; message(0xffd447, "Un héraut : le roi veut un banquet chez vous !");
 }
@@ -42,7 +41,7 @@ static struct { int rec, obj[2], prixR, prixO[2], prixE, dec, prixD; Equip e; } 
 static int colporteurLa(void) { if (SV.on || P.services < 2 || nuitDort()) return 0; return (int)(djHacher(P.id * 31u + (unsigned)P.services * 977u) % 100) < RE.marchand; }
 static void colporteurPreparer(void) {
     if (P.colJour != P.services) { P.colJour = P.services; P.colVu = 0; P.colRec = -1; } unsigned r = djHacher(P.id * 17u + (unsigned)P.services * 1301u); int l[MAX_OBJ + MAX_REC], n = 0;
-    COL.rec = -1; for (int i = 0; i < NREC; i++) { int ok = !REC[i].secrete && !P.recette[i]; for (int k = 0; ok && k < REC[i].n; k++) { int m = monstreDe(OBJ[REC[i].ing[k]].source); if (m >= 0 && MON[m].e0 > P.record + 4) ok = 0; } if (ok) l[n++] = i; }
+    COL.rec = -1; for (int i = 0; i < NREC; i++) { int ok = !REC[i].secrete && !*REC[i].fete && !P.recette[i]; for (int k = 0; ok && k < REC[i].n; k++) { int m = monstreDe(OBJ[REC[i].ing[k]].source); if (m >= 0 && MON[m].e0 > P.record + 4) ok = 0; } if (ok) l[n++] = i; }
     if (n) { COL.rec = l[djEntre(&r, 0, n - 1)]; COL.prixR = REC[COL.rec].prix * RE.marchandRec; } n = 0; for (int i = 0; i < NOBJ; i++) { int m = strcmp(OBJ[i].genre, "ingredient") ? -1 : monstreDe(OBJ[i].source); if (m >= 0 && OBJ[i].rarete >= RA_PEU && !MON[m].boss && MON[m].e0 <= P.record + 3) l[n++] = i; }
     for (int k = 0; k < 2; k++) { COL.obj[k] = n > k ? l[djEntre(&r, 0, n - 1)] : -1; if (k && n > 1) while (COL.obj[1] == COL.obj[0]) COL.obj[1] = l[djEntre(&r, 0, n - 1)]; COL.prixO[k] = COL.obj[k] >= 0 ? OBJ[COL.obj[k]].prix * 3 : 0; }
     int pit = 0; COL.e = equipTirer(&r, P.record + 2, RA_RARE, 60, &pit); InvE v = {COL.e, 0, 0}; COL.prixE = COL.e.piece >= 0 ? prixEquip(&v) * 4 : 0;

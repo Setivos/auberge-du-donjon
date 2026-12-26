@@ -24,6 +24,8 @@
 #include "modeles.h"
 #include "gens.h"
 #include "combat.h"
+#include "allies.h"          /* les monstres apprivoisés à table */
+#include "fetes.h"           /* les fêtes de saison */
 #include "decor.h"           /* les tables, les tapis et les murs choisis */
 #include "auberge.h"
 #include "service.h"         /* les clients, leurs goûts, la cuisine */
@@ -81,7 +83,7 @@ int main(int argc, char **argv) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1; manettesLancer(); renduInit(); texturesInit(); ombresInit(); texteInit(); audioInit(); nasSynchro(AUTOTEST ? NULL : nasEcran);
     if (!donneesCharger()) { SDL_Log("NAS : contenu illisible, on reprend celui du jeu"); CONTENU_NAS = 0; if (!donneesCharger()) return 1; }
-    objetsMaillages(); objetsAuberge(); journeeMaillages(); nouveautesMaillages(); gensMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
+    objetsMaillages(); objetsAuberge(); journeeMaillages(); nouveautesMaillages(); gensMaillages(); fetesMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
     Uint64 avant = SDL_GetPerformanceCounter();
     while (!IN.quitter && !FINI) {
         entreesDebut(); SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e); entreesTenues(); Uint64 m = SDL_GetPerformanceCounter(); float dt = (float)(m - avant) / SDL_GetPerformanceFrequency(); avant = m; if (dt > .05f) dt = .05f; if (AUTOTEST) dt = 1 / 30.f; TEMPS += dt; memset(&STATS, 0, sizeof STATS);

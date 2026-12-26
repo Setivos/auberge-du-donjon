@@ -53,17 +53,17 @@ try:
     noms = ('auberge.json', 'recettes.json'); gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant les goûts
     vieux = json.loads(gardes['auberge.json']); [vieux.pop(k) for k in ('moments', 'reglages_service', 'reglages_equipe', 'reglages_evenements')]; [(x.pop('talent'), x.pop('par_niveau')) for x in vieux['employes']]; vieux['clients'] = [{k: c[k] for k in ('id', 'nom', 'idee')} for c in vieux['clients']]; vr = json.loads(gardes['recettes.json']); vr['recettes'] = [x for x in vr['recettes'] if not x.get('secrete')]; [(x.pop('gouts'), x.pop('geste')) for x in vr['recettes']]; vr['recettes'][0]['prix'] = 77
     for n, d in zip(noms, (vieux, vr)): json.dump(d, open(T + '/contenu/' + n, 'w', encoding='utf-8'), ensure_ascii=False)
-    ok('service 3 moments, 12 clients, 46 plats, prix 77, 10 demandes, 10 talents, banquet 4' in jouer(), "un NAS d'avant les goûts : le jeu complète avec les siens, et garde les prix du NAS")
+    ok('service 3 moments, 12 clients, 49 plats, prix 77, 10 demandes, 10 talents, banquet 4' in jouer(), "un NAS d'avant les goûts : le jeu complète avec les siens, et garde les prix du NAS")
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
     noms = [n + '.json' for n in ('auberge', 'biomes', 'monstres', 'objets', 'recettes', 'butin', 'equipement', 'donjon')]; gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant le désert, la décoration et le potager
     for n in noms:
-        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'potager')]
+        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'potager', 'reglages_allies', 'fetes')]
         for k, v in d.items():
             if isinstance(v, list): d[k] = [x for x in v if not (isinstance(x, dict) and x.get('depuis'))]
             elif k == 'tables': d[k] = {a: b for a, b in v.items() if not b.get('depuis')}
         if n == 'donjon.json': d['etages'] = 25
         json.dump(d, open(T + '/contenu/' + n, 'w', encoding='utf-8'), ensure_ascii=False)
-    ok('monde 30 étages, 43 monstres, 140 objets, 15 décors, 10 cultures, table 1' in jouer(), "un NAS d'avant le désert : le jeu y ajoute le sien")
+    ok('monde 30 étages, 43 monstres, 140 objets, 15 décors, 10 cultures, 3 fêtes, table 1' in jouer(), "un NAS d'avant le désert : le jeu y ajoute le sien")
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
     jouer()      # (elle reprend le contenu complet)
     l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')

@@ -17,6 +17,7 @@ static struct {
     int eqXp[12];                                                     /* les services faits par chaque employé */
     int colJour, colVu, colRec;                                       /* le marchand ambulant : sa visite (P.services), ce qu'il a déjà vendu (un bit par ligne), la recette vendue */
     unsigned char decor[MAX_DEC]; int decorMis[DE_N];                 /* le décor acheté ; celui qui est posé, par sorte (−1 : celui d'origine) */
+    int ami[MAX_MON], amiInvite, amiN;      /* les monstres apprivoisés : repas servis à chaque espèce ; celui qui vient au donjon (−1 : personne) */
     int potObj[MAX_POT], potPousse[MAX_POT], potEau[MAX_POT], recoltes;      /* le potager : ce qui pousse (numéro + 1, 0 : rien), en centièmes de minute, arrosé */
     unsigned id; int tuto, heure;                                     /* heure : celle de l'auberge, en minutes (0 à 1439) */
 } P;
@@ -26,7 +27,12 @@ static void partageNoter(const char *t);     /* partage.h */
 /* le jour du donjon : AAAAMMJJ, il change à RG.heure (5 h) */
 static int jourDonjon(void) { if (JOUR_FORCE) return JOUR_FORCE; time_t t = time(NULL) - RG.heure * 3600; struct tm *l = localtime(&t); return (l->tm_year + 1900) * 10000 + (l->tm_mon + 1) * 100 + l->tm_mday; }
 static int VENTS[4], NVENTS;
-static void ventsDuJour(int jour) { unsigned r = djHacher((unsigned)jour * 31u + 5u); NVENTS = 0; while (NVENTS < RG.ventsN && NVENTS < 4 && NVENTS < NVEN) { int v = djEntre(&r, 0, NVEN - 1), deja = 0; for (int i = 0; i < NVENTS; i++) deja |= VENTS[i] == v; if (!deja) VENTS[NVENTS++] = v; } }
+/* la fête du jour (−1 : aucune) ; son plat n'est à la carte que pendant ce temps-là */
+static int FETE = -1;
+static int feteDe(int jour) { int d = jour % 10000; for (int i = 0; i < NFET; i++) if (FET[i].d0 <= FET[i].d1 ? d >= FET[i].d0 && d <= FET[i].d1 : d >= FET[i].d0 || d <= FET[i].d1) return i; return -1; }
+static int platDeFete(int r) { return FETE >= 0 && *REC[r].fete && !strcmp(REC[r].fete, FET[FETE].id); }
+static void fetesDuJour(int jour) { FETE = feteDe(jour); for (int r = 0; r < NREC; r++) if (*REC[r].fete) { int la = platDeFete(r); if (la && !P.recette[r]) P.carte[r] = 1; P.recette[r] = la; if (!la) P.carte[r] = 0; } }
+static void ventsDuJour(int jour) { unsigned r = djHacher((unsigned)jour * 31u + 5u); NVENTS = 0; while (NVENTS < RG.ventsN && NVENTS < 4 && NVENTS < NVEN) { int v = djEntre(&r, 0, NVEN - 1), deja = 0; for (int i = 0; i < NVENTS; i++) deja |= VENTS[i] == v; if (!deja) VENTS[NVENTS++] = v; } fetesDuJour(jour); }
 static int vent(const char *id) { for (int i = 0; i < NVENTS; i++) if (!strcmp(VEN[VENTS[i]].id, id)) return 1; return 0; }
 static int travaux(const char *id) { for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, id)) return P.travaux[i]; return 0; }
 /* un employé embauché : la valeur de son métier (auberge.json), 0 s'il n'est pas là */
@@ -92,7 +98,7 @@ static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0
 
 static void partieNouvelle(void) {
     cJSON_Delete(AUTRES); AUTRES = NULL;
-    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = P.habitue = P.colRec = -1; P.service = 1; for (int s = 0; s < DE_N; s++) P.decorMis[s] = -1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
+    memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = P.habitue = P.colRec = -1; P.service = 1; for (int s = 0; s < DE_N; s++) P.decorMis[s] = -1; P.amiInvite = -1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
     static const char *D[] = {"couteau-d-office", "toque-de-commis", "tablier-de-commis", "sabots-de-cuisine", "rouleau-a-patisserie"};
     for (int k = 0; k < 5; k++) { int p = pieceDe(D[k]); if (p < 0) continue; Equip e; memset(&e, 0, sizeof e); e.piece = p; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[p].teinte[m]; int i = invAjouter(e); P.inv[i].neuf = 0; if (k < 4) P.porte[PIE[p].em] = i; }
     teinteGagner("départ"); static const char *R[] = {"tartine-de-cave", "pain-perdu", "soupe-a-l-ail", "raclette", "cidre-chaud"}; for (int k = 0; k < 5; k++) { int r = recetteDe(R[k]); if (r >= 0) P.recette[r] = P.carte[r] = 1; }
@@ -120,6 +126,7 @@ static void sauvegarder(void) {
     a = cJSON_AddArrayToObject(j, "chambres"); for (int i = 0; i < NCHA; i++) if (P.chOuv[i] || P.chEtat[i] || P.chSoin[i]) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "id", CHA[i].id); if (P.chOuv[i]) cJSON_AddTrueToObject(o, "ouverte"); cJSON_AddStringToObject(o, "etat", CH_ID[P.chEtat[i]]); if (P.chEtat[i] == CH_OCCUPEE) cJSON_AddStringToObject(o, "client", CLIENT_ID[P.chQui[i] % 12]); cJSON_AddNumberToObject(o, "fait", P.chFait[i]); cJSON_AddNumberToObject(o, "soin", P.chSoin[i]); cJSON_AddItemToArray(a, o); }
     a = cJSON_AddArrayToObject(j, "decor"); for (int i = 0; i < NDEC; i++) if (P.decor[i]) cJSON_AddItemToArray(a, cJSON_CreateString(DEC[i].id));
     a = cJSON_AddObjectToObject(j, "decorMis"); for (int s = 0; s < DE_N; s++) { const char *q = P.decorMis[s] >= 0 ? DEC[P.decorMis[s]].id : jstr(cJSON_GetObjectItem(AUTRES, "decorMis"), DE_ID[s], ""); if (*q) cJSON_AddStringToObject(a, DE_ID[s], q); }      /* (un modèle que cette console ne connaît pas reste posé chez l'autre) */
+    a = cJSON_AddObjectToObject(j, "amis"); for (int i = 0; i < NMON; i++) if (P.ami[i]) cJSON_AddNumberToObject(a, MON[i].id, P.ami[i]); { cJSON *k; cJSON_ArrayForEach(k, cJSON_GetObjectItem(AUTRES, "amis")) if (monstreDe(k->string) < 0) cJSON_AddItemToObject(a, k->string, cJSON_Duplicate(k, 1)); } cJSON_AddStringToObject(j, "amiInvite", P.amiInvite >= 0 ? MON[P.amiInvite].id : ""); cJSON_AddNumberToObject(j, "amiN", P.amiN);
     a = cJSON_AddArrayToObject(j, "potager"); for (int i = 0; i < MAX_POT; i++) { const cJSON *av = cJSON_GetArrayItem(cJSON_GetObjectItem(AUTRES, "potager"), i); const char *q = jstr(av, "objet", ""); if (P.potObj[i] <= 0 && *q && objetDe(q) < 0) { cJSON_AddItemToArray(a, cJSON_Duplicate(av, 1)); continue; }      /* (une plante d'un contenu plus récent) */
         cJSON *k = cJSON_CreateObject(); if (P.potObj[i] > 0) { cJSON_AddStringToObject(k, "objet", OBJ[P.potObj[i] - 1].id); cJSON_AddNumberToObject(k, "pousse", P.potPousse[i]); cJSON_AddNumberToObject(k, "eau", P.potEau[i]); } cJSON_AddItemToArray(a, k); }
     cJSON_AddNumberToObject(j, "recoltes", P.recoltes);
@@ -149,6 +156,7 @@ static int partieCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "carte")) { int i = recetteDe(o->valuestring); if (i >= 0) P.carte[i] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "travaux")) for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, o->valuestring)) P.travaux[i] = 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) for (int i = 0; i < NDEC; i++) if (!strcmp(DEC[i].id, o->valuestring ? o->valuestring : "")) P.decor[i] = 1;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "amis")) { int i = monstreDe(o->string); if (i >= 0 && o->valueint > 0) P.ami[i] = o->valueint; } P.amiInvite = monstreDe(jstr(j, "amiInvite", "")); P.amiN = (int)jnum(j, "amiN", 0);
     P.recoltes = (int)jnum(j, "recoltes", 0); for (int i = 0; i < MAX_POT; i++) { const cJSON *k = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "potager"), i); P.potObj[i] = objetDe(jstr(k, "objet", "")) + 1; if (P.potObj[i]) { P.potPousse[i] = (int)jnum(k, "pousse", 0); if (P.potPousse[i] < 0) P.potPousse[i] = 0; P.potEau[i] = jnum(k, "eau", 0) > 0; } }
     for (int s = 0; s < DE_N; s++) { const char *q = jstr(cJSON_GetObjectItem(j, "decorMis"), DE_ID[s], "?"); P.decorMis[s] = -1; for (int i = 0; i < NDEC; i++) if (DEC[i].sorte == s && !strcmp(DEC[i].id, q)) P.decorMis[s] = i; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, o->valuestring)) P.equipe[i] = 1;

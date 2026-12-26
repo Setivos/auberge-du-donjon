@@ -897,6 +897,71 @@
    ],
    "geste": "assaisonner",
    "depuis": 1
+  },
+  {
+   "id": "buche-de-noel",
+   "nom": "Bûche de Noël",
+   "ingredients": {
+    "farine": 1,
+    "oeuf": 1,
+    "lait": 1
+   },
+   "etoiles": 1,
+   "prix": 34,
+   "bonus": {
+    "effet": "resist-glace%",
+    "valeur": 15
+   },
+   "gouts": [
+    "sucre",
+    "simple"
+   ],
+   "geste": "assaisonner",
+   "fete": "noel",
+   "depuis": 1
+  },
+  {
+   "id": "soupe-de-citrouille",
+   "nom": "Soupe de citrouille qui rit",
+   "ingredients": {
+    "legumes": 2,
+    "lait": 1,
+    "herbes": 1
+   },
+   "etoiles": 1,
+   "prix": 34,
+   "bonus": {
+    "effet": "resist-ombre%",
+    "valeur": 15
+   },
+   "gouts": [
+    "simple",
+    "ombre"
+   ],
+   "geste": "remuer",
+   "fete": "halloween",
+   "depuis": 1
+  },
+  {
+   "id": "salade-d-ete",
+   "nom": "Salade d'été bien fraîche",
+   "ingredients": {
+    "legumes": 2,
+    "herbes": 1
+   },
+   "etoiles": 1,
+   "prix": 30,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 8
+   },
+   "gouts": [
+    "simple",
+    "raffine"
+   ],
+   "geste": "assaisonner",
+   "fete": "ete",
+   "depuis": 1
   }
  ]
 }

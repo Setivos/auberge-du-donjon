@@ -53,15 +53,21 @@ static int platChoisir(int type, const int *l0, int n0) {
     for (int i = 0; i < n; i++) if (l[i] == SV.jour && rand() % 100 < RS.jour) return SV.jour; return platPeser(type, l, n);
 }
 static int carteListe(int *l) { int n = 0; for (int r = 0; r < NREC; r++) if (carteStock(r)) l[n++] = r; return n; }
+static int HASARDS = 1;         /* 0 : ni surprise ni critique (les scénarios d'essai qui comptent tout) */
+/* un invité de la fête : il prend la place d'un client ordinaire, et vient d'abord pour le plat de saison */
+static void feteInviter(ClientS *c) {
+    c->type = c->manque = 0; c->fete = 1; for (int r = 0; r < NREC; r++) if (platDeFete(r) && r != c->com[0]) { Recette *a = &REC[c->com[0]]; for (int i = 0; i < a->n; i++) P.reserve[a->ing[i]] += a->qte[i]; if (carteStock(r)) c->com[0] = r; a = &REC[c->com[0]]; for (int i = 0; i < a->n; i++) P.reserve[a->ing[i]] -= a->qte[i]; }
+}
 static void clientArrive(void) {
     int t[12], nt = 0; for (int i = 0; i < AUB_TABLES; i++) { int pris = 0; for (int k = 0; k < 20; k++) pris |= SV.c[k].et && SV.c[k].table == i; if (!pris) t[nt++] = i; } int l[MAX_REC], n = carteListe(l); if (!nt || !n) return;
     for (int k = 0; k < 20; k++) if (!SV.c[k].et) { ClientS *c = &SV.c[k]; memset(c, 0, sizeof *c); c->et = 1; c->type = clientType(l, n); c->table = t[rand() % nt]; c->x = -7; c->z = 4.7f;
         for (int q = c->type == 1 ? 4 : 1; q > 0 && (n = carteListe(l)) > 0; q--) { int r = platChoisir(c->type, l, n); c->com[c->ncom++] = r; for (int i = 0; i < REC[r].n; i++) P.reserve[REC[r].ing[i]] -= REC[r].qte[i]; } c->manque = c->type == 0 && c->com[0] != P.habitue; if (SV.crit == 1 && c->type < 10 && c->type != 3 && c->ncom == 1 && rand() % 3 == 0) { SV.crit = 2; c->deguise = 1; }
+        if (FETE >= 0 && HASARDS && !c->deguise && c->ncom == 1 && (c->type < 3 || c->type > 5) && c->type < 9 && rand() % 100 < FET[FETE].invites) feteInviter(c);
         int troupe = 0; for (int i = 0; i < 20; i++) troupe |= SV.c[i].et && SV.c[i].type == 9; c->patM = c->pat = (c->type == 6 ? 17 : c->type == 1 ? 18 + 7 * c->ncom : c->type == 0 ? 36 : 30) * (1 + (travaux("scene") ? .15f : 0) + (troupe ? .2f : 0) + decorEffet(DF_PATIENCE) / 100.f + (fidele(c->type) ? RS.patience / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].patience / 100.f : 0)); return; }
 }
 
 /* ---- ce qu'ils en disent ---- */
-static void clientDire(ClientS *c, int hu) { c->humeur = hu; if (c->type >= NCLI || !CLI[c->type].ndit[hu]) return; COPIE(c->dit, CLI[c->type].dit[hu][rand() % CLI[c->type].ndit[hu]]); c->ditT = 3.6f; }
+static void clientDire(ClientS *c, int hu) { c->humeur = hu; if (c->fete && FETE >= 0) { COPIE(c->dit, FET[FETE].dit[hu]); c->ditT = 3.6f; return; } if (c->type >= NCLI || !CLI[c->type].ndit[hu]) return; COPIE(c->dit, CLI[c->type].dit[hu][rand() % CLI[c->type].ndit[hu]]); c->ditT = 3.6f; }
 static void cadeauDire(int type, char *b, size_t n) { Client *c = &CLI[type]; if (c->cadeau == CA_OR) snprintf(b, n, "%d or", c->cadN); else if (c->cadeau == CA_RENOM) snprintf(b, n, "%d de renom", c->cadN); else if (c->cadeau == CA_OBJET) snprintf(b, n, "%s x%d", OBJ[c->cadObj].nom, c->cadN); else if (c->cadeau == CA_EQUIP) snprintf(b, n, "une pièce d'équipement"); else snprintf(b, n, "son amitié"); }
 static void cadeauDonner(int type) {
     Client *c = &CLI[type]; char b[90]; cadeauDire(type, b, sizeof b); if (c->cadeau == CA_OR) P.po += c->cadN; if (c->cadeau == CA_RENOM) P.renom += c->cadN; if (c->cadeau == CA_OBJET) P.reserve[c->cadObj] += c->cadN;
@@ -69,14 +75,15 @@ static void cadeauDonner(int type) {
     sfx_succes(); message(0xff9ecb, "%s devient fidèle ! Cadeau : %s", c->nom, b); queteProposer(type);
 }
 /* un plat posé devant lui ; q : PARFAIT, SOIGNE. La famille paie chaque plat, et ne mange que quand tout est là */
+static void amiServir(void);      /* allies.h */
 static void clientServi(ClientS *c, int r, int q) {
     for (int i = 0; i < c->ncom; i++) if (c->com[i] == r) { for (int k = i; k < c->ncom - 1; k++) c->com[k] = c->com[k + 1]; c->ncom--; break; }
-    int aime = clientAime(c->type, r), p = REC[r].prix; if (r == SV.jour) p += p * RS.jourPrix / 100; if (c->type == 6) p *= 2; if (c->type == 11) p *= 3; float hum = c->pat / c->patM;
+    int aime = c->fete ? platDeFete(r) : clientAime(c->type, r), p = REC[r].prix; if (c->fete && FETE >= 0) p += p * FET[FETE].prime / 100; if (r == SV.jour) p += p * RS.jourPrix / 100; if (c->type == 6) p *= 2; if (c->type == 11) p *= 3; float hum = c->pat / c->patM;
     int pb = (int)(p * (.05f + .25f * hum + (q & PARFAIT ? .15f : 0) + (q & SOIGNE ? RS.geste / 100.f : 0) + (q & PAR_GASPARD ? talent("gaspard") / 100.f : 0) + (aime ? RS.aime / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].pourboire / 100.f : 0)) * (1 + (st("pourboire") + st("pourboire%")) / 100) + .5f); if (c->type == 10) p = pb = 0;
     P.po += p + pb; SV.or0 += p; SV.pourb += pb; c->aime |= aime; if (p) nombre(c->x, 1.8f, c->z, 0xffd447, 26, "+%d", p + pb); sfx_achat(); etincelles(c->x, 1.4f, c->z, HX("#ffd447"), 8, 2); if (c->ncom) { c->pat = fminf(c->patM, c->pat + 6); return; }
     if (c->deguise) critiqueNoter(c, q, aime); if (c->banquet) banquetFini(1);
-    SV.servis++; SV.servisT[c->type % 12]++; P.cliServis[c->type % 12]++; P.renom += c->type == 3 ? (hum > .5f ? 6 : 2) : 1; c->et = 3; c->mange = 4; clientDire(c, c->manque || hum < .2f ? HU_DECU : c->aime ? HU_AIME : HU_CONTENT);
-    if (c->humeur == HU_AIME) { SV.coeurs++; P.cliCoeurs[c->type]++; etincelles(c->x, 1.7f, c->z, HX("#ff6a8a"), 10, 1.6f); if (P.cliCoeurs[c->type] == CLI[c->type].coeurs) cadeauDonner(c->type); }
+    SV.servis++; SV.servisT[c->type % 12]++; if (!c->fete) P.cliServis[c->type % 12]++; P.renom += c->type == 3 ? (hum > .5f ? 6 : 2) : 1; c->et = 3; c->mange = 4; if (c->type == 8) amiServir(); clientDire(c, c->manque || hum < .2f ? HU_DECU : c->aime ? HU_AIME : HU_CONTENT);
+    if (c->humeur == HU_AIME) { SV.coeurs++; if (!c->fete) P.cliCoeurs[c->type]++; etincelles(c->x, 1.7f, c->z, HX("#ff6a8a"), 10, 1.6f); if (!c->fete && P.cliCoeurs[c->type] == CLI[c->type].coeurs) cadeauDonner(c->type); }
     if (c->type == 4) { int t = teinteGagner("client:princesse"); if (t) message(0xff9ecb, "La princesse offre la teinte %s !", TEI[t - 1].nom); } if (c->type == 2 && hum > .4f && rand() % 100 < 35) { Equip e = equipTirer(&RBUT, P.record > 1 ? P.record : 1, 1, 100, &P.pitie); if (invAjouter(e) >= 0) message(hexDe(RAR[e.rarete].c), "L'aventurier vous laisse : %s", PIE[e.piece].nom); }
     if (c->type == 10) { message(0xffd7a0, "Le chat ronronne : toute la salle patiente mieux."); for (int i = 0; i < 20; i++) SV.c[i].pat = fminf(SV.c[i].patM, SV.c[i].pat + 8); } if (c->type == 3) message(0xd0b0ff, hum > .5f ? "Le critique masqué est conquis : +6 de renom" : "Le critique masqué prend des notes…");
 }
@@ -112,7 +119,7 @@ static void fourneauAgir(void) {
 }
 static void serviceMaj(float dt, int action) {
     if (surpriseMaj(dt, action)) action = 0;
-    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f) * (orage() ? .4f : 1); }
+    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f + (FETE >= 0 ? FET[FETE].affluence / 100.f : 0)) * (orage() ? .4f : 1); }
     int attente = 0; for (int k = 0; k < 20; k++) { ClientS *c = &SV.c[k]; if (!c->et) continue; float tx, tz; tablePos(c->table, &tx, &tz); tx -= .85f; c->t += dt; c->ditT -= dt;
         if (c->et == 1 || c->et == 4) { float gx = c->et == 1 ? tx : -7, gz = c->et == 1 ? tz : 4.9f, dx = gx - c->x, dz = gz - c->z, l = hypotf(dx, dz); if (l < .1f) { if (c->et == 4) c->et = 0; else { c->et = 2; c->x = tx; c->z = tz; c->ang = PI / 2; sfx_client(); if (c->deguise) { COPIE(c->dit, "Je note, je note..."); c->ditT = 4; } } } else { float v = fminf(l, 3.2f * dt); c->x += dx / l * v; c->z += dz / l * v; c->ang = atan2f(dx, dz); } }
         else if (c->et == 2) { c->pat -= dt; if (c->pat < c->patM * .3f && !c->presse) { c->presse = 1; COPIE(c->dit, "C'est long..."); c->ditT = 2.2f; } if (c->pat <= 0) { c->et = 4; if (c->banquet) banquetFini(0); SV.partis++; if (P.renom > 0) P.renom--; nombre(c->x, 1.8f, c->z, 0xff6a5a, 24, "Trop long !"); clientDire(c, HU_DECU); sfx_fache(); } }
