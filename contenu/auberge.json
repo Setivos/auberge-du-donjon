@@ -1,0 +1,206 @@
+{
+ "clients": [
+  {
+   "id": "habitue",
+   "nom": "L'habitué",
+   "idee": "Demande toujours la même chose ; laisse un pourboire régulier et des rumeurs du donjon."
+  },
+  {
+   "id": "famille",
+   "nom": "La famille nombreuse",
+   "idee": "Quatre plats d'un coup, peu de patience pour les petits."
+  },
+  {
+   "id": "aventurier",
+   "nom": "L'aventurier blessé",
+   "idee": "Paie en équipement s'il est servi vite."
+  },
+  {
+   "id": "critique",
+   "nom": "Le critique masqué",
+   "idee": "Incognito. Une étoile de plus ou de moins pour l'auberge."
+  },
+  {
+   "id": "princesse",
+   "nom": "La princesse en fugue",
+   "idee": "Ne veut que du sucré ; donne la teinte Fraise."
+  },
+  {
+   "id": "fantome",
+   "nom": "Le fantôme poli",
+   "idee": "Vient après minuit, ne mange que des plats d'ombre."
+  },
+  {
+   "id": "marchand",
+   "nom": "Le marchand pressé",
+   "idee": "Paie double, part au bout de trente secondes."
+  },
+  {
+   "id": "sorciere",
+   "nom": "La sorcière d'en face",
+   "idee": "Échange des plats contre des affixes."
+  },
+  {
+   "id": "monstre-timide",
+   "nom": "Le monstre timide",
+   "idee": "Un monstre du bestiaire, avec un faux nez. Le servir le rend ami."
+  },
+  {
+   "id": "troupe",
+   "nom": "La troupe de musiciens",
+   "idee": "Joue pour toute la salle : les clients patientent mieux."
+  },
+  {
+   "id": "chat",
+   "nom": "Le chat de l'auberge",
+   "idee": "Ne paie jamais. Tout le monde l'aime."
+  },
+  {
+   "id": "roi",
+   "nom": "Le roi en vacances",
+   "idee": "Rare. Commande un banquet complet prévu la veille."
+  }
+ ],
+ "employes": [
+  {
+   "id": "gaspard",
+   "nom": "Gaspard",
+   "metier": "serveur",
+   "idee": "Un ancien squelette du donjon. Très léger, très poli."
+  },
+  {
+   "id": "mirabelle",
+   "nom": "Mirabelle",
+   "metier": "cuisinière",
+   "idee": "Prépare un plat toute seule ; se vexe si on change sa recette."
+  },
+  {
+   "id": "bougon",
+   "nom": "Bougon",
+   "metier": "plongeur",
+   "idee": "Un golem qui adore l'eau chaude."
+  },
+  {
+   "id": "lison",
+   "nom": "Lison",
+   "metier": "jardinière",
+   "idee": "Fait pousser les graines rares du donjon."
+  },
+  {
+   "id": "octave",
+   "nom": "Octave",
+   "metier": "barman",
+   "idee": "Huit bras. Enfin, tentacules."
+  },
+  {
+   "id": "fanette",
+   "nom": "Fanette",
+   "metier": "couturière",
+   "idee": "Teintures, retouches et panoplies."
+  },
+  {
+   "id": "baptiste",
+   "nom": "Baptiste",
+   "metier": "forgeron",
+   "idee": "Améliore et recycle l'équipement."
+  },
+  {
+   "id": "plume",
+   "nom": "Plume",
+   "metier": "compagnon",
+   "idee": "Un griffon miniature qui porte un second sac."
+  }
+ ],
+ "ameliorations": [
+  {
+   "id": "tables-1",
+   "nom": "Quatre tables de plus",
+   "prix": 150,
+   "effet": "Quatre tables de plus"
+  },
+  {
+   "id": "fourneau-1",
+   "nom": "Deuxième fourneau",
+   "prix": 220,
+   "effet": "Deux plats cuisent en même temps"
+  },
+  {
+   "id": "cellier",
+   "nom": "Le cellier",
+   "prix": 300,
+   "effet": "Les tisanes sont offertes chaque matin"
+  },
+  {
+   "id": "potager",
+   "nom": "Le potager",
+   "prix": 350,
+   "effet": "5 légumes et 3 herbes chaque matin"
+  },
+  {
+   "id": "forge",
+   "nom": "L'atelier de Baptiste",
+   "prix": 500,
+   "effet": "Améliorer l'équipement, jusqu'à +10"
+  },
+  {
+   "id": "teinturerie",
+   "nom": "La teinturerie",
+   "prix": 450,
+   "effet": "Teindre les trois zones de chaque pièce"
+  },
+  {
+   "id": "chambres-1",
+   "nom": "Trois chambres",
+   "prix": 800,
+   "effet": "Des clients dorment ici : de l'or chaque matin"
+  },
+  {
+   "id": "scene",
+   "nom": "La petite scène",
+   "prix": 900,
+   "effet": "Les clients patientent 15 % de plus"
+  },
+  {
+   "id": "fourneau-2",
+   "nom": "Le grand piano",
+   "prix": 1400,
+   "effet": "Deux fourneaux de plus"
+  },
+  {
+   "id": "trophees",
+   "nom": "La salle des trophées",
+   "prix": 1200,
+   "effet": "+1 % de dégâts par monstre battu 10 fois"
+  },
+  {
+   "id": "terrasse",
+   "nom": "La grande salle",
+   "prix": 1800,
+   "effet": "Quatre tables de plus"
+  },
+  {
+   "id": "bains",
+   "nom": "Les bains chauds",
+   "prix": 2500,
+   "effet": "10 % de vie en plus"
+  },
+  {
+   "id": "ascenseur",
+   "nom": "Le monte-plats",
+   "prix": 3000,
+   "effet": "Repartir d'après le dernier gardien battu"
+  },
+  {
+   "id": "chambres-2",
+   "nom": "La suite royale",
+   "prix": 5000,
+   "effet": "Le roi peut venir, et il paie triple"
+  },
+  {
+   "id": "etoile",
+   "nom": "L'enseigne étoilée",
+   "prix": 9000,
+   "effet": "Toute l'auberge brille : pourboires +50 %"
+  }
+ ]
+}

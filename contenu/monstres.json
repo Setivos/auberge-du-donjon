@@ -1,0 +1,9069 @@
+{
+ "_aide": "« biome » : où il est chez lui ; « etages » : où il peut apparaître ; « squelette » : famille d'animations du moteur ; « butin » : sa table dans butin.json ; « variantes » : poids de tirage et multiplicateurs. « formes » : le modèle 3D (f : sphere, boite, cylindre, cone, prisme ; p : place ; t : demi-taille, ou rayon/hauteur/rayon ; c : 1, 2 = « couleurs », ou #rrggbb ; r : rotation ; haut : rayon du haut ; miroir ; lum : brille). Il regarde vers +z, les pieds à y = 0.",
+ "monstres": [
+  {
+   "id": "croutard",
+   "nom": "Croûtard",
+   "biome": "caves",
+   "etages": [
+    1,
+    7
+   ],
+   "gardien": false,
+   "squelette": "slime",
+   "comportement": "sauteur",
+   "pv": 22,
+   "atq": 7,
+   "def": 2,
+   "vitesse": 2.2,
+   "taille": 0.6,
+   "element": "neutre",
+   "faiblesse": "tranchant",
+   "xp": 14,
+   "couleurs": [
+    "#d9a45b",
+    "#8a5a2b"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Une miche de pain rassis qui saute. Plus elle a faim, plus elle durcit.",
+   "butin": "monstre:croutard",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.36,
+      0
+     ],
+     "t": [
+      0.5,
+      0.36,
+      0.42
+     ],
+     "c": "1"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.66,
+      0.1
+     ],
+     "t": [
+      0.26,
+      0.03,
+      0.04
+     ],
+     "c": "2",
+     "r": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      -0.18,
+      0.63,
+      0.05
+     ],
+     "t": [
+      0.03,
+      0.03,
+      0.16
+     ],
+     "c": "2",
+     "r": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.18,
+      0.62,
+      0.02
+     ],
+     "t": [
+      0.03,
+      0.03,
+      0.16
+     ],
+     "c": "2",
+     "r": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.2,
+      0.37
+     ],
+     "t": [
+      0.16,
+      0.05,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.16,
+      0.4,
+      0.37
+     ],
+     "t": [
+      0.095,
+      0.112,
+      0.056
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.152,
+      0.4,
+      0.408
+     ],
+     "t": [
+      0.056,
+      0.07,
+      0.042
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.128,
+      0.432,
+      0.444
+     ],
+     "t": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.168,
+      0.533,
+      0.391
+     ],
+     "t": [
+      0.091,
+      0.021,
+      0.028
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "rat-tonnelier",
+   "nom": "Rat tonnelier",
+   "biome": "caves",
+   "etages": [
+    1,
+    6
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "fonceur",
+   "pv": 26,
+   "atq": 8,
+   "def": 3,
+   "vitesse": 3.0,
+   "taille": 0.7,
+   "element": "neutre",
+   "faiblesse": "tranchant",
+   "xp": 16,
+   "couleurs": [
+    "#8b7a6b",
+    "#b5522f"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Il fait rouler son tonneau devant lui : contournez-le.",
+   "butin": "monstre:rat-tonnelier",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      -0.05
+     ],
+     "t": [
+      0.26,
+      0.34,
+      0.24
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      0.05
+     ],
+     "t": [
+      0.23,
+      0.21,
+      0.25
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.74,
+      0.3
+     ],
+     "t": [
+      0.09,
+      0.08,
+      0.12
+     ],
+     "c": "#ff9aa2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      1,
+      -0.02
+     ],
+     "t": [
+      0.13,
+      0.14,
+      0.04
+     ],
+     "c": "#ff9aa2",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.32,
+      0.5
+     ],
+     "t": [
+      0.26,
+      0.6,
+      0.26
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.17,
+      0.32,
+      0.5
+     ],
+     "t": [
+      0.275,
+      0.05,
+      0.275
+     ],
+     "c": "#d9a441",
+     "r": [
+      0,
+      0,
+      90
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.3,
+      -0.42
+     ],
+     "t": [
+      0.03,
+      0.03,
+      0.3
+     ],
+     "c": "#ff9aa2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      0.86,
+      0.24
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.86,
+      0.27
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      0.885,
+      0.298
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.116,
+      0.965,
+      0.257
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.14,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.12,
+      0.08,
+      0.18
+     ],
+     "c": "#ff9aa2",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "fromageon",
+   "nom": "Fromageon",
+   "biome": "caves",
+   "etages": [
+    1,
+    8
+   ],
+   "gardien": false,
+   "squelette": "slime",
+   "comportement": "poseur",
+   "pv": 34,
+   "atq": 6,
+   "def": 5,
+   "vitesse": 1.4,
+   "taille": 0.8,
+   "element": "neutre",
+   "faiblesse": "perforant",
+   "xp": 17,
+   "couleurs": [
+    "#f2cf5b",
+    "#c98f2b"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Laisse des flaques de fromage fondu où l'on colle.",
+   "butin": "monstre:fromageon",
+   "formes": [
+    {
+     "f": "prisme",
+     "p": [
+      0,
+      0.36,
+      0
+     ],
+     "t": [
+      0.46,
+      0.36,
+      0.5
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      0.4,
+      0.28
+     ],
+     "t": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.12,
+      0.42
+     ],
+     "t": [
+      0.4,
+      0.09,
+      0.2
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.33,
+      0.07,
+      0.3
+     ],
+     "t": [
+      0.14,
+      0.05,
+      0.14
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.3,
+      0.06,
+      0.4
+     ],
+     "t": [
+      0.12,
+      0.05,
+      0.12
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.15,
+      0.42,
+      0.44
+     ],
+     "t": [
+      0.101,
+      0.12,
+      0.06
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.142,
+      0.42,
+      0.481
+     ],
+     "t": [
+      0.06,
+      0.075,
+      0.045
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.454,
+      0.519
+     ],
+     "t": [
+      0.021,
+      0.021,
+      0.021
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.158,
+      0.562,
+      0.463
+     ],
+     "t": [
+      0.098,
+      0.022,
+      0.03
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "ail-des-tombes",
+   "nom": "Ail des tombes",
+   "biome": "caves",
+   "etages": [
+    2,
+    8
+   ],
+   "gardien": false,
+   "squelette": "fantome",
+   "comportement": "embusque",
+   "pv": 24,
+   "atq": 9,
+   "def": 2,
+   "vitesse": 2.4,
+   "taille": 0.6,
+   "element": "ombre",
+   "faiblesse": "feu",
+   "xp": 17,
+   "couleurs": [
+    "#efe6f5",
+    "#8b6fae"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Se cache dans les pots, éclate en gousses quand il a peur.",
+   "butin": "monstre:ail-des-tombes",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "t": [
+      0.34,
+      0.36,
+      0.34
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.17,
+      0.46,
+      0.08
+     ],
+     "t": [
+      0.2,
+      0.32,
+      0.24
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.95,
+      0
+     ],
+     "t": [
+      0.09,
+      0.32,
+      0.09
+     ],
+     "c": "1",
+     "haut": 0.03
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.12,
+      0.03
+     ],
+     "t": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "c": "2",
+     "lum": 0.5
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.12,
+      0
+     ],
+     "t": [
+      0.05,
+      0.24,
+      0.05
+     ],
+     "c": "2",
+     "haut": 0.22
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.36,
+      0.33
+     ],
+     "t": [
+      0.06,
+      0.09,
+      0.04
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.58,
+      0.33
+     ],
+     "t": [
+      0.095,
+      0.112,
+      0.056
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.123,
+      0.58,
+      0.369
+     ],
+     "t": [
+      0.056,
+      0.07,
+      0.042
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.611,
+      0.404
+     ],
+     "t": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    }
+   ]
+  },
+  {
+   "id": "araignee-torchon",
+   "nom": "Araignée-torchon",
+   "biome": "caves",
+   "etages": [
+    2,
+    9
+   ],
+   "gardien": false,
+   "squelette": "insecte",
+   "comportement": "tireur",
+   "pv": 30,
+   "atq": 8,
+   "def": 3,
+   "vitesse": 2.6,
+   "taille": 0.8,
+   "element": "neutre",
+   "faiblesse": "feu",
+   "xp": 18,
+   "couleurs": [
+    "#c44a4a",
+    "#f3f0ea"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Tisse des torchons à carreaux qui ralentissent.",
+   "butin": "monstre:araignee-torchon",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      -0.2
+     ],
+     "t": [
+      0.36,
+      0.32,
+      0.38
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.38,
+      0.25
+     ],
+     "t": [
+      0.22,
+      0.2,
+      0.2
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.72,
+      -0.2
+     ],
+     "t": [
+      0.3,
+      0.02,
+      0.06
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.7,
+      -0.2
+     ],
+     "t": [
+      0.06,
+      0.03,
+      0.32
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.48,
+      0.34,
+      -0.25
+     ],
+     "t": [
+      0.035,
+      0.7,
+      0.035
+     ],
+     "c": "1",
+     "r": [
+      0,
+      25,
+      62
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.48,
+      0.34,
+      0
+     ],
+     "t": [
+      0.035,
+      0.7,
+      0.035
+     ],
+     "c": "1",
+     "r": [
+      0,
+      8,
+      62
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.48,
+      0.34,
+      0.18
+     ],
+     "t": [
+      0.035,
+      0.7,
+      0.035
+     ],
+     "c": "1",
+     "r": [
+      0,
+      -10,
+      62
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.48,
+      0.34,
+      0.32
+     ],
+     "t": [
+      0.035,
+      0.7,
+      0.035
+     ],
+     "c": "1",
+     "r": [
+      0,
+      -28,
+      62
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.09,
+      0.44,
+      0.42
+     ],
+     "t": [
+      0.068,
+      0.08,
+      0.04
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.085,
+      0.44,
+      0.448
+     ],
+     "t": [
+      0.04,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.072,
+      0.463,
+      0.472
+     ],
+     "t": [
+      0.014,
+      0.014,
+      0.014
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.095,
+      0.535,
+      0.435
+     ],
+     "t": [
+      0.065,
+      0.015,
+      0.02
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.05,
+      0.56,
+      0.36
+     ],
+     "t": [
+      0.041,
+      0.048,
+      0.024
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.048,
+      0.56,
+      0.377
+     ],
+     "t": [
+      0.024,
+      0.03,
+      0.018
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.04,
+      0.574,
+      0.391
+     ],
+     "t": [
+      0.008,
+      0.008,
+      0.008
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    }
+   ]
+  },
+  {
+   "id": "tire-bouchon",
+   "nom": "Tire-bouchon",
+   "biome": "caves",
+   "etages": [
+    3,
+    9
+   ],
+   "gardien": false,
+   "squelette": "serpent",
+   "comportement": "fonceur",
+   "pv": 32,
+   "atq": 11,
+   "def": 4,
+   "vitesse": 3.4,
+   "taille": 0.7,
+   "element": "neutre",
+   "faiblesse": "contondant",
+   "xp": 21,
+   "couleurs": [
+    "#b8bcc4",
+    "#7a1f35"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Se visse dans le sol et ressort sous vos pieds.",
+   "butin": "monstre:tire-bouchon",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.12,
+      0.0
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.041,
+      0.205,
+      0.123
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.104,
+      0.29,
+      0.078
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.107,
+      0.375,
+      -0.074
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.037,
+      0.46,
+      -0.125
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.545,
+      -0.004
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.045,
+      0.63,
+      0.122
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.102,
+      0.715,
+      0.081
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.109,
+      0.8,
+      -0.071
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.033,
+      0.885,
+      -0.126
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.05,
+      0
+     ],
+     "t": [
+      0.13,
+      0.62,
+      0.13
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.32,
+      1.05,
+      0
+     ],
+     "t": [
+      0.14,
+      0.14,
+      0.14
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      1.07,
+      0.12
+     ],
+     "t": [
+      0.081,
+      0.096,
+      0.048
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.114,
+      1.07,
+      0.153
+     ],
+     "t": [
+      0.048,
+      0.06,
+      0.036
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.096,
+      1.097,
+      0.183
+     ],
+     "t": [
+      0.017,
+      0.017,
+      0.017
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.126,
+      1.184,
+      0.138
+     ],
+     "t": [
+      0.078,
+      0.018,
+      0.024
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "bolet-boxeur",
+   "nom": "Bolet boxeur",
+   "biome": "champignonniere",
+   "etages": [
+    6,
+    12
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "fonceur",
+   "pv": 58,
+   "atq": 15,
+   "def": 7,
+   "vitesse": 2.7,
+   "taille": 0.9,
+   "element": "nature",
+   "faiblesse": "tranchant",
+   "xp": 34,
+   "couleurs": [
+    "#a5562f",
+    "#f0dfc0"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Deux petits coups, puis un gros crochet qui se voit venir.",
+   "butin": "monstre:bolet-boxeur",
+   "formes": [
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.42,
+      0
+     ],
+     "t": [
+      0.24,
+      0.6,
+      0.24
+     ],
+     "c": "2",
+     "haut": 0.18
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      0
+     ],
+     "t": [
+      0.5,
+      0.28,
+      0.5
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      1,
+      0.18
+     ],
+     "t": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.06,
+      -0.1
+     ],
+     "t": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.42,
+      0.46,
+      0.26
+     ],
+     "t": [
+      0.17,
+      0.17,
+      0.17
+     ],
+     "c": "#d63b3b",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.36,
+      0.46,
+      0.12
+     ],
+     "t": [
+      0.06,
+      0.3,
+      0.06
+     ],
+     "c": "2",
+     "r": [
+      60,
+      0,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      0.52,
+      0.21
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      0.52,
+      0.24
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      0.545,
+      0.268
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      0.625,
+      0.226
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.12,
+      0.08,
+      0.18
+     ],
+     "c": "1",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "sporeline",
+   "nom": "Sporeline",
+   "biome": "champignonniere",
+   "etages": [
+    6,
+    13
+   ],
+   "gardien": false,
+   "squelette": "oiseau",
+   "comportement": "soigneur",
+   "pv": 42,
+   "atq": 10,
+   "def": 5,
+   "vitesse": 3.0,
+   "taille": 0.5,
+   "element": "nature",
+   "faiblesse": "feu",
+   "xp": 24,
+   "couleurs": [
+    "#8fd16a",
+    "#5b3f6b"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Papillonne au-dessus des autres et les soigne. À viser en premier.",
+   "butin": "monstre:sporeline",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.75,
+      0
+     ],
+     "t": [
+      0.14,
+      0.24,
+      0.14
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.05,
+      0
+     ],
+     "t": [
+      0.26,
+      0.15,
+      0.26
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.13,
+      0.1
+     ],
+     "t": [
+      0.045,
+      0.045,
+      0.045
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.33,
+      0.85,
+      -0.05
+     ],
+     "t": [
+      0.28,
+      0.17,
+      0.03
+     ],
+     "c": "1",
+     "r": [
+      0,
+      20,
+      25
+     ],
+     "miroir": true,
+     "lum": 0.3
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.26,
+      0.6,
+      -0.05
+     ],
+     "t": [
+      0.18,
+      0.11,
+      0.03
+     ],
+     "c": "2",
+     "r": [
+      0,
+      20,
+      -25
+     ],
+     "miroir": true,
+     "lum": 0.3
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.07,
+      0.86,
+      0.12
+     ],
+     "t": [
+      0.061,
+      0.072,
+      0.036
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.067,
+      0.86,
+      0.145
+     ],
+     "t": [
+      0.036,
+      0.045,
+      0.027
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.056,
+      0.88,
+      0.167
+     ],
+     "t": [
+      0.013,
+      0.013,
+      0.013
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    }
+   ]
+  },
+  {
+   "id": "escargot-cocotte",
+   "nom": "Escargot-cocotte",
+   "biome": "champignonniere",
+   "etages": [
+    6,
+    13
+   ],
+   "gardien": false,
+   "squelette": "roulant",
+   "comportement": "gardien",
+   "pv": 90,
+   "atq": 14,
+   "def": 18,
+   "vitesse": 1.2,
+   "taille": 1.0,
+   "element": "nature",
+   "faiblesse": "contondant",
+   "xp": 44,
+   "couleurs": [
+    "#c0392b",
+    "#e8c39e"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Sa coquille est une cocotte en fonte : frappez quand il sort la tête.",
+   "butin": "monstre:escargot-cocotte",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.14,
+      0.1
+     ],
+     "t": [
+      0.2,
+      0.13,
+      0.62
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.52,
+      -0.1
+     ],
+     "t": [
+      0.42,
+      0.55,
+      0.42
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.82,
+      -0.1
+     ],
+     "t": [
+      0.44,
+      0.07,
+      0.44
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.92,
+      -0.1
+     ],
+     "t": [
+      0.08,
+      0.08,
+      0.08
+     ],
+     "c": "#d9a441"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.5,
+      0.62,
+      -0.1
+     ],
+     "t": [
+      0.1,
+      0.04,
+      0.08
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      0.58
+     ],
+     "t": [
+      0.17,
+      0.2,
+      0.16
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.08,
+      0.7,
+      0.6
+     ],
+     "t": [
+      0.03,
+      0.28,
+      0.03
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      0.87,
+      0.6
+     ],
+     "t": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      0.87,
+      0.665
+     ],
+     "t": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "truffier-sauvage",
+   "nom": "Truffier sauvage",
+   "biome": "champignonniere",
+   "etages": [
+    7,
+    14
+   ],
+   "gardien": false,
+   "squelette": "quadrupede",
+   "comportement": "fonceur",
+   "pv": 76,
+   "atq": 18,
+   "def": 9,
+   "vitesse": 3.6,
+   "taille": 1.1,
+   "element": "nature",
+   "faiblesse": "perforant",
+   "xp": 43,
+   "couleurs": [
+    "#4a3a33",
+    "#c78f7b"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Charge en ligne droite et s'assomme contre les murs.",
+   "butin": "monstre:truffier-sauvage",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.58,
+      -0.1
+     ],
+     "t": [
+      0.4,
+      0.38,
+      0.58
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.6,
+      0.46
+     ],
+     "t": [
+      0.29,
+      0.28,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.52,
+      0.75
+     ],
+     "t": [
+      0.13,
+      0.16,
+      0.13
+     ],
+     "c": "2",
+     "r": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.05,
+      0.53,
+      0.84
+     ],
+     "t": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.2,
+      0.5,
+      0.7
+     ],
+     "t": [
+      0.045,
+      0.24,
+      0.045
+     ],
+     "c": "#fffaf0",
+     "r": [
+      -25,
+      0,
+      -18
+     ],
+     "miroir": true,
+     "haut": 0.01
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      0.88,
+      0.38
+     ],
+     "t": [
+      0.09,
+      0.13,
+      0.05
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.98,
+      -0.15
+     ],
+     "t": [
+      0.04,
+      0.08,
+      0.4
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.22,
+      0.15,
+      0.3
+     ],
+     "t": [
+      0.09,
+      0.3,
+      0.09
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.22,
+      0.15,
+      -0.3
+     ],
+     "t": [
+      0.09,
+      0.3,
+      0.09
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.7,
+      0.68
+     ],
+     "t": [
+      0.068,
+      0.08,
+      0.04
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.123,
+      0.7,
+      0.708
+     ],
+     "t": [
+      0.04,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.722,
+      0.733
+     ],
+     "t": [
+      0.014,
+      0.014,
+      0.014
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.137,
+      0.795,
+      0.695
+     ],
+     "t": [
+      0.065,
+      0.015,
+      0.02
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "morille-noire",
+   "nom": "Morille noire",
+   "biome": "champignonniere",
+   "etages": [
+    8,
+    14
+   ],
+   "gardien": false,
+   "squelette": "tentacules",
+   "comportement": "embusque",
+   "pv": 64,
+   "atq": 17,
+   "def": 8,
+   "vitesse": 1.6,
+   "taille": 0.9,
+   "element": "ombre",
+   "faiblesse": "feu",
+   "xp": 38,
+   "couleurs": [
+    "#3b2d2a",
+    "#8d7a4a"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Ressemble à un vrai champignon. Les vrais ne clignent pas des yeux.",
+   "butin": "monstre:morille-noire",
+   "formes": [
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.25,
+      0
+     ],
+     "t": [
+      0.2,
+      0.4,
+      0.2
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      0
+     ],
+     "t": [
+      0.32,
+      0.48,
+      0.32
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.227,
+      0.55,
+      0.18
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.25,
+      0.55,
+      -0.146
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.046,
+      0.55,
+      -0.286
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.283,
+      0.55,
+      -0.061
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.227,
+      0.79,
+      0.153
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.25,
+      0.79,
+      -0.124
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.046,
+      0.79,
+      -0.243
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.283,
+      0.79,
+      -0.052
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.227,
+      1.03,
+      0.126
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.25,
+      1.03,
+      -0.102
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.046,
+      1.03,
+      -0.2
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.283,
+      1.03,
+      -0.043
+     ],
+     "t": [
+      0.08,
+      0.09,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.3,
+      0.07,
+      0.2
+     ],
+     "t": [
+      0.28,
+      0.05,
+      0.06
+     ],
+     "c": "2",
+     "r": [
+      0,
+      30,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.3,
+      0.07,
+      -0.2
+     ],
+     "t": [
+      0.28,
+      0.05,
+      0.06
+     ],
+     "c": "2",
+     "r": [
+      0,
+      -30,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.7,
+      0.3
+     ],
+     "t": [
+      0.095,
+      0.112,
+      0.056
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.114,
+      0.7,
+      0.339
+     ],
+     "t": [
+      0.056,
+      0.07,
+      0.042
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.096,
+      0.731,
+      0.373
+     ],
+     "t": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.126,
+      0.833,
+      0.321
+     ],
+     "t": [
+      0.091,
+      0.021,
+      0.028
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "lucioles-farceuses",
+   "nom": "Lucioles farceuses",
+   "biome": "champignonniere",
+   "etages": [
+    7,
+    15
+   ],
+   "gardien": false,
+   "squelette": "insecte",
+   "comportement": "essaim",
+   "pv": 30,
+   "atq": 11,
+   "def": 2,
+   "vitesse": 4.0,
+   "taille": 0.3,
+   "element": "foudre",
+   "faiblesse": "contondant",
+   "xp": 21,
+   "couleurs": [
+    "#f7f08a",
+    "#6bbf59"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Arrivent par cinq et éteignent la lanterne.",
+   "butin": "monstre:lucioles-farceuses",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      -0.15
+     ],
+     "t": [
+      0.18,
+      0.18,
+      0.24
+     ],
+     "c": "1",
+     "lum": 0.9
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.86,
+      0.14
+     ],
+     "t": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.24,
+      0.98,
+      -0.06
+     ],
+     "t": [
+      0.24,
+      0.09,
+      0.13
+     ],
+     "c": "#fffaf0",
+     "r": [
+      0,
+      0,
+      25
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.07,
+      1.06,
+      0.2
+     ],
+     "t": [
+      0.012,
+      0.2,
+      0.012
+     ],
+     "c": "#2a2028",
+     "r": [
+      25,
+      0,
+      -15
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.07,
+      0.89,
+      0.25
+     ],
+     "t": [
+      0.061,
+      0.072,
+      0.036
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.067,
+      0.89,
+      0.275
+     ],
+     "t": [
+      0.036,
+      0.045,
+      0.027
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.056,
+      0.91,
+      0.297
+     ],
+     "t": [
+      0.013,
+      0.013,
+      0.013
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    }
+   ]
+  },
+  {
+   "id": "crevette-samourai",
+   "nom": "Crevette samouraï",
+   "biome": "cuisines",
+   "etages": [
+    11,
+    17
+   ],
+   "gardien": false,
+   "squelette": "insecte",
+   "comportement": "duelliste",
+   "pv": 100,
+   "atq": 25,
+   "def": 12,
+   "vitesse": 3.8,
+   "taille": 0.9,
+   "element": "eau",
+   "faiblesse": "foudre",
+   "xp": 58,
+   "couleurs": [
+    "#f08a6b",
+    "#26394d"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Pare le premier coup, puis contre-attaque. Patience.",
+   "butin": "monstre:crevette-samourai",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.95,
+      0.05
+     ],
+     "t": [
+      0.22,
+      0.26,
+      0.22
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.65,
+      -0.03
+     ],
+     "t": [
+      0.24,
+      0.2,
+      0.22
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.4,
+      -0.12
+     ],
+     "t": [
+      0.2,
+      0.18,
+      0.2
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.2,
+      -0.02
+     ],
+     "t": [
+      0.16,
+      0.12,
+      0.18
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.08,
+      0.14
+     ],
+     "t": [
+      0.2,
+      0.04,
+      0.14
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.2,
+      0
+     ],
+     "t": [
+      0.32,
+      0.16,
+      0.32
+     ],
+     "c": "2",
+     "haut": 0.04
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      1.17,
+      0.24
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.02
+     ],
+     "c": "#d9a441",
+     "r": [
+      0,
+      0,
+      30
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      1.17,
+      0.25
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.02
+     ],
+     "c": "#d9a441",
+     "r": [
+      0,
+      0,
+      -30
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.4,
+      0.75,
+      0.45
+     ],
+     "t": [
+      0.025,
+      0.03,
+      0.48
+     ],
+     "c": "#dfe6ee",
+     "lum": 0.2
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.34,
+      0.72,
+      0.12
+     ],
+     "t": [
+      0.05,
+      0.35,
+      0.05
+     ],
+     "c": "1",
+     "r": [
+      70,
+      0,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1,
+      0.23
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      1,
+      0.26
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      1.025,
+      0.288
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.105,
+      0.246
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "moule-coffre",
+   "nom": "Moule-coffre",
+   "biome": "cuisines",
+   "etages": [
+    11,
+    25
+   ],
+   "gardien": false,
+   "squelette": "roulant",
+   "comportement": "embusque",
+   "pv": 130,
+   "atq": 28,
+   "def": 22,
+   "vitesse": 1.0,
+   "taille": 1.0,
+   "element": "eau",
+   "faiblesse": "perforant",
+   "xp": 71,
+   "couleurs": [
+    "#2b3a5c",
+    "#f2b6a0"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Un coffre ? Une moule ? Trop tard.",
+   "butin": "monstre:moule-coffre",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.26,
+      0
+     ],
+     "t": [
+      0.56,
+      0.26,
+      0.42
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.62,
+      -0.12
+     ],
+     "t": [
+      0.56,
+      0.24,
+      0.4
+     ],
+     "c": "1",
+     "r": [
+      -24,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      0.1
+     ],
+     "t": [
+      0.44,
+      0.12,
+      0.3
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.52,
+      0.3
+     ],
+     "t": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "c": "#eef6ff",
+     "lum": 0.3
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.32,
+      0.42
+     ],
+     "t": [
+      0.09,
+      0.1,
+      0.03
+     ],
+     "c": "#d9a441"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      -0.32,
+      0.5,
+      0.36
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.03
+     ],
+     "c": "#fffaf0",
+     "haut": 0.005
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      -0.2,
+      0.5,
+      0.36
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.03
+     ],
+     "c": "#fffaf0",
+     "haut": 0.005
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.22,
+      0.5,
+      0.36
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.03
+     ],
+     "c": "#fffaf0",
+     "haut": 0.005
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.34,
+      0.5,
+      0.36
+     ],
+     "t": [
+      0.03,
+      0.13,
+      0.03
+     ],
+     "c": "#fffaf0",
+     "haut": 0.005
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      0.58,
+      0.28
+     ],
+     "t": [
+      0.081,
+      0.096,
+      0.048
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.19,
+      0.58,
+      0.313
+     ],
+     "t": [
+      0.048,
+      0.06,
+      0.036
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.16,
+      0.607,
+      0.343
+     ],
+     "t": [
+      0.017,
+      0.017,
+      0.017
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.21,
+      0.694,
+      0.298
+     ],
+     "t": [
+      0.078,
+      0.018,
+      0.024
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "poulpe-plongeur",
+   "nom": "Poulpe plongeur",
+   "biome": "cuisines",
+   "etages": [
+    11,
+    18
+   ],
+   "gardien": false,
+   "squelette": "tentacules",
+   "comportement": "tireur",
+   "pv": 110,
+   "atq": 23,
+   "def": 10,
+   "vitesse": 2.0,
+   "taille": 1.1,
+   "element": "eau",
+   "faiblesse": "foudre",
+   "xp": 59,
+   "couleurs": [
+    "#9b59b6",
+    "#f5d6e8"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Lave ses assiettes et vous les lance, trois par trois.",
+   "butin": "monstre:poulpe-plongeur",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.82,
+      -0.03
+     ],
+     "t": [
+      0.38,
+      0.44,
+      0.38
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.48,
+      0.02
+     ],
+     "t": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.5,
+      0.72,
+      0.3
+     ],
+     "t": [
+      0.26,
+      0.04,
+      0.26
+     ],
+     "c": "#fffaf0",
+     "r": [
+      75,
+      0,
+      20
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      -0.5,
+      0.62,
+      0.3
+     ],
+     "t": [
+      0.26,
+      0.04,
+      0.26
+     ],
+     "c": "#fffaf0",
+     "r": [
+      75,
+      0,
+      -20
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.52,
+      0.31
+     ],
+     "t": [
+      0.07,
+      0.05,
+      0.04
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.0,
+      0.12,
+      0.34
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.244,
+      0.12,
+      0.237
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      45.6,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.34,
+      0.12,
+      -0.01
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      91.2,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.23,
+      0.12,
+      -0.251
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      136.8,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.02,
+      0.12,
+      -0.339
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      182.4,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.257,
+      0.12,
+      -0.222
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      228,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.339,
+      0.12,
+      0.03
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      273.6,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.215,
+      0.12,
+      0.264
+     ],
+     "t": [
+      0.12,
+      0.1,
+      0.24
+     ],
+     "c": "1",
+     "r": [
+      0,
+      319.2,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.4,
+      0.55,
+      0.14
+     ],
+     "t": [
+      0.08,
+      0.2,
+      0.08
+     ],
+     "c": "1",
+     "r": [
+      30,
+      0,
+      40
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.15,
+      0.72,
+      0.33
+     ],
+     "t": [
+      0.115,
+      0.136,
+      0.068
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.142,
+      0.72,
+      0.377
+     ],
+     "t": [
+      0.068,
+      0.085,
+      0.051
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.758,
+      0.419
+     ],
+     "t": [
+      0.024,
+      0.024,
+      0.024
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.158,
+      0.881,
+      0.356
+     ],
+     "t": [
+      0.111,
+      0.026,
+      0.034
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "crabe-casserole",
+   "nom": "Crabe casserole",
+   "biome": "cuisines",
+   "etages": [
+    12,
+    18
+   ],
+   "gardien": false,
+   "squelette": "insecte",
+   "comportement": "gardien",
+   "pv": 140,
+   "atq": 24,
+   "def": 26,
+   "vitesse": 1.8,
+   "taille": 1.1,
+   "element": "eau",
+   "faiblesse": "contondant",
+   "xp": 70,
+   "couleurs": [
+    "#d35400",
+    "#b87333"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Se protège devant. Il faut passer derrière lui.",
+   "butin": "monstre:crabe-casserole",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.4,
+      0
+     ],
+     "t": [
+      0.5,
+      0.26,
+      0.36
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.68,
+      -0.02
+     ],
+     "t": [
+      0.38,
+      0.3,
+      0.38
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.7,
+      -0.58
+     ],
+     "t": [
+      0.045,
+      0.5,
+      0.045
+     ],
+     "c": "#2a2028",
+     "r": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.55,
+      0.5,
+      0.38
+     ],
+     "t": [
+      0.2,
+      0.17,
+      0.15
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "prisme",
+     "p": [
+      0.55,
+      0.68,
+      0.46
+     ],
+     "t": [
+      0.08,
+      0.12,
+      0.05
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.12,
+      0.62,
+      0.3
+     ],
+     "t": [
+      0.03,
+      0.2,
+      0.03
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.5,
+      0.2,
+      -0.22
+     ],
+     "t": [
+      0.045,
+      0.5,
+      0.045
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      50
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.5,
+      0.2,
+      0
+     ],
+     "t": [
+      0.045,
+      0.5,
+      0.045
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      50
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.5,
+      0.2,
+      0.2
+     ],
+     "t": [
+      0.045,
+      0.5,
+      0.045
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      50
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.74,
+      0.36
+     ],
+     "t": [
+      0.088,
+      0.104,
+      0.052
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.114,
+      0.74,
+      0.396
+     ],
+     "t": [
+      0.052,
+      0.065,
+      0.039
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.096,
+      0.769,
+      0.428
+     ],
+     "t": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.126,
+      0.863,
+      0.38
+     ],
+     "t": [
+      0.085,
+      0.019,
+      0.026
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "anguille-neon",
+   "nom": "Anguille néon",
+   "biome": "cuisines",
+   "etages": [
+    12,
+    19
+   ],
+   "gardien": false,
+   "squelette": "serpent",
+   "comportement": "poseur",
+   "pv": 105,
+   "atq": 27,
+   "def": 9,
+   "vitesse": 4.2,
+   "taille": 1.0,
+   "element": "foudre",
+   "faiblesse": "tranchant",
+   "xp": 62,
+   "couleurs": [
+    "#39d5ff",
+    "#1b2a49"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Électrise l'eau : montez sur les tables.",
+   "butin": "monstre:anguille-neon",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0.0,
+      0.2,
+      0.45
+     ],
+     "t": [
+      0.17,
+      0.17,
+      0.16
+     ],
+     "c": "1",
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.125,
+      0.22,
+      0.28
+     ],
+     "t": [
+      0.157,
+      0.157,
+      0.16
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.156,
+      0.24,
+      0.11
+     ],
+     "t": [
+      0.144,
+      0.144,
+      0.16
+     ],
+     "c": "1",
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.068,
+      0.26,
+      -0.06
+     ],
+     "t": [
+      0.131,
+      0.131,
+      0.16
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.071,
+      0.28,
+      -0.23
+     ],
+     "t": [
+      0.118,
+      0.118,
+      0.16
+     ],
+     "c": "1",
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.156,
+      0.3,
+      -0.4
+     ],
+     "t": [
+      0.105,
+      0.105,
+      0.16
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.124,
+      0.32,
+      -0.57
+     ],
+     "t": [
+      0.092,
+      0.092,
+      0.16
+     ],
+     "c": "1",
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.003,
+      0.34,
+      -0.74
+     ],
+     "t": [
+      0.079,
+      0.079,
+      0.16
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.36,
+      0.55
+     ],
+     "t": [
+      0.2,
+      0.19,
+      0.24
+     ],
+     "c": "1",
+     "lum": 0.4
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.56,
+      0.4
+     ],
+     "t": [
+      0.03,
+      0.14,
+      0.2
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      0.44,
+      0.7
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.44,
+      0.73
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      0.465,
+      0.758
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.116,
+      0.544,
+      0.716
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "esprit-vaisselle",
+   "nom": "Esprit de la vaisselle",
+   "biome": "cuisines",
+   "etages": [
+    13,
+    20
+   ],
+   "gardien": false,
+   "squelette": "fantome",
+   "comportement": "invocateur",
+   "pv": 95,
+   "atq": 22,
+   "def": 14,
+   "vitesse": 2.2,
+   "taille": 1.0,
+   "element": "ombre",
+   "faiblesse": "contondant",
+   "xp": 53,
+   "couleurs": [
+    "#e8eef2",
+    "#4f86c6"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Assemble des assiettes en petits soldats.",
+   "butin": "monstre:esprit-vaisselle",
+   "formes": [
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.2,
+      0
+     ],
+     "t": [
+      0.36,
+      0.035,
+      0.36
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.33,
+      0
+     ],
+     "t": [
+      0.33,
+      0.035,
+      0.33
+     ],
+     "c": "#fffaf0",
+     "r": [
+      4,
+      0,
+      1
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.46,
+      0
+     ],
+     "t": [
+      0.3,
+      0.035,
+      0.3
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      -3
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.59,
+      0
+     ],
+     "t": [
+      0.36,
+      0.035,
+      0.36
+     ],
+     "c": "#fffaf0",
+     "r": [
+      4,
+      0,
+      5
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.72,
+      0
+     ],
+     "t": [
+      0.33,
+      0.035,
+      0.33
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.02,
+      0
+     ],
+     "t": [
+      0.27,
+      0.27,
+      0.25
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.3,
+      1.05,
+      0
+     ],
+     "t": [
+      0.02,
+      0.18,
+      0.02
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.5,
+      0.75,
+      0.15
+     ],
+     "t": [
+      0.13,
+      0.18,
+      0.13
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "haut": 0.15
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.92,
+      0.23
+     ],
+     "t": [
+      0.07,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      1.06,
+      0.23
+     ],
+     "t": [
+      0.088,
+      0.104,
+      0.052
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      1.06,
+      0.266
+     ],
+     "t": [
+      0.052,
+      0.065,
+      0.039
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      1.089,
+      0.298
+     ],
+     "t": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    }
+   ]
+  },
+  {
+   "id": "piment-ardent",
+   "nom": "Piment ardent",
+   "biome": "forge",
+   "etages": [
+    16,
+    22
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "kamikaze",
+   "pv": 120,
+   "atq": 38,
+   "def": 10,
+   "vitesse": 4.4,
+   "taille": 0.6,
+   "element": "feu",
+   "faiblesse": "glace",
+   "xp": 78,
+   "couleurs": [
+    "#e01f1f",
+    "#3f8f3a"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Allume sa mèche et court. Il explose aussi sur ses copains !",
+   "butin": "monstre:piment-ardent",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      0
+     ],
+     "t": [
+      0.24,
+      0.4,
+      0.24
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.05,
+      0.12,
+      0.06
+     ],
+     "t": [
+      0.12,
+      0.16,
+      0.12
+     ],
+     "c": "1",
+     "r": [
+      20,
+      0,
+      -15
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.88,
+      0
+     ],
+     "t": [
+      0.22,
+      0.09,
+      0.22
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.05,
+      0
+     ],
+     "t": [
+      0.04,
+      0.28,
+      0.04
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      -20
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.06,
+      1.22,
+      0
+     ],
+     "t": [
+      0.09,
+      0.14,
+      0.09
+     ],
+     "c": "#ffb347",
+     "lum": 1
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.38,
+      0.22
+     ],
+     "t": [
+      0.1,
+      0.05,
+      0.04
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      0.58,
+      0.21
+     ],
+     "t": [
+      0.088,
+      0.104,
+      0.052
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.58,
+      0.246
+     ],
+     "t": [
+      0.052,
+      0.065,
+      0.039
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      0.609,
+      0.278
+     ],
+     "t": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.116,
+      0.704,
+      0.229
+     ],
+     "t": [
+      0.085,
+      0.019,
+      0.026
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.26,
+      0.5,
+      0.05
+     ],
+     "t": [
+      0.05,
+      0.1,
+      0.05
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      25
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.34,
+      0.3,
+      0.1
+     ],
+     "t": [
+      0.062,
+      0.062,
+      0.062
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.08,
+      0.08,
+      0.12
+     ],
+     "c": "2",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "salamandre-grill",
+   "nom": "Salamandre-grill",
+   "biome": "forge",
+   "etages": [
+    16,
+    23
+   ],
+   "gardien": false,
+   "squelette": "quadrupede",
+   "comportement": "poseur",
+   "pv": 175,
+   "atq": 34,
+   "def": 20,
+   "vitesse": 2.8,
+   "taille": 1.2,
+   "element": "feu",
+   "faiblesse": "eau",
+   "xp": 92,
+   "couleurs": [
+    "#ff6b35",
+    "#2b2226"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Laisse une traînée de braises derrière elle.",
+   "butin": "monstre:salamandre-grill",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.32,
+      -0.05
+     ],
+     "t": [
+      0.32,
+      0.24,
+      0.6
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      0.58
+     ],
+     "t": [
+      0.26,
+      0.2,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.28,
+      -0.72
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.36
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.36,
+      -1
+     ],
+     "t": [
+      0.12,
+      0.17,
+      0.12
+     ],
+     "c": "#ffb347",
+     "lum": 1
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.55,
+      -0.35
+     ],
+     "t": [
+      0.28,
+      0.025,
+      0.025
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.55,
+      -0.2
+     ],
+     "t": [
+      0.28,
+      0.025,
+      0.025
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.55,
+      -0.05
+     ],
+     "t": [
+      0.28,
+      0.025,
+      0.025
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.55,
+      0.1
+     ],
+     "t": [
+      0.28,
+      0.025,
+      0.025
+     ],
+     "c": "2"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.55,
+      0.25
+     ],
+     "t": [
+      0.28,
+      0.025,
+      0.025
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.3,
+      0.11,
+      0.32
+     ],
+     "t": [
+      0.09,
+      0.22,
+      0.09
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.3,
+      0.11,
+      -0.32
+     ],
+     "t": [
+      0.09,
+      0.22,
+      0.09
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.14,
+      0.55,
+      0.76
+     ],
+     "t": [
+      0.088,
+      0.104,
+      0.052
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.133,
+      0.55,
+      0.796
+     ],
+     "t": [
+      0.052,
+      0.065,
+      0.039
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.112,
+      0.579,
+      0.828
+     ],
+     "t": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.147,
+      0.673,
+      0.779
+     ],
+     "t": [
+      0.085,
+      0.019,
+      0.026
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "forgeron-croquant",
+   "nom": "Forgeron croquant",
+   "biome": "forge",
+   "etages": [
+    16,
+    24
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "gardien",
+   "pv": 240,
+   "atq": 40,
+   "def": 30,
+   "vitesse": 1.7,
+   "taille": 1.4,
+   "element": "feu",
+   "faiblesse": "glace",
+   "xp": 120,
+   "couleurs": [
+    "#7b4a2e",
+    "#ffb347"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Son marteau fait une onde de choc : sautez... ou roulez.",
+   "butin": "monstre:forgeron-croquant",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.65,
+      0
+     ],
+     "t": [
+      0.42,
+      0.42,
+      0.34
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.17,
+      0.02
+     ],
+     "t": [
+      0.25,
+      0.24,
+      0.24
+     ],
+     "c": "1"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.5,
+      0.31
+     ],
+     "t": [
+      0.26,
+      0.3,
+      0.04
+     ],
+     "c": "#5a3420"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.05,
+      0.2
+     ],
+     "t": [
+      0.22,
+      0.17,
+      0.1
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.6,
+      0.62,
+      0.4
+     ],
+     "t": [
+      0.045,
+      0.7,
+      0.045
+     ],
+     "c": "#7a5236",
+     "r": [
+      20,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.6,
+      0.97,
+      0.52
+     ],
+     "t": [
+      0.2,
+      0.14,
+      0.13
+     ],
+     "c": "#4a4d55"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.5,
+      0.75,
+      0.1
+     ],
+     "t": [
+      0.15,
+      0.24,
+      0.15
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.23,
+      0.22
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      1.23,
+      0.25
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      1.255,
+      0.278
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.335,
+      0.236
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.2,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.16,
+      0.08,
+      0.24
+     ],
+     "c": "2",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "poulet-phenix",
+   "nom": "Poulet phénix",
+   "biome": "forge",
+   "etages": [
+    17,
+    24
+   ],
+   "gardien": false,
+   "squelette": "oiseau",
+   "comportement": "tireur",
+   "pv": 160,
+   "atq": 37,
+   "def": 15,
+   "vitesse": 3.6,
+   "taille": 0.9,
+   "element": "feu",
+   "faiblesse": "eau",
+   "xp": 90,
+   "couleurs": [
+    "#ffcf40",
+    "#e2572b"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Renaît une fois, plus petit et bien plus vexé.",
+   "butin": "monstre:poulet-phenix",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      0
+     ],
+     "t": [
+      0.34,
+      0.34,
+      0.36
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.92,
+      0.16
+     ],
+     "t": [
+      0.21,
+      0.22,
+      0.21
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.89,
+      0.42
+     ],
+     "t": [
+      0.08,
+      0.18,
+      0.08
+     ],
+     "c": "2",
+     "r": [
+      90,
+      0,
+      0
+     ],
+     "haut": 0.01
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.05,
+      1.16,
+      0.12
+     ],
+     "t": [
+      0.05,
+      0.12,
+      0.09
+     ],
+     "c": "2",
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.2,
+      0.05
+     ],
+     "t": [
+      0.05,
+      0.14,
+      0.09
+     ],
+     "c": "#ffef8a",
+     "lum": 0.8
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.36,
+      0.55,
+      -0.05
+     ],
+     "t": [
+      0.1,
+      0.22,
+      0.28
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.74,
+      -0.4
+     ],
+     "t": [
+      0.08,
+      0.34,
+      0.13
+     ],
+     "c": "2",
+     "r": [
+      -35,
+      0,
+      0
+     ],
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.15,
+      0.7,
+      -0.36
+     ],
+     "t": [
+      0.06,
+      0.28,
+      0.1
+     ],
+     "c": "1",
+     "r": [
+      -35,
+      0,
+      -20
+     ],
+     "miroir": true,
+     "lum": 0.5
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.12,
+      0.1,
+      0
+     ],
+     "t": [
+      0.03,
+      0.24,
+      0.03
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      0.97,
+      0.33
+     ],
+     "t": [
+      0.068,
+      0.08,
+      0.04
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      0.97,
+      0.358
+     ],
+     "t": [
+      0.04,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      0.992,
+      0.383
+     ],
+     "t": [
+      0.014,
+      0.014,
+      0.014
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.065,
+      0.345
+     ],
+     "t": [
+      0.065,
+      0.015,
+      0.02
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "chauve-theiere",
+   "nom": "Chauve-théière",
+   "biome": "forge",
+   "etages": [
+    16,
+    23
+   ],
+   "gardien": false,
+   "squelette": "oiseau",
+   "comportement": "essaim",
+   "pv": 85,
+   "atq": 30,
+   "def": 10,
+   "vitesse": 4.6,
+   "taille": 0.5,
+   "element": "feu",
+   "faiblesse": "perforant",
+   "xp": 58,
+   "couleurs": [
+    "#b87333",
+    "#f4e1c1"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Siffle avant de cracher sa vapeur.",
+   "butin": "monstre:chauve-theiere",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.75,
+      0
+     ],
+     "t": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.02,
+      0
+     ],
+     "t": [
+      0.17,
+      0.05,
+      0.17
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.1,
+      0
+     ],
+     "t": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.82,
+      0.36
+     ],
+     "t": [
+      0.055,
+      0.3,
+      0.055
+     ],
+     "c": "1",
+     "r": [
+      60,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.52,
+      0.86,
+      -0.02
+     ],
+     "t": [
+      0.24,
+      0.02,
+      0.15
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      22
+     ],
+     "miroir": true
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.72,
+      0.92,
+      -0.12
+     ],
+     "t": [
+      0.1,
+      0.02,
+      0.14
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      22
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.15,
+      0.76,
+      0.27
+     ],
+     "t": [
+      0.081,
+      0.096,
+      0.048
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.142,
+      0.76,
+      0.303
+     ],
+     "t": [
+      0.048,
+      0.06,
+      0.036
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.787,
+      0.333
+     ],
+     "t": [
+      0.017,
+      0.017,
+      0.017
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.158,
+      0.874,
+      0.288
+     ],
+     "t": [
+      0.078,
+      0.018,
+      0.024
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "golem-de-charbon",
+   "nom": "Golem de charbon",
+   "biome": "forge",
+   "etages": [
+    18,
+    25
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "fonceur",
+   "pv": 280,
+   "atq": 42,
+   "def": 34,
+   "vitesse": 1.5,
+   "taille": 1.6,
+   "element": "feu",
+   "faiblesse": "eau",
+   "xp": 135,
+   "couleurs": [
+    "#2b2b2f",
+    "#ff7a1a"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Il s'allume petit à petit ; rouge, il cogne deux fois plus fort.",
+   "butin": "monstre:golem-de-charbon",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.75,
+      0
+     ],
+     "t": [
+      0.46,
+      0.44,
+      0.38
+     ],
+     "c": "1"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      1.24,
+      0.05
+     ],
+     "t": [
+      0.22,
+      0.18,
+      0.2
+     ],
+     "c": "1",
+     "r": [
+      0,
+      12,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.55,
+      0.7,
+      0.1
+     ],
+     "t": [
+      0.2,
+      0.34,
+      0.2
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.6,
+      0.32,
+      0.18
+     ],
+     "t": [
+      0.21,
+      0.21,
+      0.21
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.78,
+      0.36
+     ],
+     "t": [
+      0.2,
+      0.03,
+      0.03
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      35
+     ],
+     "lum": 1
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.1,
+      0.62,
+      0.36
+     ],
+     "t": [
+      0.14,
+      0.03,
+      0.03
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      -40
+     ],
+     "lum": 1
+    },
+    {
+     "f": "boite",
+     "p": [
+      -0.12,
+      0.95,
+      0.34
+     ],
+     "t": [
+      0.1,
+      0.03,
+      0.03
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      -20
+     ],
+     "lum": 1
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.09,
+      1.27,
+      0.26
+     ],
+     "t": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "c": "2",
+     "miroir": true,
+     "lum": 1
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.2,
+      0.16,
+      0
+     ],
+     "t": [
+      0.14,
+      0.16,
+      0.16
+     ],
+     "c": "1",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "bonhomme-glacon",
+   "nom": "Bonhomme glaçon",
+   "biome": "givre",
+   "etages": [
+    21,
+    25
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "tireur",
+   "pv": 230,
+   "atq": 50,
+   "def": 26,
+   "vitesse": 2.2,
+   "taille": 1.0,
+   "element": "glace",
+   "faiblesse": "feu",
+   "xp": 126,
+   "couleurs": [
+    "#cdefff",
+    "#6b7fc4"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Trois boules de neige, dont une avec un caillou dedans.",
+   "butin": "monstre:bonhomme-glacon",
+   "formes": [
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.34,
+      0
+     ],
+     "t": [
+      0.32,
+      0.3,
+      0.28
+     ],
+     "c": "1",
+     "r": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.86,
+      0
+     ],
+     "t": [
+      0.25,
+      0.22,
+      0.22
+     ],
+     "c": "1",
+     "r": [
+      0,
+      -6,
+      0
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.2,
+      0
+     ],
+     "t": [
+      0.17,
+      0.24,
+      0.17
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "t": [
+      0.27,
+      0.04,
+      0.27
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.84,
+      0.32
+     ],
+     "t": [
+      0.05,
+      0.26,
+      0.05
+     ],
+     "c": "#ff8a3c",
+     "r": [
+      90,
+      0,
+      0
+     ],
+     "haut": 0.005
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.62,
+      0.02
+     ],
+     "t": [
+      0.27,
+      0.05,
+      0.26
+     ],
+     "c": "#d63b3b"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.46,
+      0.6,
+      0.2
+     ],
+     "t": [
+      0.13,
+      0.13,
+      0.13
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      0.94,
+      0.22
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.94,
+      0.25
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      0.965,
+      0.278
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.116,
+      1.044,
+      0.236
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "pingouin-serveur",
+   "nom": "Pingouin serveur",
+   "biome": "givre",
+   "etages": [
+    21,
+    25
+   ],
+   "gardien": false,
+   "squelette": "oiseau",
+   "comportement": "voleur",
+   "pv": 190,
+   "atq": 44,
+   "def": 20,
+   "vitesse": 4.8,
+   "taille": 0.8,
+   "element": "glace",
+   "faiblesse": "foudre",
+   "xp": 107,
+   "couleurs": [
+    "#1f2a44",
+    "#ffffff"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Vole un objet du sac et file en glissant. Rattrapez-le : il rend le double.",
+   "butin": "monstre:pingouin-serveur",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      0
+     ],
+     "t": [
+      0.31,
+      0.45,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.46,
+      0.1
+     ],
+     "t": [
+      0.23,
+      0.36,
+      0.21
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1,
+      0
+     ],
+     "t": [
+      0.22,
+      0.21,
+      0.21
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.96,
+      0.26
+     ],
+     "t": [
+      0.07,
+      0.18,
+      0.07
+     ],
+     "c": "#ffb347",
+     "r": [
+      90,
+      0,
+      0
+     ],
+     "haut": 0.01
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.07,
+      0.76,
+      0.25
+     ],
+     "t": [
+      0.07,
+      0.05,
+      0.03
+     ],
+     "c": "#d63b3b",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.34,
+      0.55,
+      0.08
+     ],
+     "t": [
+      0.06,
+      0.26,
+      0.14
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      22
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      -0.4,
+      0.75,
+      0.3
+     ],
+     "t": [
+      0.24,
+      0.03,
+      0.24
+     ],
+     "c": "#c9ced6"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.4,
+      0.82,
+      0.3
+     ],
+     "t": [
+      0.14,
+      0.1,
+      0.14
+     ],
+     "c": "#c9ced6"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.04,
+      0.18
+     ],
+     "t": [
+      0.068,
+      0.08,
+      0.04
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      1.04,
+      0.207
+     ],
+     "t": [
+      0.04,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      1.062,
+      0.232
+     ],
+     "t": [
+      0.014,
+      0.014,
+      0.014
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.11,
+      0.08,
+      0.165
+     ],
+     "c": "#ffb347",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "yeti-chantilly",
+   "nom": "Yéti chantilly",
+   "biome": "givre",
+   "etages": [
+    21,
+    25
+   ],
+   "gardien": false,
+   "squelette": "bipede",
+   "comportement": "sauteur",
+   "pv": 360,
+   "atq": 56,
+   "def": 32,
+   "vitesse": 2.4,
+   "taille": 1.8,
+   "element": "glace",
+   "faiblesse": "feu",
+   "xp": 176,
+   "couleurs": [
+    "#fff6ea",
+    "#e88fb0"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Retombe en éclaboussant de crème : ça glisse et ça ralentit.",
+   "butin": "monstre:yeti-chantilly",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.62,
+      0
+     ],
+     "t": [
+      0.45,
+      0.46,
+      0.38
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.12,
+      0.06
+     ],
+     "t": [
+      0.32,
+      0.28,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.42,
+      0
+     ],
+     "t": [
+      0.22,
+      0.13,
+      0.22
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.56,
+      0
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.7,
+      0
+     ],
+     "t": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "c": "#d63b3b"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.05,
+      0.27
+     ],
+     "t": [
+      0.2,
+      0.16,
+      0.09
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.97,
+      0.35
+     ],
+     "t": [
+      0.1,
+      0.04,
+      0.03
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.52,
+      0.62,
+      0.12
+     ],
+     "t": [
+      0.16,
+      0.36,
+      0.17
+     ],
+     "c": "1",
+     "r": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.58,
+      0.3,
+      0.18
+     ],
+     "t": [
+      0.15,
+      0.13,
+      0.15
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.13,
+      0.33
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      1.13,
+      0.36
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      1.155,
+      0.388
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.234,
+      0.347
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.22,
+      0.08,
+      0.06
+     ],
+     "t": [
+      0.17,
+      0.08,
+      0.255
+     ],
+     "c": "2",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "loup-de-givre",
+   "nom": "Loup de givre",
+   "biome": "givre",
+   "etages": [
+    22,
+    25
+   ],
+   "gardien": false,
+   "squelette": "quadrupede",
+   "comportement": "essaim",
+   "pv": 210,
+   "atq": 52,
+   "def": 22,
+   "vitesse": 4.4,
+   "taille": 1.1,
+   "element": "glace",
+   "faiblesse": "feu",
+   "xp": 122,
+   "couleurs": [
+    "#9db8d9",
+    "#33415c"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "En meute de trois : un devant, deux sur les côtés.",
+   "butin": "monstre:loup-de-givre",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.6,
+      -0.08
+     ],
+     "t": [
+      0.25,
+      0.27,
+      0.52
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.7,
+      0.28
+     ],
+     "t": [
+      0.29,
+      0.3,
+      0.26
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.88,
+      0.52
+     ],
+     "t": [
+      0.21,
+      0.2,
+      0.21
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.81,
+      0.76
+     ],
+     "t": [
+      0.1,
+      0.09,
+      0.17
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.85,
+      0.92
+     ],
+     "t": [
+      0.045,
+      0.045,
+      0.045
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.13,
+      1.12,
+      0.46
+     ],
+     "t": [
+      0.07,
+      0.24,
+      0.07
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.74,
+      -0.7
+     ],
+     "t": [
+      0.11,
+      0.11,
+      0.3
+     ],
+     "c": "1",
+     "r": [
+      -25,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "cone",
+     "p": [
+      0,
+      0.95,
+      0
+     ],
+     "t": [
+      0.05,
+      0.2,
+      0.05
+     ],
+     "c": "#cdefff",
+     "lum": 0.4
+    },
+    {
+     "f": "cone",
+     "p": [
+      0,
+      0.92,
+      -0.25
+     ],
+     "t": [
+      0.05,
+      0.18,
+      0.05
+     ],
+     "c": "#cdefff",
+     "lum": 0.4
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.15,
+      0.19,
+      0.28
+     ],
+     "t": [
+      0.065,
+      0.38,
+      0.065
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.15,
+      0.19,
+      -0.28
+     ],
+     "t": [
+      0.065,
+      0.38,
+      0.065
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      0.94,
+      0.67
+     ],
+     "t": [
+      0.061,
+      0.072,
+      0.036
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      0.94,
+      0.695
+     ],
+     "t": [
+      0.036,
+      0.045,
+      0.027
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      0.96,
+      0.717
+     ],
+     "t": [
+      0.013,
+      0.013,
+      0.013
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.025,
+      0.683
+     ],
+     "t": [
+      0.058,
+      0.013,
+      0.018
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "bocal-hante",
+   "nom": "Bocal hanté",
+   "biome": "givre",
+   "etages": [
+    22,
+    25
+   ],
+   "gardien": false,
+   "squelette": "fantome",
+   "comportement": "invocateur",
+   "pv": 220,
+   "atq": 46,
+   "def": 24,
+   "vitesse": 1.8,
+   "taille": 0.9,
+   "element": "ombre",
+   "faiblesse": "contondant",
+   "xp": 119,
+   "couleurs": [
+    "#a7d8c9",
+    "#7b5ea7"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Libère un cornichon furieux à chaque coup reçu.",
+   "butin": "monstre:bocal-hante",
+   "formes": [
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.5,
+      0
+     ],
+     "t": [
+      0.34,
+      0.8,
+      0.34
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.95,
+      0
+     ],
+     "t": [
+      0.36,
+      0.12,
+      0.36
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.35,
+      0.2
+     ],
+     "t": [
+      0.09,
+      0.24,
+      0.17
+     ],
+     "c": "#6f9a4a",
+     "r": [
+      0,
+      0,
+      20
+     ]
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.5,
+      0.33
+     ],
+     "t": [
+      0.2,
+      0.13,
+      0.02
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.44,
+      0.5,
+      0.1
+     ],
+     "t": [
+      0.12,
+      0.06,
+      0.06
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.05,
+      0
+     ],
+     "t": [
+      0.28,
+      0.08,
+      0.28
+     ],
+     "c": "2",
+     "lum": 0.3
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.13,
+      0.72,
+      0.32
+     ],
+     "t": [
+      0.088,
+      0.104,
+      0.052
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.123,
+      0.72,
+      0.356
+     ],
+     "t": [
+      0.052,
+      0.065,
+      0.039
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      0.749,
+      0.388
+     ],
+     "t": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.137,
+      0.843,
+      0.34
+     ],
+     "t": [
+      0.085,
+      0.019,
+      0.026
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "griffon-vanille",
+   "nom": "Griffon vanille",
+   "biome": "givre",
+   "etages": [
+    23,
+    25
+   ],
+   "gardien": false,
+   "squelette": "griffon",
+   "comportement": "duelliste",
+   "pv": 400,
+   "atq": 60,
+   "def": 36,
+   "vitesse": 3.8,
+   "taille": 1.7,
+   "element": "glace",
+   "faiblesse": "perforant",
+   "xp": 193,
+   "couleurs": [
+    "#f5e4b8",
+    "#8a6a3a"
+   ],
+   "variantes": [
+    {
+     "id": "normal",
+     "poids": 94
+    },
+    {
+     "id": "dore",
+     "nom": "Doré",
+     "poids": 1,
+     "teinte": "#ffd447",
+     "pv": 1.5,
+     "butin": 3
+    },
+    {
+     "id": "costaud",
+     "nom": "Costaud",
+     "poids": 3,
+     "taille": 1.3,
+     "pv": 1.8,
+     "atq": 1.2,
+     "butin": 2
+    },
+    {
+     "id": "pale",
+     "nom": "Affamé",
+     "poids": 2,
+     "teinte": "#cfd6dc",
+     "vitesse": 1.3,
+     "butin": 1.5
+    }
+   ],
+   "description": "Fier et loyal : il salue avant d'attaquer. Rendez-lui son salut...",
+   "butin": "monstre:griffon-vanille",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.65,
+      -0.2
+     ],
+     "t": [
+      0.27,
+      0.27,
+      0.5
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.85,
+      0.2
+     ],
+     "t": [
+      0.28,
+      0.32,
+      0.27
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.17,
+      0.35
+     ],
+     "t": [
+      0.21,
+      0.2,
+      0.21
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.12,
+      0.6
+     ],
+     "t": [
+      0.08,
+      0.22,
+      0.08
+     ],
+     "c": "#ffb347",
+     "r": [
+      105,
+      0,
+      0
+     ],
+     "haut": 0.01
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.12,
+      1.38,
+      0.28
+     ],
+     "t": [
+      0.06,
+      0.2,
+      0.06
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.55,
+      1.05,
+      -0.15
+     ],
+     "t": [
+      0.48,
+      0.06,
+      0.25
+     ],
+     "c": "1",
+     "r": [
+      0,
+      15,
+      32
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.8,
+      1.22,
+      -0.25
+     ],
+     "t": [
+      0.3,
+      0.05,
+      0.2
+     ],
+     "c": "2",
+     "r": [
+      0,
+      15,
+      32
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.7,
+      -0.8
+     ],
+     "t": [
+      0.05,
+      0.05,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.72,
+      -1.06
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "2"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.17,
+      0.21,
+      0.3
+     ],
+     "t": [
+      0.075,
+      0.42,
+      0.075
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.17,
+      0.21,
+      -0.3
+     ],
+     "t": [
+      0.075,
+      0.42,
+      0.075
+     ],
+     "c": "2",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.11,
+      1.2,
+      0.52
+     ],
+     "t": [
+      0.068,
+      0.08,
+      0.04
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.104,
+      1.2,
+      0.547
+     ],
+     "t": [
+      0.04,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.088,
+      1.222,
+      0.573
+     ],
+     "t": [
+      0.014,
+      0.014,
+      0.014
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.116,
+      1.295,
+      0.535
+     ],
+     "t": [
+      0.065,
+      0.015,
+      0.02
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "roi-croute",
+   "nom": "Le Roi Croûte",
+   "biome": "caves",
+   "etages": [
+    5,
+    5
+   ],
+   "gardien": true,
+   "squelette": "slime",
+   "comportement": "gardien-etage",
+   "pv": 320,
+   "atq": 14,
+   "def": 8,
+   "vitesse": 2.0,
+   "taille": 2.6,
+   "element": "neutre",
+   "faiblesse": "tranchant",
+   "xp": 120,
+   "couleurs": [
+    "#c98b3f",
+    "#f2d16b"
+   ],
+   "variantes": [],
+   "description": "Se coupe en deux à chaque tiers de vie. La mie est tendre, la croûte non.",
+   "butin": "monstre:roi-croute",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.42,
+      0
+     ],
+     "t": [
+      0.56,
+      0.42,
+      0.5
+     ],
+     "c": "1"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0,
+      0.77,
+      0.12
+     ],
+     "t": [
+      0.24,
+      0.03,
+      0.04
+     ],
+     "c": "2",
+     "r": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.92,
+      0
+     ],
+     "t": [
+      0.25,
+      0.16,
+      0.25
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.0,
+      1.08,
+      0.21
+     ],
+     "t": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.2,
+      1.08,
+      0.064
+     ],
+     "t": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.124,
+      1.08,
+      -0.169
+     ],
+     "t": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "cone",
+     "p": [
+      -0.123,
+      1.08,
+      -0.17
+     ],
+     "t": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "cone",
+     "p": [
+      -0.199,
+      1.08,
+      0.066
+     ],
+     "t": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.24,
+      0.45
+     ],
+     "t": [
+      0.2,
+      0.07,
+      0.05
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.3,
+      0.3,
+      0.4
+     ],
+     "t": [
+      0.12,
+      0.05,
+      0.05
+     ],
+     "c": "#fffaf0",
+     "r": [
+      0,
+      0,
+      20
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.18,
+      0.5,
+      0.44
+     ],
+     "t": [
+      0.115,
+      0.136,
+      0.068
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.171,
+      0.5,
+      0.487
+     ],
+     "t": [
+      0.068,
+      0.085,
+      0.051
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.144,
+      0.538,
+      0.529
+     ],
+     "t": [
+      0.024,
+      0.024,
+      0.024
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.189,
+      0.661,
+      0.466
+     ],
+     "t": [
+      0.111,
+      0.026,
+      0.034
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "mere-truffe",
+   "nom": "La Mère Truffe",
+   "biome": "champignonniere",
+   "etages": [
+    10,
+    10
+   ],
+   "gardien": true,
+   "squelette": "quadrupede",
+   "comportement": "gardien-etage",
+   "pv": 760,
+   "atq": 24,
+   "def": 16,
+   "vitesse": 3.0,
+   "taille": 2.8,
+   "element": "nature",
+   "faiblesse": "feu",
+   "xp": 277,
+   "couleurs": [
+    "#3a2c2c",
+    "#b7e08a"
+   ],
+   "variantes": [],
+   "description": "Sous terre, on ne voit que sa bosse. Faites-la charger dans les piliers.",
+   "butin": "monstre:mere-truffe",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      -0.1
+     ],
+     "t": [
+      0.5,
+      0.42,
+      0.62
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      0.46
+     ],
+     "t": [
+      0.33,
+      0.3,
+      0.28
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.42,
+      0.76
+     ],
+     "t": [
+      0.15,
+      0.16,
+      0.15
+     ],
+     "c": "#ff9aa2",
+     "r": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.24,
+      0.42,
+      0.68
+     ],
+     "t": [
+      0.06,
+      0.34,
+      0.06
+     ],
+     "c": "#fffaf0",
+     "r": [
+      -30,
+      0,
+      -25
+     ],
+     "miroir": true,
+     "haut": 0.01
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.2,
+      0.84,
+      -0.1
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "c": "2",
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.18,
+      0.84,
+      -0.3
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "c": "2",
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.05,
+      0.84,
+      0.08
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "c": "2",
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.1,
+      0.84,
+      -0.45
+     ],
+     "t": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "c": "2",
+     "lum": 0.5
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.1,
+      0.95,
+      -0.1
+     ],
+     "t": [
+      0.04,
+      0.3,
+      0.04
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.13,
+      -0.1
+     ],
+     "t": [
+      0.18,
+      0.1,
+      0.18
+     ],
+     "c": "2",
+     "lum": 0.4
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.28,
+      0.13,
+      0.3
+     ],
+     "t": [
+      0.11,
+      0.26,
+      0.11
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.28,
+      0.13,
+      -0.3
+     ],
+     "t": [
+      0.11,
+      0.26,
+      0.11
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.15,
+      0.62,
+      0.67
+     ],
+     "t": [
+      0.081,
+      0.096,
+      0.048
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.142,
+      0.62,
+      0.703
+     ],
+     "t": [
+      0.048,
+      0.06,
+      0.036
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      0.647,
+      0.733
+     ],
+     "t": [
+      0.017,
+      0.017,
+      0.017
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.158,
+      0.734,
+      0.688
+     ],
+     "t": [
+      0.078,
+      0.018,
+      0.024
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "kraken-marmite",
+   "nom": "Le Kraken Marmite",
+   "biome": "cuisines",
+   "etages": [
+    15,
+    15
+   ],
+   "gardien": true,
+   "squelette": "tentacules",
+   "comportement": "gardien-etage",
+   "pv": 1500,
+   "atq": 36,
+   "def": 24,
+   "vitesse": 1.0,
+   "taille": 3.4,
+   "element": "eau",
+   "faiblesse": "foudre",
+   "xp": 536,
+   "couleurs": [
+    "#7d3c98",
+    "#d98b4a"
+   ],
+   "variantes": [],
+   "description": "Vit dans une marmite géante. Coupez ses tentacules avant qu'elles n'assaisonnent.",
+   "butin": "monstre:kraken-marmite",
+   "formes": [
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.32,
+      0
+     ],
+     "t": [
+      0.56,
+      0.62,
+      0.56
+     ],
+     "c": "#3a3d42"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.64,
+      0
+     ],
+     "t": [
+      0.6,
+      0.08,
+      0.6
+     ],
+     "c": "#d98b4a"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      0
+     ],
+     "t": [
+      0.4,
+      0.42,
+      0.38
+     ],
+     "c": "1"
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.64,
+      0.45,
+      0
+     ],
+     "t": [
+      0.1,
+      0.05,
+      0.12
+     ],
+     "c": "#d98b4a",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.359,
+      0.78,
+      0.348
+     ],
+     "t": [
+      0.1,
+      0.26,
+      0.1
+     ],
+     "c": "1",
+     "r": [
+      0,
+      45.6,
+      25
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.373,
+      0.78,
+      -0.333
+     ],
+     "t": [
+      0.1,
+      0.26,
+      0.1
+     ],
+     "c": "1",
+     "r": [
+      0,
+      131.1,
+      25
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.344,
+      0.78,
+      -0.363
+     ],
+     "t": [
+      0.1,
+      0.26,
+      0.1
+     ],
+     "c": "1",
+     "r": [
+      0,
+      222.3,
+      25
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      -0.386,
+      0.78,
+      0.317
+     ],
+     "t": [
+      0.1,
+      0.26,
+      0.1
+     ],
+     "c": "1",
+     "r": [
+      0,
+      307.8,
+      25
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.72,
+      0.37
+     ],
+     "t": [
+      0.1,
+      0.05,
+      0.03
+     ],
+     "c": "#2a2028"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      1.2,
+      0
+     ],
+     "t": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.34,
+      0
+     ],
+     "t": [
+      0.23,
+      0.13,
+      0.23
+     ],
+     "c": "#fffaf0"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.16,
+      0.92,
+      0.35
+     ],
+     "t": [
+      0.115,
+      0.136,
+      0.068
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.152,
+      0.92,
+      0.397
+     ],
+     "t": [
+      0.068,
+      0.085,
+      0.051
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.128,
+      0.958,
+      0.439
+     ],
+     "t": [
+      0.024,
+      0.024,
+      0.024
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.168,
+      1.082,
+      0.376
+     ],
+     "t": [
+      0.111,
+      0.026,
+      0.034
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "dragon-fourneau",
+   "nom": "Le Dragon Fourneau",
+   "biome": "forge",
+   "etages": [
+    20,
+    20
+   ],
+   "gardien": true,
+   "squelette": "dragon",
+   "comportement": "gardien-etage",
+   "pv": 2600,
+   "atq": 52,
+   "def": 38,
+   "vitesse": 2.6,
+   "taille": 3.6,
+   "element": "feu",
+   "faiblesse": "glace",
+   "xp": 918,
+   "couleurs": [
+    "#c0392b",
+    "#ffb347"
+   ],
+   "variantes": [],
+   "description": "Son ventre est un four : jetez-y des ingrédients pour le calmer.",
+   "butin": "monstre:dragon-fourneau",
+   "formes": [
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.55,
+      -0.1
+     ],
+     "t": [
+      0.42,
+      0.42,
+      0.46
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0,
+      0.5,
+      0.3
+     ],
+     "t": [
+      0.26,
+      0.12,
+      0.26
+     ],
+     "c": "#3a3d42",
+     "r": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.5,
+      0.36
+     ],
+     "t": [
+      0.19,
+      0.19,
+      0.05
+     ],
+     "c": "2",
+     "lum": 1
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.05,
+      0.25
+     ],
+     "t": [
+      0.18,
+      0.3,
+      0.18
+     ],
+     "c": "1",
+     "r": [
+      20,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.32,
+      0.45
+     ],
+     "t": [
+      0.21,
+      0.18,
+      0.26
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.13,
+      1.55,
+      0.3
+     ],
+     "t": [
+      0.05,
+      0.24,
+      0.05
+     ],
+     "c": "#fffaf0",
+     "r": [
+      -20,
+      0,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.68,
+      0.98,
+      -0.2
+     ],
+     "t": [
+      0.4,
+      0.025,
+      0.28
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      30
+     ],
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.3,
+      -0.68
+     ],
+     "t": [
+      0.14,
+      0.13,
+      0.4
+     ],
+     "c": "1"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0,
+      0.38,
+      -1.08
+     ],
+     "t": [
+      0.1,
+      0.25,
+      0.1
+     ],
+     "c": "2",
+     "r": [
+      -60,
+      0,
+      0
+     ]
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      -0.2,
+      1,
+      -0.3
+     ],
+     "t": [
+      0.08,
+      0.35,
+      0.08
+     ],
+     "c": "#3a3d42"
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.3,
+      0.13,
+      0.2
+     ],
+     "t": [
+      0.12,
+      0.26,
+      0.12
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.3,
+      0.13,
+      -0.2
+     ],
+     "t": [
+      0.12,
+      0.26,
+      0.12
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.12,
+      1.4,
+      0.62
+     ],
+     "t": [
+      0.074,
+      0.088,
+      0.044
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.114,
+      1.4,
+      0.65
+     ],
+     "t": [
+      0.044,
+      0.055,
+      0.033
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.096,
+      1.425,
+      0.678
+     ],
+     "t": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.126,
+      1.504,
+      0.636
+     ],
+     "t": [
+      0.072,
+      0.017,
+      0.022
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "reine-sorbet",
+   "nom": "La Reine Sorbet",
+   "biome": "givre",
+   "etages": [
+    25,
+    25
+   ],
+   "gardien": true,
+   "squelette": "bipede",
+   "comportement": "gardien-etage",
+   "pv": 4000,
+   "atq": 70,
+   "def": 44,
+   "vitesse": 2.8,
+   "taille": 2.8,
+   "element": "glace",
+   "faiblesse": "feu",
+   "xp": 1403,
+   "couleurs": [
+    "#ff9ecb",
+    "#bfe9ff"
+   ],
+   "variantes": [],
+   "description": "Change de parfum, donc d'attaque : fraise, citron, menthe, cassis.",
+   "butin": "monstre:reine-sorbet",
+   "formes": [
+    {
+     "f": "cone",
+     "p": [
+      0,
+      0.4,
+      0
+     ],
+     "t": [
+      0.5,
+      0.85,
+      0.5
+     ],
+     "c": "#e8b878"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      0.8,
+      0
+     ],
+     "t": [
+      0.33,
+      0.24,
+      0.3
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.12,
+      0
+     ],
+     "t": [
+      0.27,
+      0.26,
+      0.25
+     ],
+     "c": "2"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.38,
+      -0.03
+     ],
+     "t": [
+      0.29,
+      0.16,
+      0.27
+     ],
+     "c": "1"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.25,
+      1.24,
+      -0.05
+     ],
+     "t": [
+      0.09,
+      0.2,
+      0.1
+     ],
+     "c": "1",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.4,
+      0.75,
+      0.15
+     ],
+     "t": [
+      0.07,
+      0.2,
+      0.07
+     ],
+     "c": "2",
+     "r": [
+      0,
+      0,
+      30
+     ],
+     "miroir": true
+    },
+    {
+     "f": "cylindre",
+     "p": [
+      0.52,
+      0.75,
+      0.28
+     ],
+     "t": [
+      0.025,
+      0.9,
+      0.025
+     ],
+     "c": "#ffcf33"
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.52,
+      1.24,
+      0.28
+     ],
+     "t": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "c": "#8fd9b6",
+     "lum": 0.5
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0,
+      1.02,
+      0.24
+     ],
+     "t": [
+      0.06,
+      0.02,
+      0.02
+     ],
+     "c": "#c8283c"
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.0,
+      1.57,
+      0.15
+     ],
+     "t": [
+      0.04,
+      0.17,
+      0.04
+     ],
+     "c": "#ffcf33",
+     "lum": 0.2
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.143,
+      1.57,
+      0.046
+     ],
+     "t": [
+      0.04,
+      0.17,
+      0.04
+     ],
+     "c": "#ffcf33",
+     "lum": 0.2
+    },
+    {
+     "f": "cone",
+     "p": [
+      0.089,
+      1.57,
+      -0.121
+     ],
+     "t": [
+      0.04,
+      0.17,
+      0.04
+     ],
+     "c": "#ffcf33",
+     "lum": 0.2
+    },
+    {
+     "f": "cone",
+     "p": [
+      -0.088,
+      1.57,
+      -0.121
+     ],
+     "t": [
+      0.04,
+      0.17,
+      0.04
+     ],
+     "c": "#ffcf33",
+     "lum": 0.2
+    },
+    {
+     "f": "cone",
+     "p": [
+      -0.142,
+      1.57,
+      0.047
+     ],
+     "t": [
+      0.04,
+      0.17,
+      0.04
+     ],
+     "c": "#ffcf33",
+     "lum": 0.2
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.1,
+      1.15,
+      0.23
+     ],
+     "t": [
+      0.081,
+      0.096,
+      0.048
+     ],
+     "c": "#fffaf0",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.095,
+      1.15,
+      0.263
+     ],
+     "t": [
+      0.048,
+      0.06,
+      0.036
+     ],
+     "c": "#2a2028",
+     "miroir": true
+    },
+    {
+     "f": "sphere",
+     "p": [
+      0.08,
+      1.177,
+      0.293
+     ],
+     "t": [
+      0.017,
+      0.017,
+      0.017
+     ],
+     "c": "#fffaf0",
+     "miroir": true,
+     "lum": 0.6
+    },
+    {
+     "f": "boite",
+     "p": [
+      0.105,
+      1.264,
+      0.248
+     ],
+     "t": [
+      0.078,
+      0.018,
+      0.024
+     ],
+     "c": "#2a2028",
+     "r": [
+      0,
+      0,
+      -18
+     ],
+     "miroir": true
+    }
+   ]
+  }
+ ]
+}

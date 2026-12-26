@@ -1,0 +1,13 @@
+# Le serveur de L'Auberge du Donjon sur un NAS Synology (Container Manager → Projet → Créer, avec ce fichier).
+# Le dossier du projet contient serveur.py, admin.html et le dossier contenu/. Le port 8897 est libre à changer à gauche.
+services:
+  auberge:
+    image: python:3-alpine
+    container_name: auberge-du-donjon
+    restart: unless-stopped
+    working_dir: /auberge
+    command: python3 serveur.py contenu 8897 donnees
+    ports:
+      - "8897:8897"
+    volumes:
+      - ./:/auberge

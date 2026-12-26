@@ -1,0 +1,1802 @@
+{
+ "_aide": "« zones » : les trois parties à colorer ; « teintes » : leurs couleurs de départ. Toute teinte gagnée va sur toute zone. Une pièce trouvée = base + rareté + affixes + graine de teinte.",
+ "familles": {
+  "couteau": {
+   "nom": "Couteaux",
+   "cadence": 2.6,
+   "portee": 1.2,
+   "degats": 0.55
+  },
+  "hachoir": {
+   "nom": "Hachoirs",
+   "cadence": 1.5,
+   "portee": 1.5,
+   "degats": 0.8
+  },
+  "rouleau": {
+   "nom": "Rouleaux",
+   "cadence": 1.05,
+   "portee": 1.6,
+   "degats": 1
+  },
+  "broche": {
+   "nom": "Broches",
+   "cadence": 1.6,
+   "portee": 2.5,
+   "degats": 0.8
+  },
+  "poele": {
+   "nom": "Poêles",
+   "cadence": 1.5,
+   "portee": 1.3,
+   "degats": 0.75
+  },
+  "louche": {
+   "nom": "Louches (à distance)",
+   "cadence": 1.5,
+   "portee": 8,
+   "degats": 0.7
+  }
+ },
+ "pieces": [
+  {
+   "id": "couteau-d-office",
+   "nom": "Couteau d'office",
+   "emplacement": "arme",
+   "famille": "couteau",
+   "niveau": 1,
+   "atq": 9,
+   "def": 0,
+   "trait": "Frappe 8 % plus vite.",
+   "zones": [
+    "lame",
+    "manche",
+    "fil"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "lin"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "vite",
+   "valeur": 8
+  },
+  {
+   "id": "couteau-a-huitre",
+   "nom": "Couteau à huître",
+   "emplacement": "arme",
+   "famille": "couteau",
+   "niveau": 7,
+   "atq": 19,
+   "def": 0,
+   "trait": "Dans le dos : dégâts doublés.",
+   "zones": [
+    "lame",
+    "manche",
+    "fil"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "lin"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "dos",
+   "valeur": 100
+  },
+  {
+   "id": "sashimi",
+   "nom": "Lame sashimi",
+   "emplacement": "arme",
+   "famille": "couteau",
+   "niveau": 13,
+   "atq": 34,
+   "def": 0,
+   "trait": "Un coup sur trois fait saigner.",
+   "zones": [
+    "lame",
+    "manche",
+    "fil"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "lin"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "saigne",
+   "valeur": 30
+  },
+  {
+   "id": "croc-boreal",
+   "nom": "Croc boréal",
+   "emplacement": "arme",
+   "famille": "couteau",
+   "niveau": 21,
+   "atq": 58,
+   "def": 0,
+   "trait": "Le premier coup après une roulade gèle l'ennemi.",
+   "zones": [
+    "lame",
+    "manche",
+    "fil"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "lin"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "roulade-gel",
+   "valeur": 1
+  },
+  {
+   "id": "hachoir-rouille",
+   "nom": "Hachoir rouillé",
+   "emplacement": "arme",
+   "famille": "hachoir",
+   "niveau": 1,
+   "atq": 13,
+   "def": 0,
+   "trait": "Repousse un peu plus loin.",
+   "zones": [
+    "lame",
+    "manche",
+    "rivets"
+   ],
+   "teintes": [
+    "acier",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "recul",
+   "valeur": 20
+  },
+  {
+   "id": "feuille-de-boucher",
+   "nom": "Feuille de boucher",
+   "emplacement": "arme",
+   "famille": "hachoir",
+   "niveau": 8,
+   "atq": 27,
+   "def": 0,
+   "trait": "+20 % de chance sur les ingrédients.",
+   "zones": [
+    "lame",
+    "manche",
+    "rivets"
+   ],
+   "teintes": [
+    "acier",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "viande",
+   "valeur": 20
+  },
+  {
+   "id": "coupe-corail",
+   "nom": "Coupe-corail",
+   "emplacement": "arme",
+   "famille": "hachoir",
+   "niveau": 14,
+   "atq": 44,
+   "def": 0,
+   "trait": "Ignore les gardes et les carapaces.",
+   "zones": [
+    "lame",
+    "manche",
+    "rivets"
+   ],
+   "teintes": [
+    "acier",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "perce-garde",
+   "valeur": 1
+  },
+  {
+   "id": "guillotine-a-fromage",
+   "nom": "Guillotine à fromage",
+   "emplacement": "arme",
+   "famille": "hachoir",
+   "niveau": 20,
+   "atq": 68,
+   "def": 0,
+   "trait": "Achève les ennemis sous 12 % de vie.",
+   "zones": [
+    "lame",
+    "manche",
+    "rivets"
+   ],
+   "teintes": [
+    "acier",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "tranchant",
+   "pouvoir": "acheve",
+   "valeur": 12
+  },
+  {
+   "id": "rouleau-a-patisserie",
+   "nom": "Rouleau à pâtisserie",
+   "emplacement": "arme",
+   "famille": "rouleau",
+   "niveau": 1,
+   "atq": 15,
+   "def": 0,
+   "trait": "Aplatit : l'ennemi est ralenti.",
+   "zones": [
+    "bois",
+    "poignées",
+    "cerclage"
+   ],
+   "teintes": [
+    "noyer",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "contondant",
+   "pouvoir": "ralentit",
+   "valeur": 1
+  },
+  {
+   "id": "pilon-de-pierre",
+   "nom": "Pilon de pierre",
+   "emplacement": "arme",
+   "famille": "rouleau",
+   "niveau": 9,
+   "atq": 33,
+   "def": 0,
+   "trait": "Onde de choc autour de la cible (40 % des dégâts).",
+   "zones": [
+    "bois",
+    "poignées",
+    "cerclage"
+   ],
+   "teintes": [
+    "noyer",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "contondant",
+   "pouvoir": "onde",
+   "valeur": 40
+  },
+  {
+   "id": "maillet-attendrisseur",
+   "nom": "Maillet attendrisseur",
+   "emplacement": "arme",
+   "famille": "rouleau",
+   "niveau": 15,
+   "atq": 52,
+   "def": 0,
+   "trait": "Chaque coup retire 10 % de défense.",
+   "zones": [
+    "bois",
+    "poignées",
+    "cerclage"
+   ],
+   "teintes": [
+    "noyer",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "contondant",
+   "pouvoir": "fragilise",
+   "valeur": 10
+  },
+  {
+   "id": "enclume-sucree",
+   "nom": "Enclume sucrée",
+   "emplacement": "arme",
+   "famille": "rouleau",
+   "niveau": 19,
+   "atq": 74,
+   "def": 0,
+   "trait": "Étourdit une fois sur cinq.",
+   "zones": [
+    "bois",
+    "poignées",
+    "cerclage"
+   ],
+   "teintes": [
+    "noyer",
+    "ebene",
+    "laiton"
+   ],
+   "coup": "contondant",
+   "pouvoir": "etourdit",
+   "valeur": 20
+  },
+  {
+   "id": "broche-tordue",
+   "nom": "Broche tordue",
+   "emplacement": "arme",
+   "famille": "broche",
+   "niveau": 2,
+   "atq": 11,
+   "def": 0,
+   "trait": "Portée allongée de 15 %.",
+   "zones": [
+    "pointe",
+    "hampe",
+    "ruban"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "cerise"
+   ],
+   "coup": "perforant",
+   "pouvoir": "portee",
+   "valeur": 15
+  },
+  {
+   "id": "harpon-de-cuisine",
+   "nom": "Harpon de cuisine",
+   "emplacement": "arme",
+   "famille": "broche",
+   "niveau": 11,
+   "atq": 31,
+   "def": 0,
+   "trait": "Attire l'ennemi vers soi.",
+   "zones": [
+    "pointe",
+    "hampe",
+    "ruban"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "cerise"
+   ],
+   "coup": "perforant",
+   "pouvoir": "attire",
+   "valeur": 1
+  },
+  {
+   "id": "fourche-du-diable",
+   "nom": "Fourche du diable",
+   "emplacement": "arme",
+   "famille": "broche",
+   "niveau": 16,
+   "atq": 50,
+   "def": 0,
+   "trait": "Touche plus large, toute une file.",
+   "zones": [
+    "pointe",
+    "hampe",
+    "ruban"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "cerise"
+   ],
+   "coup": "perforant",
+   "pouvoir": "large",
+   "valeur": 30
+  },
+  {
+   "id": "lance-vanille",
+   "nom": "Lance vanille",
+   "emplacement": "arme",
+   "famille": "broche",
+   "niveau": 23,
+   "atq": 72,
+   "def": 0,
+   "trait": "En pleine course : +35 % de dégâts.",
+   "zones": [
+    "pointe",
+    "hampe",
+    "ruban"
+   ],
+   "teintes": [
+    "acier",
+    "noyer",
+    "cerise"
+   ],
+   "coup": "perforant",
+   "pouvoir": "elan",
+   "valeur": 35
+  },
+  {
+   "id": "poele-en-fonte",
+   "nom": "Poêle en fonte",
+   "emplacement": "arme",
+   "famille": "poele",
+   "niveau": 3,
+   "atq": 11,
+   "def": 3,
+   "trait": "Frapper un projectile le renvoie.",
+   "zones": [
+    "fonte",
+    "manche",
+    "fond"
+   ],
+   "teintes": [
+    "fonte",
+    "noyer",
+    "cuivre"
+   ],
+   "coup": "contondant",
+   "pouvoir": "renvoi",
+   "valeur": 1
+  },
+  {
+   "id": "wok-tournoyant",
+   "nom": "Wok tournoyant",
+   "emplacement": "arme",
+   "famille": "poele",
+   "niveau": 10,
+   "atq": 25,
+   "def": 6,
+   "trait": "Frappe tout autour de soi.",
+   "zones": [
+    "fonte",
+    "manche",
+    "fond"
+   ],
+   "teintes": [
+    "fonte",
+    "noyer",
+    "cuivre"
+   ],
+   "coup": "contondant",
+   "pouvoir": "tourne",
+   "valeur": 1
+  },
+  {
+   "id": "crepiere-solaire",
+   "nom": "Crêpière solaire",
+   "emplacement": "arme",
+   "famille": "poele",
+   "niveau": 17,
+   "atq": 46,
+   "def": 9,
+   "trait": "Enflamme l'ennemi.",
+   "zones": [
+    "fonte",
+    "manche",
+    "fond"
+   ],
+   "teintes": [
+    "fonte",
+    "noyer",
+    "cuivre"
+   ],
+   "coup": "feu",
+   "pouvoir": "brule",
+   "valeur": 1
+  },
+  {
+   "id": "bouclier-cocotte",
+   "nom": "Cocotte-bouclier",
+   "emplacement": "arme",
+   "famille": "poele",
+   "niveau": 22,
+   "atq": 60,
+   "def": 14,
+   "trait": "Rend un peu de vie à chaque ennemi touché.",
+   "zones": [
+    "fonte",
+    "manche",
+    "fond"
+   ],
+   "teintes": [
+    "fonte",
+    "noyer",
+    "cuivre"
+   ],
+   "coup": "contondant",
+   "pouvoir": "soin-coup",
+   "valeur": 1
+  },
+  {
+   "id": "louche-de-grand-mere",
+   "nom": "Louche de grand-mère",
+   "emplacement": "arme",
+   "famille": "louche",
+   "niveau": 2,
+   "atq": 10,
+   "def": 0,
+   "trait": "Bulles de soupe un peu plus rapides.",
+   "zones": [
+    "cuilleron",
+    "manche",
+    "lueur"
+   ],
+   "teintes": [
+    "cuivre",
+    "noyer",
+    "menthe"
+   ],
+   "coup": "eau",
+   "pouvoir": "vite",
+   "valeur": 5
+  },
+  {
+   "id": "fouet-electrique",
+   "nom": "Fouet électrique",
+   "emplacement": "arme",
+   "famille": "louche",
+   "niveau": 12,
+   "atq": 30,
+   "def": 0,
+   "trait": "La foudre saute sur deux ennemis de plus.",
+   "zones": [
+    "cuilleron",
+    "manche",
+    "lueur"
+   ],
+   "teintes": [
+    "cuivre",
+    "noyer",
+    "menthe"
+   ],
+   "coup": "foudre",
+   "pouvoir": "chaine",
+   "valeur": 2
+  },
+  {
+   "id": "chalumeau-a-creme",
+   "nom": "Chalumeau à crème",
+   "emplacement": "arme",
+   "famille": "louche",
+   "niveau": 18,
+   "atq": 49,
+   "def": 0,
+   "trait": "Le feu traverse les ennemis.",
+   "zones": [
+    "cuilleron",
+    "manche",
+    "lueur"
+   ],
+   "teintes": [
+    "cuivre",
+    "noyer",
+    "menthe"
+   ],
+   "coup": "feu",
+   "pouvoir": "perce",
+   "valeur": 1
+  },
+  {
+   "id": "sceptre-sorbet",
+   "nom": "Sceptre sorbet",
+   "emplacement": "arme",
+   "famille": "louche",
+   "niveau": 24,
+   "atq": 71,
+   "def": 0,
+   "trait": "Glace, feu, foudre : change à chaque tir.",
+   "zones": [
+    "cuilleron",
+    "manche",
+    "lueur"
+   ],
+   "teintes": [
+    "cuivre",
+    "noyer",
+    "menthe"
+   ],
+   "coup": "glace",
+   "pouvoir": "alterne",
+   "valeur": 1
+  },
+  {
+   "id": "toque-de-commis",
+   "nom": "Toque de commis",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 1,
+   "atq": 0,
+   "def": 2,
+   "trait": "Quatre places de plus au sac.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "sac",
+   "valeur": 4
+  },
+  {
+   "id": "casque-marmite",
+   "nom": "Casque-marmite",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 6,
+   "atq": 0,
+   "def": 7,
+   "trait": "Les pièges font 40 % de dégâts en moins.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "pieges",
+   "valeur": 40
+  },
+  {
+   "id": "bonnet-de-bolet",
+   "nom": "Bonnet de bolet",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 8,
+   "atq": 0,
+   "def": 8,
+   "trait": "Ne peut plus être ralenti.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "anti-lent",
+   "valeur": 1
+  },
+  {
+   "id": "lunettes-a-oignon",
+   "nom": "Lunettes à oignon",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 11,
+   "atq": 0,
+   "def": 11,
+   "trait": "Montre les coffres et l'escalier sur la carte.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "vue",
+   "valeur": 1
+  },
+  {
+   "id": "capuche-du-voleur",
+   "nom": "Capuche du voleur",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 14,
+   "atq": 0,
+   "def": 13,
+   "trait": "+10 % d'or.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "or",
+   "valeur": 10
+  },
+  {
+   "id": "heaume-de-crabe",
+   "nom": "Heaume de crabe",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 16,
+   "atq": 0,
+   "def": 18,
+   "trait": "10 % de dégâts reçus en moins.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "garde",
+   "valeur": 10
+  },
+  {
+   "id": "toque-etoilee",
+   "nom": "Toque étoilée",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 19,
+   "atq": 0,
+   "def": 18,
+   "trait": "Les bonus des plats sont 25 % plus forts.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "plats",
+   "valeur": 25
+  },
+  {
+   "id": "couronne-de-mie",
+   "nom": "Couronne de mie",
+   "emplacement": "tete",
+   "famille": "tete",
+   "niveau": 21,
+   "atq": 0,
+   "def": 21,
+   "trait": "Renvoie 15 % des dégâts reçus.",
+   "zones": [
+    "tissu",
+    "bord",
+    "décor"
+   ],
+   "teintes": [
+    "lin",
+    "cerise",
+    "laiton"
+   ],
+   "pouvoir": "epines",
+   "valeur": 15
+  },
+  {
+   "id": "tablier-de-commis",
+   "nom": "Tablier de commis",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 1,
+   "atq": 0,
+   "def": 4,
+   "trait": "Commence chaque descente avec deux tisanes de plus.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "tisanes",
+   "valeur": 2
+  },
+  {
+   "id": "gilet-a-carreaux",
+   "nom": "Gilet à carreaux",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 5,
+   "atq": 0,
+   "def": 9,
+   "trait": "Frappe 5 % plus vite.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "vite",
+   "valeur": 5
+  },
+  {
+   "id": "manteau-de-mousse",
+   "nom": "Manteau de mousse",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 8,
+   "atq": 0,
+   "def": 13,
+   "trait": "Rend de la vie quand aucun ennemi n'est proche.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "regen",
+   "valeur": 1
+  },
+  {
+   "id": "veste-de-chef",
+   "nom": "Veste de chef",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 12,
+   "atq": 0,
+   "def": 18,
+   "trait": "Les bonus des plats sont 15 % plus forts.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "plats",
+   "valeur": 15
+  },
+  {
+   "id": "cuirasse-de-cuivre",
+   "nom": "Cuirasse de cuivre",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 15,
+   "atq": 0,
+   "def": 25,
+   "trait": "15 % de dégâts reçus en moins.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "garde",
+   "valeur": 15
+  },
+  {
+   "id": "tablier-ignifuge",
+   "nom": "Tablier ignifugé",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 17,
+   "atq": 0,
+   "def": 27,
+   "trait": "Moitié moins de dégâts de feu.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "res-feu",
+   "valeur": 50
+  },
+  {
+   "id": "robe-de-minuit",
+   "nom": "Robe de minuit",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 19,
+   "atq": 0,
+   "def": 26,
+   "trait": "12 % de chance d'éviter un coup.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "esquive",
+   "valeur": 12
+  },
+  {
+   "id": "fourrure-chantilly",
+   "nom": "Fourrure chantilly",
+   "emplacement": "corps",
+   "famille": "corps",
+   "niveau": 22,
+   "atq": 0,
+   "def": 36,
+   "trait": "Moitié moins de dégâts de glace.",
+   "zones": [
+    "tissu",
+    "doublure",
+    "boutons"
+   ],
+   "teintes": [
+    "lin",
+    "bleu-nuit",
+    "laiton"
+   ],
+   "pouvoir": "res-glace",
+   "valeur": 50
+  },
+  {
+   "id": "sabots-de-cuisine",
+   "nom": "Sabots de cuisine",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 1,
+   "atq": 0,
+   "def": 1,
+   "trait": "Ne glissent pas sur la glace.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "antiglisse",
+   "valeur": 1
+  },
+  {
+   "id": "bottes-de-cave",
+   "nom": "Bottes de cave",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 6,
+   "atq": 0,
+   "def": 4,
+   "trait": "Ne collent pas au fromage.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "anti-lent",
+   "valeur": 1
+  },
+  {
+   "id": "palmes-de-marmiton",
+   "nom": "Palmes de marmiton",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 11,
+   "atq": 0,
+   "def": 7,
+   "trait": "L'eau et ses courants ne font plus rien.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "marche-eau",
+   "valeur": 1
+  },
+  {
+   "id": "bottes-a-ressort",
+   "nom": "Bottes à ressort",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 15,
+   "atq": 0,
+   "def": 9,
+   "trait": "Roulade 25 % plus longue.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "roulade",
+   "valeur": 25
+  },
+  {
+   "id": "sandales-de-braise",
+   "nom": "Sandales de braise",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 18,
+   "atq": 0,
+   "def": 12,
+   "trait": "La roulade laisse des flammes.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "traine",
+   "valeur": 1
+  },
+  {
+   "id": "patins-de-givre",
+   "nom": "Patins de givre",
+   "emplacement": "pieds",
+   "famille": "pieds",
+   "niveau": 22,
+   "atq": 0,
+   "def": 15,
+   "trait": "Marche 8 % plus vite.",
+   "zones": [
+    "cuir",
+    "semelle",
+    "lacets"
+   ],
+   "teintes": [
+    "noyer",
+    "fonte",
+    "lin"
+   ],
+   "pouvoir": "vitesse",
+   "valeur": 8
+  },
+  {
+   "id": "bouchon-porte-bonheur",
+   "nom": "Bouchon porte-bonheur",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 2,
+   "atq": 0,
+   "def": 0,
+   "trait": "+5 % de chance sur le butin rare.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "rare",
+   "valeur": 5
+  },
+  {
+   "id": "saliere-de-poche",
+   "nom": "Salière de poche",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 4,
+   "atq": 0,
+   "def": 0,
+   "trait": "+30 % de dégâts aux créatures d'ombre.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "anti-fantome",
+   "valeur": 30
+  },
+  {
+   "id": "clochette-de-service",
+   "nom": "Clochette de service",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 6,
+   "atq": 0,
+   "def": 0,
+   "trait": "Étourdit tout autour quand la vie passe sous 30 %.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "cloche",
+   "valeur": 1
+  },
+  {
+   "id": "moulin-a-poivre",
+   "nom": "Moulin à poivre",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 8,
+   "atq": 0,
+   "def": 0,
+   "trait": "+6 % de coups critiques.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "critique",
+   "valeur": 6
+  },
+  {
+   "id": "dent-d-ail",
+   "nom": "Dent d'ail",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 9,
+   "atq": 0,
+   "def": 0,
+   "trait": "Rend 2 % des dégâts en vie.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "vol",
+   "valeur": 2
+  },
+  {
+   "id": "montre-a-coquille",
+   "nom": "Montre à coquille",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 12,
+   "atq": 0,
+   "def": 0,
+   "trait": "Une roulade au dernier moment ralentit le temps.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "lenteur",
+   "valeur": 1
+  },
+  {
+   "id": "grelot-du-chat",
+   "nom": "Grelot du chat",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 14,
+   "atq": 0,
+   "def": 0,
+   "trait": "Le butin vient tout seul.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "aimant",
+   "valeur": 1
+  },
+  {
+   "id": "perle-de-bouillon",
+   "nom": "Perle de bouillon",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 16,
+   "atq": 0,
+   "def": 0,
+   "trait": "Commence chaque étage avec un bouclier de 25 points.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "bouclier",
+   "valeur": 25
+  },
+  {
+   "id": "allumette-eternelle",
+   "nom": "Allumette éternelle",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 18,
+   "atq": 0,
+   "def": 0,
+   "trait": "La lanterne éclaire 40 % plus loin.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "lumiere",
+   "valeur": 40
+  },
+  {
+   "id": "cuillere-en-or",
+   "nom": "Cuillère en or",
+   "emplacement": "bijou",
+   "famille": "bijou",
+   "niveau": 22,
+   "atq": 0,
+   "def": 0,
+   "trait": "Un ingrédient sur dix est doublé.",
+   "zones": [
+    "métal",
+    "pierre",
+    "cordon"
+   ],
+   "teintes": [
+    "laiton",
+    "cerise",
+    "noyer"
+   ],
+   "pouvoir": "double",
+   "valeur": 10
+  }
+ ],
+ "affixes": [
+  {
+   "id": "affute",
+   "nom": "Affûté",
+   "sur": [
+    "arme"
+   ],
+   "effet": "atq%",
+   "min": 4,
+   "max": 14
+  },
+  {
+   "id": "lourd",
+   "nom": "Lourd",
+   "sur": [
+    "arme"
+   ],
+   "effet": "recul%",
+   "min": 10,
+   "max": 30
+  },
+  {
+   "id": "vif",
+   "nom": "Vif",
+   "sur": [
+    "arme",
+    "pieds"
+   ],
+   "effet": "vitesse%",
+   "min": 3,
+   "max": 9
+  },
+  {
+   "id": "precis",
+   "nom": "Précis",
+   "sur": [
+    "arme",
+    "bijou"
+   ],
+   "effet": "critique%",
+   "min": 3,
+   "max": 10
+  },
+  {
+   "id": "gourmand",
+   "nom": "Gourmand",
+   "sur": [
+    "arme",
+    "bijou"
+   ],
+   "effet": "vol-vie%",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "id": "fumant",
+   "nom": "Fumant",
+   "sur": [
+    "arme"
+   ],
+   "effet": "degats-feu",
+   "min": 3,
+   "max": 18
+  },
+  {
+   "id": "glacant",
+   "nom": "Glaçant",
+   "sur": [
+    "arme"
+   ],
+   "effet": "degats-glace",
+   "min": 3,
+   "max": 18
+  },
+  {
+   "id": "crepitant",
+   "nom": "Crépitant",
+   "sur": [
+    "arme"
+   ],
+   "effet": "degats-foudre",
+   "min": 3,
+   "max": 18
+  },
+  {
+   "id": "venimeux",
+   "nom": "Avarié",
+   "sur": [
+    "arme"
+   ],
+   "effet": "poison",
+   "min": 2,
+   "max": 12
+  },
+  {
+   "id": "epais",
+   "nom": "Épais",
+   "sur": [
+    "tete",
+    "corps"
+   ],
+   "effet": "def%",
+   "min": 5,
+   "max": 16
+  },
+  {
+   "id": "dodu",
+   "nom": "Dodu",
+   "sur": [
+    "tete",
+    "corps"
+   ],
+   "effet": "pv%",
+   "min": 4,
+   "max": 14
+  },
+  {
+   "id": "epineux",
+   "nom": "Épineux",
+   "sur": [
+    "corps"
+   ],
+   "effet": "epines%",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "id": "sale",
+   "nom": "Salé",
+   "sur": [
+    "tete",
+    "corps",
+    "bijou"
+   ],
+   "effet": "resist-ombre%",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "id": "ignifuge",
+   "nom": "Ignifugé",
+   "sur": [
+    "corps",
+    "pieds"
+   ],
+   "effet": "resist-feu%",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "id": "fourre",
+   "nom": "Fourré",
+   "sur": [
+    "corps",
+    "pieds"
+   ],
+   "effet": "resist-glace%",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "id": "isolant",
+   "nom": "Isolant",
+   "sur": [
+    "corps",
+    "pieds"
+   ],
+   "effet": "resist-foudre%",
+   "min": 8,
+   "max": 25
+  },
+  {
+   "id": "leger",
+   "nom": "Léger",
+   "sur": [
+    "corps",
+    "pieds"
+   ],
+   "effet": "roulade%",
+   "min": 5,
+   "max": 15
+  },
+  {
+   "id": "chanceux",
+   "nom": "Chanceux",
+   "sur": [
+    "bijou",
+    "tete"
+   ],
+   "effet": "chance-butin%",
+   "min": 3,
+   "max": 12
+  },
+  {
+   "id": "radin",
+   "nom": "Radin",
+   "sur": [
+    "bijou",
+    "tete"
+   ],
+   "effet": "or%",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "id": "nourrissant",
+   "nom": "Nourrissant",
+   "sur": [
+    "bijou",
+    "corps"
+   ],
+   "effet": "duree-plats%",
+   "min": 10,
+   "max": 30
+  },
+  {
+   "id": "boucher",
+   "nom": "du Boucher",
+   "sur": [
+    "arme"
+   ],
+   "effet": "viande%",
+   "min": 8,
+   "max": 20
+  },
+  {
+   "id": "cueilleur",
+   "nom": "du Cueilleur",
+   "sur": [
+    "bijou",
+    "pieds"
+   ],
+   "effet": "legumes%",
+   "min": 8,
+   "max": 20
+  },
+  {
+   "id": "chasseur",
+   "nom": "du Chasseur de gardiens",
+   "sur": [
+    "arme",
+    "bijou"
+   ],
+   "effet": "degats-gardien%",
+   "min": 5,
+   "max": 18
+  },
+  {
+   "id": "service",
+   "nom": "du Bon Service",
+   "sur": [
+    "tete",
+    "corps",
+    "bijou"
+   ],
+   "effet": "pourboire%",
+   "min": 4,
+   "max": 15
+  }
+ ],
+ "teintes": [
+  {
+   "id": "acier",
+   "nom": "Acier",
+   "couleur": "#b9c0c8",
+   "obtention": "départ"
+  },
+  {
+   "id": "fonte",
+   "nom": "Fonte",
+   "couleur": "#3a3d42",
+   "obtention": "départ"
+  },
+  {
+   "id": "noyer",
+   "nom": "Noyer",
+   "couleur": "#7a5236",
+   "obtention": "départ"
+  },
+  {
+   "id": "lin",
+   "nom": "Lin",
+   "couleur": "#efe6d2",
+   "obtention": "départ"
+  },
+  {
+   "id": "cerise",
+   "nom": "Cerise",
+   "couleur": "#c8283c",
+   "obtention": "départ"
+  },
+  {
+   "id": "bleu-nuit",
+   "nom": "Bleu nuit",
+   "couleur": "#26375e",
+   "obtention": "départ"
+  },
+  {
+   "id": "laiton",
+   "nom": "Laiton",
+   "couleur": "#d9a441",
+   "obtention": "départ"
+  },
+  {
+   "id": "ebene",
+   "nom": "Ébène",
+   "couleur": "#2a2126",
+   "obtention": "départ"
+  },
+  {
+   "id": "cuivre",
+   "nom": "Cuivre",
+   "couleur": "#c8743c",
+   "obtention": "biome:cuisines"
+  },
+  {
+   "id": "menthe",
+   "nom": "Menthe",
+   "couleur": "#8fd9b6",
+   "obtention": "biome:givre"
+  },
+  {
+   "id": "moutarde",
+   "nom": "Moutarde",
+   "couleur": "#d8a91f",
+   "obtention": "biome:caves"
+  },
+  {
+   "id": "truffe",
+   "nom": "Truffe",
+   "couleur": "#4b3a35",
+   "obtention": "biome:champignonniere"
+  },
+  {
+   "id": "mousse",
+   "nom": "Mousse",
+   "couleur": "#6f9a4a",
+   "obtention": "biome:champignonniere"
+  },
+  {
+   "id": "homard",
+   "nom": "Homard",
+   "couleur": "#e2553a",
+   "obtention": "biome:cuisines"
+  },
+  {
+   "id": "encre",
+   "nom": "Encre",
+   "couleur": "#35245a",
+   "obtention": "biome:cuisines"
+  },
+  {
+   "id": "braise",
+   "nom": "Braise",
+   "couleur": "#ff6a1f",
+   "obtention": "biome:forge"
+  },
+  {
+   "id": "suie",
+   "nom": "Suie",
+   "couleur": "#1d1c20",
+   "obtention": "biome:forge"
+  },
+  {
+   "id": "glacier",
+   "nom": "Glacier",
+   "couleur": "#a9dcf2",
+   "obtention": "biome:givre"
+  },
+  {
+   "id": "fraise",
+   "nom": "Fraise",
+   "couleur": "#ff7fa6",
+   "obtention": "client:princesse"
+  },
+  {
+   "id": "lavande",
+   "nom": "Lavande",
+   "couleur": "#a78bd8",
+   "obtention": "marchand"
+  },
+  {
+   "id": "citron",
+   "nom": "Citron",
+   "couleur": "#f7e64a",
+   "obtention": "marchand"
+  },
+  {
+   "id": "or-pur",
+   "nom": "Or pur",
+   "couleur": "#ffcf33",
+   "obtention": "gardien:dragon-fourneau"
+  },
+  {
+   "id": "spectre",
+   "nom": "Spectre (translucide)",
+   "couleur": "#bfeee6",
+   "obtention": "bestiaire:fantomes"
+  },
+  {
+   "id": "arc-en-ciel",
+   "nom": "Arc-en-ciel (animée)",
+   "couleur": "#ffffff",
+   "obtention": "donjon:25"
+  }
+ ],
+ "panoplies": [
+  {
+   "id": "commis",
+   "nom": "Le Commis",
+   "pieces": [
+    "toque-de-commis",
+    "tablier-de-commis",
+    "sabots-de-cuisine"
+   ],
+   "bonus2": {
+    "pouvoir": "sac",
+    "valeur": 2,
+    "texte": "+2 places au sac"
+   },
+   "bonus3": {
+    "pouvoir": "pourboire",
+    "valeur": 10,
+    "texte": "+10 % de pourboires"
+   }
+  },
+  {
+   "id": "sous-bois",
+   "nom": "Le Sous-Bois",
+   "pieces": [
+    "bonnet-de-bolet",
+    "manteau-de-mousse",
+    "bottes-de-cave"
+   ],
+   "bonus2": {
+    "pouvoir": "regen",
+    "valeur": 1,
+    "texte": "Régénération plus forte"
+   },
+   "bonus3": {
+    "pouvoir": "pv",
+    "valeur": 12,
+    "texte": "+12 % de vie"
+   }
+  },
+  {
+   "id": "grand-fond",
+   "nom": "Le Grand Fond",
+   "pieces": [
+    "heaume-de-crabe",
+    "cuirasse-de-cuivre",
+    "palmes-de-marmiton"
+   ],
+   "bonus2": {
+    "pouvoir": "garde",
+    "valeur": 8,
+    "texte": "8 % de dégâts reçus en moins"
+   },
+   "bonus3": {
+    "pouvoir": "epines",
+    "valeur": 20,
+    "texte": "Renvoie 20 % des dégâts"
+   }
+  },
+  {
+   "id": "fournaise",
+   "nom": "La Fournaise",
+   "pieces": [
+    "toque-etoilee",
+    "tablier-ignifuge",
+    "sandales-de-braise"
+   ],
+   "bonus2": {
+    "pouvoir": "degats-feu",
+    "valeur": 12,
+    "texte": "+12 dégâts de feu"
+   },
+   "bonus3": {
+    "pouvoir": "atq",
+    "valeur": 12,
+    "texte": "+12 % d'attaque"
+   }
+  },
+  {
+   "id": "grand-froid",
+   "nom": "Le Grand Froid",
+   "pieces": [
+    "couronne-de-mie",
+    "fourrure-chantilly",
+    "patins-de-givre"
+   ],
+   "bonus2": {
+    "pouvoir": "garde",
+    "valeur": 6,
+    "texte": "6 % de dégâts reçus en moins"
+   },
+   "bonus3": {
+    "pouvoir": "critique",
+    "valeur": 10,
+    "texte": "+10 % de critiques"
+   }
+  }
+ ]
+}

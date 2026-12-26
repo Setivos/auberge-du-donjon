@@ -1,0 +1,263 @@
+"""Le serveur de L'Auberge du Donjon, pour le NAS (Python seul, rien à installer) : il donne le contenu aux consoles et ouvre la page d'admin.
+
+    python3 serveur.py [contenu] [port] [donnees]        (par défaut : contenu 8897 donnees)
+
+Le jeu demande /manifest.json (l'empreinte de chaque fichier) et ne prend que ce qui a changé. La page /admin modifie les .json de contenu/ :
+chaque enregistrement est vérifié, l'ancienne version est gardée dans donnees/sauvegardes/. Le mot de passe se choisit à la première visite avec
+le code d'installation (affiché au démarrage et écrit dans donnees/code-installation.txt) ; seule son empreinte est gardée, jamais dans le dépôt.
+"""
+import hashlib, hmac, json, os, re, secrets, sys, threading, time
+from http.cookies import SimpleCookie
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote, urlparse
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+CONTENU = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, 'contenu'))
+PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 8897
+DONNEES = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.join(ICI, 'donnees'))
+ADMIN, CODE = os.path.join(DONNEES, 'admin.json'), os.path.join(DONNEES, 'code-installation.txt')
+VERROU, SESSIONS, ESSAIS = threading.Lock(), {}, []
+EMPREINTES = {}
+TYPES = {'.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.ttf': 'font/ttf', '.png': 'image/png', '.ogg': 'audio/ogg'}
+COUPS = {'tranchant', 'contondant', 'perforant', 'feu', 'glace', 'foudre', 'eau', 'ombre', 'nature', 'neutre'}
+
+
+def lire(p, defaut=None):
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return defaut
+
+
+def ecrire(p, texte):
+    """Écrit à côté puis remplace : une coupure de courant ne laisse jamais un fichier à moitié écrit."""
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + '.tmp', 'w', encoding='utf-8') as f:
+        f.write(texte)
+    os.replace(p + '.tmp', p)
+
+
+def manifeste():
+    f = {}
+    for d, _, noms in os.walk(CONTENU):
+        for n in noms:
+            p = os.path.join(d, n)
+            rel = os.path.relpath(p, CONTENU).replace(os.sep, '/')
+            if n.startswith('.') or n.endswith('.tmp') or '/@' in '/' + rel:      # (les dossiers @eaDir du Synology)
+                continue
+            st = os.stat(p)
+            cle = (st.st_mtime_ns, st.st_size)
+            if EMPREINTES.get(p, (None,))[0] != cle:
+                with open(p, 'rb') as h:
+                    EMPREINTES[p] = (cle, hashlib.sha256(h.read()).hexdigest()[:20])
+            f[rel] = EMPREINTES[p][1]
+    return {'fichiers': f, 'tout': hashlib.sha256(json.dumps(f, sort_keys=True).encode()).hexdigest()[:20]}
+
+
+def nombre(v, a, b):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and a <= v <= b
+
+
+def verifier(nom, d):
+    """Les erreurs d'un fichier avant de l'enregistrer : une liste de phrases, vide si tout va bien."""
+    e, avant = [], lire(os.path.join(CONTENU, nom), {})
+    if not isinstance(d, dict):
+        return ['Le fichier doit être un objet { … }.']
+    for k, v in avant.items():
+        if k not in d:
+            e.append(f'« {k} » a disparu.')
+        elif type(v) in (list, dict) and type(d[k]) is not type(v):
+            e.append(f'« {k} » a changé de sorte.')
+    for k, v in d.items():
+        if isinstance(v, list) and v and all(isinstance(x, dict) and 'id' in x for x in v):
+            ids = [x['id'] for x in v]
+            e += [f'{k} : « {i} » est là deux fois.' for i in sorted({i for i in ids if ids.count(i) > 1})]
+            e += [f'{k} : identifiant invalide « {i} ».' for i in ids if not re.fullmatch(r'[a-z0-9-]{1,38}', str(i))]
+    ids = lambda f, k: {x['id'] for x in lire(os.path.join(CONTENU, f), {}).get(k, [])}
+    if nom == 'butin.json' and isinstance(d.get('tables'), dict):
+        objets, raretes = ids('objets.json', 'objets'), {r.get('id') for r in d.get('raretes', []) if isinstance(r, dict)}
+        if not nombre(d.get('pitie'), 1, 999):
+            e.append('« pitie » doit être un nombre de 1 à 999.')
+        if len(d.get('raretes', [])) != 5 or not all(nombre(r.get('poids'), 0, 1e6) for r in d['raretes']) or not sum(r['poids'] for r in d['raretes']):
+            e.append('Il faut cinq raretés, avec des poids positifs.')
+        for m in lire(os.path.join(CONTENU, 'monstres.json'), {}).get('monstres', []):
+            if m.get('butin') not in d['tables']:
+                e.append(f"{m['nom']} n'a plus de table de butin ({m.get('butin')}).")
+        for c in ('bois', 'cuivre', 'or', 'secret'):
+            if 'coffre:' + c not in d['tables']:
+                e.append(f'La table coffre:{c} manque.')
+        for t, v in d['tables'].items():
+            n, o, lignes = v.get('nom', t), v.get('or'), v.get('lignes')
+            if not (isinstance(o, list) and len(o) == 2 and all(nombre(x, 0, 1e6) and x == int(x) for x in o) and o[0] <= o[1]):
+                e.append(f"{n} : l'or doit être [min, max], entiers, min ≤ max.")
+            if not isinstance(lignes, list) or len(lignes) > 10:
+                e.append(f'{n} : dix lignes au plus.')
+                continue
+            for i, l in enumerate(lignes, 1):
+                if not nombre(l.get('chance'), 0, 100):
+                    e.append(f'{n}, ligne {i} : la chance va de 0 à 100.')
+                if l.get('tirage') == 'equipement':
+                    if not nombre(l.get('niveau', 0), 0, 99):
+                        e.append(f'{n}, ligne {i} : niveau de 0 à 99.')
+                    if l.get('rarete_min', 'commun') not in raretes:
+                        e.append(f'{n}, ligne {i} : rareté inconnue.')
+                else:
+                    if l.get('objet') not in objets:
+                        e.append(f"{n}, ligne {i} : objet inconnu « {l.get('objet')} ».")
+                    if not (nombre(l.get('min', 1), 1, 99) and nombre(l.get('max', 1), 1, 99) and l.get('min', 1) <= l.get('max', 1)):
+                        e.append(f'{n}, ligne {i} : quantités de 1 à 99, min ≤ max.')
+                c = (l.get('si') or {}).get('coup')
+                if c and c not in COUPS:
+                    e.append(f'{n}, ligne {i} : sorte de coup inconnue « {c} ».')
+    if nom == 'monstres.json':
+        tables = lire(os.path.join(CONTENU, 'butin.json'), {}).get('tables', {})
+        for m in d.get('monstres', []):
+            n = m.get('nom', '?')
+            if m.get('butin') not in tables:
+                e.append(f'{n} : table de butin inconnue.')
+            if not (isinstance(m.get('etages'), list) and len(m['etages']) == 2 and all(nombre(x, 1, 99) for x in m['etages']) and m['etages'][0] <= m['etages'][1]):
+                e.append(f'{n} : étages [min, max] à revoir.')
+            for k, a, b in (('pv', 1, 1e6), ('atq', 0, 1e5), ('def', 0, 1e5), ('vitesse', 0, 12), ('taille', .2, 5), ('xp', 0, 1e6)):
+                if not nombre(m.get(k), a, b):
+                    e.append(f'{n} : « {k} » doit aller de {a:g} à {b:g}.')
+    if nom == 'regles.json':
+        e += [f'« {k} » doit être un nombre positif.' for k, v in avant.items() if k != '_aide' and not nombre(d.get(k), 0, 1e4)]
+    if nom == 'recettes.json':
+        objets = ids('objets.json', 'objets')
+        for r in d.get('recettes', []):
+            g = r.get('ingredients')
+            if not isinstance(g, dict) or not 1 <= len(g) <= 5 or any(k not in objets or not nombre(v, 1, 99) for k, v in g.items()):
+                e.append(f"{r.get('nom')} : de 1 à 5 ingrédients qui existent, de 1 à 99.")
+            if not nombre(r.get('prix'), 0, 1e6):
+                e.append(f"{r.get('nom')} : prix à revoir.")
+    if nom == 'objets.json':
+        utilises = {l['objet'] for t in lire(os.path.join(CONTENU, 'butin.json'), {}).get('tables', {}).values() for l in t['lignes'] if 'objet' in l}
+        utilises |= {k for r in lire(os.path.join(CONTENU, 'recettes.json'), {}).get('recettes', []) for k in r['ingredients']}
+        e += [f'« {i} » sert encore dans un butin ou une recette.' for i in sorted(utilises - {x.get('id') for x in d.get('objets', [])})]
+    return e[:12]
+
+
+class Page(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *a):
+        if os.environ.get('AUBERGE_JOURNAL'):
+            super().log_message(*a)
+
+    def rendre(self, code, corps, genre='application/json; charset=utf-8', **entetes):
+        if not isinstance(corps, bytes):
+            corps = json.dumps(corps, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header('Content-Type', genre)
+        self.send_header('Content-Length', str(len(corps)))
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        for k, v in entetes.items():
+            self.send_header(k.replace('_', '-'), v)
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(corps)
+
+    def connecte(self):
+        c = SimpleCookie(self.headers.get('Cookie', ''))
+        j = c['auberge'].value if 'auberge' in c else ''
+        return SESSIONS.get(j, 0) > time.time()
+
+    def do_GET(self):
+        try:
+            u = urlparse(self.path)
+            p = unquote(u.path)
+            if p in ('/', '/admin', '/admin/'):
+                with open(os.path.join(ICI, 'admin.html'), 'rb') as f:
+                    return self.rendre(200, f.read(), TYPES['.html'])
+            if p == '/manifest.json':
+                m = manifeste()
+                return self.rendre(200, {'inchange': True} if f"connu={m['tout']}" in u.query.split('&') else m)
+            if p == '/api/etat':
+                return self.rendre(200, {'connecte': self.connecte(), 'installe': os.path.exists(ADMIN)})
+            f = os.path.realpath(os.path.join(CONTENU, p.lstrip('/')))
+            if f.startswith(os.path.realpath(CONTENU) + os.sep) and os.path.isfile(f):
+                with open(f, 'rb') as h:
+                    return self.rendre(200, h.read(), TYPES.get(os.path.splitext(f)[1], 'application/octet-stream'))
+            self.rendre(404, {'erreur': 'Introuvable'})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    do_HEAD = do_GET
+
+    def do_POST(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        if n > 8_000_000:
+            self.close_connection = True
+            return self.rendre(413, {'erreur': 'Trop gros'})
+        corps = self.rfile.read(n)
+        if not self.headers.get('Content-Type', '').startswith('application/json'):      # (un formulaire d'un autre site ne peut pas envoyer du json)
+            return self.rendre(415, {'erreur': 'json attendu'})
+        try:
+            d = json.loads(corps)
+        except ValueError as x:
+            return self.rendre(400, {'erreur': f'JSON invalide : {x}'})
+        p = unquote(urlparse(self.path).path)
+        if p == '/api/connexion':
+            return self.connexion(d if isinstance(d, dict) else {})
+        if not self.connecte():
+            return self.rendre(401, {'erreur': 'Il faut se connecter.'})
+        m = re.fullmatch(r'/api/contenu/([a-z-]+\.json)', p)
+        if m and os.path.isfile(os.path.join(CONTENU, m[1])):
+            with VERROU:
+                f = os.path.join(CONTENU, m[1])
+                with open(f, encoding='utf-8') as h:
+                    ancien = h.read()
+                vu = self.headers.get('X-Version')
+                if vu and vu != hashlib.sha256(ancien.encode()).hexdigest()[:20]:
+                    return self.rendre(409, {'erreur': "Ce fichier a changé entre-temps (un autre onglet ?). Rechargez la page avant d'enregistrer."})
+                e = verifier(m[1], d)
+                if e:
+                    return self.rendre(422, {'erreur': '\n'.join(e)})
+                ecrire(os.path.join(DONNEES, 'sauvegardes', time.strftime('%Y%m%d-%H%M%S-') + m[1]), ancien)
+                gardes = sorted(x for x in os.listdir(os.path.join(DONNEES, 'sauvegardes')) if x.endswith('-' + m[1]))
+                for x in gardes[:-40]:
+                    os.remove(os.path.join(DONNEES, 'sauvegardes', x))
+                t = json.dumps(d, ensure_ascii=False, indent=1)
+                ecrire(f, t)
+            return self.rendre(200, {'ok': True, 'version': hashlib.sha256(t.encode()).hexdigest()[:20]})
+        self.rendre(404, {'erreur': 'Introuvable'})
+
+    def connexion(self, d):
+        mdp = str(d.get('mdp', ''))
+        with VERROU:
+            ESSAIS[:] = [t for t in ESSAIS if t > time.time() - 300]
+            if len(ESSAIS) >= 12:
+                return self.rendre(429, {'erreur': "Trop d'essais : attendez cinq minutes."})
+            a = lire(ADMIN)
+            if a is None:
+                with open(CODE, encoding='utf-8') as f:
+                    code = f.read().strip()
+                if not hmac.compare_digest(str(d.get('code', '')).strip().encode(), code.encode()):
+                    ESSAIS.append(time.time())
+                    return self.rendre(403, {'erreur': "Le code d'installation n'est pas le bon (donnees/code-installation.txt)."})
+                if len(mdp) < 8:
+                    return self.rendre(422, {'erreur': 'Huit caractères au moins.'})
+                sel = secrets.token_hex(16)
+                ecrire(ADMIN, json.dumps({'sel': sel, 'mdp': hashlib.pbkdf2_hmac('sha256', mdp.encode(), sel.encode(), 200000).hex()}))
+                os.chmod(ADMIN, 0o600)
+                os.remove(CODE)
+            elif not hmac.compare_digest(hashlib.pbkdf2_hmac('sha256', mdp.encode(), a['sel'].encode(), 200000).hex(), a['mdp']):
+                ESSAIS.append(time.time())
+                return self.rendre(403, {'erreur': "Ce n'est pas le bon mot de passe."})
+            j = secrets.token_urlsafe(32)
+            SESSIONS[j] = time.time() + 30 * 86400
+        self.rendre(200, {'ok': True}, Set_Cookie=f'auberge={j}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000')
+
+
+if __name__ == '__main__':
+    os.makedirs(DONNEES, exist_ok=True)
+    if not os.path.exists(ADMIN) and not os.path.exists(CODE):
+        ecrire(CODE, secrets.token_hex(4) + '\n')
+        os.chmod(CODE, 0o600)
+    if not os.path.exists(ADMIN):
+        print("Première visite : le code d'installation est dans", CODE, flush=True)
+    print(f"L'Auberge du Donjon : http://0.0.0.0:{PORT}/admin   contenu : {CONTENU}", flush=True)
+    ThreadingHTTPServer(('0.0.0.0', PORT), Page).serve_forever()

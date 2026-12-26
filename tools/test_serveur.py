@@ -1,0 +1,47 @@
+"""Le serveur et le jeu ensemble, sur une copie du contenu : mot de passe, refus des erreurs, enregistrement du butin, puis la console qui le prend."""
+import json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = tempfile.mkdtemp(prefix='auberge-'); PORT = 8931; U = f'http://127.0.0.1:{PORT}'; ERR = 0; COOKIE = ''
+shutil.copytree(R + '/contenu', T + '/contenu')
+S = subprocess.Popen([sys.executable, R + '/serveur/serveur.py', T + '/contenu', str(PORT), T + '/donnees'], stdout=subprocess.DEVNULL)
+def ok(v, t):
+    global ERR
+    print('[test]', 'ok :' if v else 'ERREUR :', t); ERR += not v
+def req(p, d=None, **h):
+    global COOKIE
+    q = urllib.request.Request(U + p, None if d is None else json.dumps(d).encode(), {'Content-Type': 'application/json', 'Cookie': COOKIE, **h})
+    try:
+        r = urllib.request.urlopen(q, timeout=10); c = r.headers.get('Set-Cookie')
+        if c: COOKIE = c.split(';')[0]
+        return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+def jouer():
+    env = {**os.environ, 'AUBERGE_NAS': U, 'AUBERGE_DATA': T + '/console', 'AUBERGE_CAPTURES': T, 'AUBERGE_TEST': 'nas', 'SDL_AUDIODRIVER': 'dummy', 'AUBERGE_LISSAGE': '0'}
+    c = ['./build-pc/auberge'] if os.environ.get('DISPLAY') else ['xvfb-run', '-a', './build-pc/auberge']
+    return subprocess.run(c, cwd=R, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60).stdout
+try:
+    for _ in range(50):
+        try: req('/api/etat'); break
+        except OSError: time.sleep(.1)
+    b = json.loads(req('/butin.json')[1])
+    ok(req('/api/contenu/butin.json', b)[0] == 401, "sans connexion, rien ne s'enregistre")
+    ok(req('/api/connexion', {'mdp': 'motdepasse', 'code': 'faux'})[0] == 403, "un mauvais code d'installation est refusé")
+    code = open(T + '/donnees/code-installation.txt').read().strip()
+    ok(req('/api/connexion', {'mdp': 'motdepasse', 'code': code})[0] == 200, 'le mot de passe se choisit avec le code')
+    ok('motdepasse' not in open(T + '/donnees/admin.json').read(), "le mot de passe n'est gardé qu'en empreinte")
+    g = COOKIE; COOKIE = ''; ok(req('/api/connexion', {'mdp': 'autrechose'})[0] == 403, 'un mauvais mot de passe est refusé'); COOKIE = g
+    for p in ('/../serveur.py', '/%2e%2e/donnees/admin.json', '/..%2fdonnees/admin.json'): ok(req(p)[0] == 404, 'on ne sort pas du contenu : ' + p)
+    l = b['tables']['monstre:croutard']['lignes'][0]; bon = l['chance']
+    for k, v in (('chance', 140), ('objet', 'nexiste-pas'), ('max', 0)):
+        s = l[k]; l[k] = v; ok(req('/api/contenu/butin.json', b)[0] == 422, f'une table fausse est refusée ({k} = {v})'); l[k] = s
+    t = b['tables'].pop('coffre:or'); ok(req('/api/contenu/butin.json', b)[0] == 422, 'une table qui manque est refusée'); b['tables']['coffre:or'] = t
+    ok('butin mie-dure 70' in jouer(), 'la console joue avec le contenu du NAS')
+    l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')
+    ok(req('/api/contenu/butin.json', b, **{'X-Version': 'vieux'})[0] == 409, "deux onglets ne s'écrasent pas")
+    ok(len(os.listdir(T + '/donnees/sauvegardes')) == 1, "l'ancienne version est gardée")
+    j = jouer(); ok('butin mie-dure 33' in j, 'au lancement suivant, la console a la nouvelle chance de butin'); ok('1 fichier(s) téléchargé(s)' in j, "elle n'a téléchargé que ce fichier")
+    S.terminate(); S.wait(); ok('butin mie-dure 33' in jouer(), 'NAS éteint : elle joue avec sa copie')
+finally:
+    S.kill(); shutil.rmtree(T, ignore_errors=True)
+sys.exit(1 if ERR else 0)

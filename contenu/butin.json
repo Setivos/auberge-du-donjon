@@ -1,0 +1,1455 @@
+{
+ "_aide": "Une table = de l'or (min, max) et des lignes tirées chacune à part. « chance » en % ; « si.coup » : seulement si le dernier coup est de cette sorte ; « tirage: equipement » : une pièce au hasard du niveau dit (0 = celui de l'étage). « raretes » : poids de base ; « pitie » : après n pièces sans rareté rare ou mieux, la suivante l'est.",
+ "raretes": [
+  {
+   "id": "commun",
+   "nom": "Commun",
+   "couleur": "#c8c8c8",
+   "poids": 600,
+   "affixes": 0,
+   "puissance": 1.0
+  },
+  {
+   "id": "peu-commun",
+   "nom": "Peu commun",
+   "couleur": "#6fcf6a",
+   "poids": 270,
+   "affixes": 1,
+   "puissance": 1.08
+  },
+  {
+   "id": "rare",
+   "nom": "Rare",
+   "couleur": "#4aa3ff",
+   "poids": 100,
+   "affixes": 2,
+   "puissance": 1.17
+  },
+  {
+   "id": "epique",
+   "nom": "Épique",
+   "couleur": "#b06bff",
+   "poids": 26,
+   "affixes": 3,
+   "puissance": 1.28
+  },
+  {
+   "id": "legendaire",
+   "nom": "Légendaire",
+   "couleur": "#ffb02e",
+   "poids": 4,
+   "affixes": 4,
+   "puissance": 1.42
+  }
+ ],
+ "pitie": 18,
+ "tables": {
+  "monstre:croutard": {
+   "nom": "Croûtard",
+   "lignes": [
+    {
+     "objet": "mie-dure",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "tranche-nette",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "levain-ancien",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 4.0,
+     "niveau": 4
+    }
+   ],
+   "or": [
+    3,
+    19
+   ]
+  },
+  "monstre:rat-tonnelier": {
+   "nom": "Rat tonnelier",
+   "lignes": [
+    {
+     "objet": "cidre-des-caves",
+     "chance": 45,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "objet": "planche-de-chene",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "bouchon-dore",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 6.0,
+     "niveau": 4
+    }
+   ],
+   "or": [
+    3,
+    17
+   ]
+  },
+  "monstre:fromageon": {
+   "nom": "Fromageon",
+   "lignes": [
+    {
+     "objet": "fromage-fondant",
+     "chance": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "raclette-parfaite",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "croute-millenaire",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 4.0,
+     "niveau": 4
+    }
+   ],
+   "or": [
+    3,
+    21
+   ]
+  },
+  "monstre:ail-des-tombes": {
+   "nom": "Ail des tombes",
+   "lignes": [
+    {
+     "objet": "gousse-pale",
+     "chance": 75,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "ail-entier",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "perforant"
+     }
+    },
+    {
+     "objet": "larme-de-vampire",
+     "chance": 4.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 5.0,
+     "niveau": 5
+    }
+   ],
+   "or": [
+    4,
+    21
+   ]
+  },
+  "monstre:araignee-torchon": {
+   "nom": "Araignée-torchon",
+   "lignes": [
+    {
+     "objet": "soie-a-carreaux",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "patte-croustillante",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "bobine-ecarlate",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 6.0,
+     "niveau": 6
+    }
+   ],
+   "or": [
+    4,
+    23
+   ]
+  },
+  "monstre:tire-bouchon": {
+   "nom": "Tire-bouchon",
+   "lignes": [
+    {
+     "objet": "spirale-de-fer",
+     "chance": 60,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "ferraille-propre",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "grand-cru-perdu",
+     "chance": 4.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8.0,
+     "niveau": 6
+    }
+   ],
+   "or": [
+    5,
+    23
+   ]
+  },
+  "monstre:bolet-boxeur": {
+   "nom": "Bolet boxeur",
+   "lignes": [
+    {
+     "objet": "chapeau-de-bolet",
+     "chance": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "lamelle-fine",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "gant-de-bolet",
+     "chance": 4.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 7.0,
+     "niveau": 9
+    }
+   ],
+   "or": [
+    8,
+    29
+   ]
+  },
+  "monstre:sporeline": {
+   "nom": "Sporeline",
+   "lignes": [
+    {
+     "objet": "poudre-de-spore",
+     "chance": 70,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "spore-fraiche",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "aile-irisee",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 5.0,
+     "niveau": 10
+    }
+   ],
+   "or": [
+    8,
+    31
+   ]
+  },
+  "monstre:escargot-cocotte": {
+   "nom": "Escargot-cocotte",
+   "lignes": [
+    {
+     "objet": "chair-d-escargot",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "escargot-au-beurre",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "fonte-vivante",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 9.0,
+     "niveau": 10
+    }
+   ],
+   "or": [
+    8,
+    31
+   ]
+  },
+  "monstre:truffier-sauvage": {
+   "nom": "Truffier sauvage",
+   "lignes": [
+    {
+     "objet": "lard-sauvage",
+     "chance": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "roti-sauvage",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "truffe-noire",
+     "chance": 8.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8.0,
+     "niveau": 10
+    }
+   ],
+   "or": [
+    9,
+    33
+   ]
+  },
+  "monstre:morille-noire": {
+   "nom": "Morille noire",
+   "lignes": [
+    {
+     "objet": "morille",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "morille-entiere",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "encre-d-ombre",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 7.0,
+     "niveau": 11
+    }
+   ],
+   "or": [
+    10,
+    33
+   ]
+  },
+  "monstre:lucioles-farceuses": {
+   "nom": "Lucioles farceuses",
+   "lignes": [
+    {
+     "objet": "lueur",
+     "chance": 40,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "objet": "lueur-vive",
+     "chance": 30,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "foudre"
+     }
+    },
+    {
+     "objet": "etincelle-rieuse",
+     "chance": 3.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 2.0,
+     "niveau": 11
+    }
+   ],
+   "or": [
+    9,
+    35
+   ]
+  },
+  "monstre:crevette-samourai": {
+   "nom": "Crevette samouraï",
+   "lignes": [
+    {
+     "objet": "queue-de-crevette",
+     "chance": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "crevette-grillee",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "lame-de-corail",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 14
+    }
+   ],
+   "or": [
+    13,
+    39
+   ]
+  },
+  "monstre:moule-coffre": {
+   "nom": "Moule-coffre",
+   "lignes": [
+    {
+     "objet": "moule-geante",
+     "chance": 80,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "perle-grise",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "perforant"
+     }
+    },
+    {
+     "objet": "perle-arc-en-ciel",
+     "chance": 9.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 22.0,
+     "niveau": 18
+    }
+   ],
+   "or": [
+    13,
+    55
+   ]
+  },
+  "monstre:poulpe-plongeur": {
+   "nom": "Poulpe plongeur",
+   "lignes": [
+    {
+     "objet": "tentacule",
+     "chance": 75,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "tentacule-tendre",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "encre-royale",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8.0,
+     "niveau": 14
+    }
+   ],
+   "or": [
+    13,
+    41
+   ]
+  },
+  "monstre:crabe-casserole": {
+   "nom": "Crabe casserole",
+   "lignes": [
+    {
+     "objet": "pince-de-crabe",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "chair-de-crabe",
+     "chance": 50,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "cuivre-des-profondeurs",
+     "chance": 7.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 15
+    }
+   ],
+   "or": [
+    14,
+    41
+   ]
+  },
+  "monstre:anguille-neon": {
+   "nom": "Anguille néon",
+   "lignes": [
+    {
+     "objet": "filet-d-anguille",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "filet-frais",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "glande-orage",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8.0,
+     "niveau": 16
+    }
+   ],
+   "or": [
+    14,
+    43
+   ]
+  },
+  "monstre:esprit-vaisselle": {
+   "nom": "Esprit de la vaisselle",
+   "lignes": [
+    {
+     "objet": "porcelaine",
+     "chance": 65,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "assiette-intacte",
+     "chance": 35,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "service-de-la-reine",
+     "chance": 4.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 9.0,
+     "niveau": 16
+    }
+   ],
+   "or": [
+    15,
+    45
+   ]
+  },
+  "monstre:piment-ardent": {
+   "nom": "Piment ardent",
+   "lignes": [
+    {
+     "objet": "poudre-de-piment",
+     "chance": 75,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "piment-entier",
+     "chance": 55,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "graine-solaire",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 7.0,
+     "niveau": 19
+    }
+   ],
+   "or": [
+    18,
+    49
+   ]
+  },
+  "monstre:salamandre-grill": {
+   "nom": "Salamandre-grill",
+   "lignes": [
+    {
+     "objet": "cuisse-de-salamandre",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "pave-de-salamandre",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "braise-eternelle",
+     "chance": 7.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 20
+    }
+   ],
+   "or": [
+    18,
+    51
+   ]
+  },
+  "monstre:forgeron-croquant": {
+   "nom": "Forgeron croquant",
+   "lignes": [
+    {
+     "objet": "sucre-brule",
+     "chance": 60,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "acier-caramel",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "coeur-de-forge",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 14.0,
+     "niveau": 20
+    }
+   ],
+   "or": [
+    18,
+    53
+   ]
+  },
+  "monstre:poulet-phenix": {
+   "nom": "Poulet phénix",
+   "lignes": [
+    {
+     "objet": "aile-de-phenix",
+     "chance": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "poulet-roti-divin",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "oeuf-de-phenix",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 20
+    }
+   ],
+   "or": [
+    19,
+    53
+   ]
+  },
+  "monstre:chauve-theiere": {
+   "nom": "Chauve-théière",
+   "lignes": [
+    {
+     "objet": "the-noir",
+     "chance": 55,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "the-parfume",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "eau"
+     }
+    },
+    {
+     "objet": "bec-de-cuivre",
+     "chance": 4.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 3.0,
+     "niveau": 20
+    }
+   ],
+   "or": [
+    18,
+    51
+   ]
+  },
+  "monstre:golem-de-charbon": {
+   "nom": "Golem de charbon",
+   "lignes": [
+    {
+     "objet": "charbon-dore",
+     "chance": 75,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "diamant-de-suie",
+     "chance": 20,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "noyau-rougeoyant",
+     "chance": 7.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 13.0,
+     "niveau": 22
+    }
+   ],
+   "or": [
+    20,
+    55
+   ]
+  },
+  "monstre:bonhomme-glacon": {
+   "nom": "Bonhomme glaçon",
+   "lignes": [
+    {
+     "objet": "glace-pure",
+     "chance": 75,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "glace-pilee",
+     "chance": 50,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "carotte-de-cristal",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 23
+    }
+   ],
+   "or": [
+    23,
+    55
+   ]
+  },
+  "monstre:pingouin-serveur": {
+   "nom": "Pingouin serveur",
+   "lignes": [
+    {
+     "objet": "poisson-d-argent",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "sardine-doree",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "foudre"
+     }
+    },
+    {
+     "objet": "noeud-papillon",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 12.0,
+     "niveau": 23
+    }
+   ],
+   "or": [
+    23,
+    55
+   ]
+  },
+  "monstre:yeti-chantilly": {
+   "nom": "Yéti chantilly",
+   "lignes": [
+    {
+     "objet": "creme-des-neiges",
+     "chance": 80,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "chantilly-ferme",
+     "chance": 50,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "fourrure-sucree",
+     "chance": 7.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 14.0,
+     "niveau": 23
+    }
+   ],
+   "or": [
+    23,
+    55
+   ]
+  },
+  "monstre:loup-de-givre": {
+   "nom": "Loup de givre",
+   "lignes": [
+    {
+     "objet": "croc-de-givre",
+     "chance": 55,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "filet-de-loup",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "pelage-boreal",
+     "chance": 6.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8.0,
+     "niveau": 24
+    }
+   ],
+   "or": [
+    24,
+    55
+   ]
+  },
+  "monstre:bocal-hante": {
+   "nom": "Bocal hanté",
+   "lignes": [
+    {
+     "objet": "cornichon-furieux",
+     "chance": 75,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "saumure-hantee",
+     "chance": 40,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "sceau-du-bocal",
+     "chance": 5.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 10.0,
+     "niveau": 24
+    }
+   ],
+   "or": [
+    24,
+    55
+   ]
+  },
+  "monstre:griffon-vanille": {
+   "nom": "Griffon vanille",
+   "lignes": [
+    {
+     "objet": "gousse-de-vanille",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "vanille-royale",
+     "chance": 45,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "perforant"
+     }
+    },
+    {
+     "objet": "plume-imperiale",
+     "chance": 9.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 18.0,
+     "niveau": 24
+    }
+   ],
+   "or": [
+    25,
+    55
+   ]
+  },
+  "monstre:roi-croute": {
+   "nom": "Le Roi Croûte",
+   "lignes": [
+    {
+     "objet": "mie-royale",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "coeur-de-mie",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "couronne-de-croute",
+     "chance": 25.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100.0,
+     "niveau": 5,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    100,
+    160
+   ]
+  },
+  "monstre:mere-truffe": {
+   "nom": "La Mère Truffe",
+   "lignes": [
+    {
+     "objet": "jambon-des-profondeurs",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "jambon-braise",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "truffe-blanche",
+     "chance": 25.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100.0,
+     "niveau": 10,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    200,
+    320
+   ]
+  },
+  "monstre:kraken-marmite": {
+   "nom": "Le Kraken Marmite",
+   "lignes": [
+    {
+     "objet": "tentacule-geante",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "carpaccio-abyssal",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "bouillon-originel",
+     "chance": 25.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100.0,
+     "niveau": 15,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    300,
+    480
+   ]
+  },
+  "monstre:dragon-fourneau": {
+   "nom": "Le Dragon Fourneau",
+   "lignes": [
+    {
+     "objet": "steak-de-dragon",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "steak-saignant",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "flamme-domestique",
+     "chance": 25.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100.0,
+     "niveau": 20,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    400,
+    640
+   ]
+  },
+  "monstre:reine-sorbet": {
+   "nom": "La Reine Sorbet",
+   "lignes": [
+    {
+     "objet": "sorbet-royal",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "coulis-royal",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "diademe-givre",
+     "chance": 25.0,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100.0,
+     "niveau": 25,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    500,
+    800
+   ]
+  },
+  "coffre:bois": {
+   "nom": "Coffre en bois",
+   "lignes": [
+    {
+     "objet": "potion",
+     "chance": 50,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "cle-de-cave",
+     "chance": 15,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "tirage": "equipement",
+     "chance": 25,
+     "niveau": 0
+    }
+   ],
+   "or": [
+    10,
+    30
+   ]
+  },
+  "coffre:cuivre": {
+   "nom": "Coffre en cuivre",
+   "lignes": [
+    {
+     "objet": "potion",
+     "chance": 60,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "objet": "fiole-de-teinture",
+     "chance": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "objet": "sel-de-retour",
+     "chance": 25,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "tirage": "equipement",
+     "chance": 60,
+     "niveau": 0
+    }
+   ],
+   "or": [
+    30,
+    80
+   ]
+  },
+  "coffre:or": {
+   "nom": "Coffre d'or",
+   "lignes": [
+    {
+     "objet": "fiole-de-teinture",
+     "chance": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100,
+     "niveau": 0,
+     "rarete_min": "rare"
+    }
+   ],
+   "or": [
+    90,
+    200
+   ]
+  },
+  "coffre:secret": {
+   "nom": "Coffre secret",
+   "lignes": [
+    {
+     "objet": "recette-perdue",
+     "chance": 50,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "objet": "fiole-de-teinture",
+     "chance": 50,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "tirage": "equipement",
+     "chance": 80,
+     "niveau": 0,
+     "rarete_min": "peu-commun"
+    }
+   ],
+   "or": [
+    60,
+    140
+   ]
+  }
+ }
+}

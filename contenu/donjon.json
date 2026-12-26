@@ -1,0 +1,122 @@
+{
+ "_aide": "Règles du donjon du jour (docs/DONJON.md).",
+ "heure_nouveau": 5,
+ "fuseau": "Europe/Paris",
+ "etages": 25,
+ "largeur": 44,
+ "hauteur": 44,
+ "salles": [
+  7,
+  12
+ ],
+ "vents_par_jour": 2,
+ "vents": [
+  {
+   "id": "fringale",
+   "nom": "Jour de fringale",
+   "effet": "+25 % de monstres, +25 % d'ingrédients",
+   "biais": "plus"
+  },
+  {
+   "id": "nuit-noire",
+   "nom": "Nuit noire",
+   "effet": "Lanterne réduite, coffres +1 rang",
+   "biais": "mixte"
+  },
+  {
+   "id": "grand-marche",
+   "nom": "Grand marché",
+   "effet": "Un marchand à chaque étage",
+   "biais": "plus"
+  },
+  {
+   "id": "pleine-lune",
+   "nom": "Pleine lune",
+   "effet": "Monstres costauds 4 fois plus fréquents",
+   "biais": "mixte"
+  },
+  {
+   "id": "marmite-magique",
+   "nom": "Marmite magique",
+   "effet": "Un coin cuisine garanti par étage",
+   "biais": "plus"
+  },
+  {
+   "id": "courants-d-air",
+   "nom": "Courants d'air",
+   "effet": "Les projectiles dévient",
+   "biais": "moins"
+  },
+  {
+   "id": "pluie-d-or",
+   "nom": "Pluie d'or",
+   "effet": "Or doublé, soins divisés par deux",
+   "biais": "mixte"
+  },
+  {
+   "id": "nid-de-voleurs",
+   "nom": "Nid de voleurs",
+   "effet": "Des pingouins voleurs partout, même en caves",
+   "biais": "mixte"
+  },
+  {
+   "id": "tout-petit",
+   "nom": "Tout petit",
+   "effet": "Monstres minuscules et très rapides",
+   "biais": "mixte"
+  },
+  {
+   "id": "grosses-tetes",
+   "nom": "Grosses têtes",
+   "effet": "Critiques deux fois plus faciles",
+   "biais": "plus"
+  },
+  {
+   "id": "sol-savonneux",
+   "nom": "Sol savonneux",
+   "effet": "Tout le monde glisse",
+   "biais": "moins"
+  },
+  {
+   "id": "jour-du-dore",
+   "nom": "Jour du doré",
+   "effet": "Monstres dorés 10 fois plus fréquents",
+   "biais": "plus"
+  },
+  {
+   "id": "silence",
+   "nom": "Silence",
+   "effet": "Les monstres dorment jusqu'au premier bruit",
+   "biais": "plus"
+  },
+  {
+   "id": "service-express",
+   "nom": "Service express",
+   "effet": "Un chronomètre ; finir à temps ouvre un coffre d'or",
+   "biais": "mixte"
+  }
+ ],
+ "sac_perdu": 50,
+ "salles_speciales": [
+  {
+   "id": "tresor",
+   "chance": 70
+  },
+  {
+   "id": "marchand",
+   "chance": 25
+  },
+  {
+   "id": "piege",
+   "chance": 60
+  },
+  {
+   "id": "cuisine",
+   "chance": 45
+  },
+  {
+   "id": "secret",
+   "chance": 35
+  }
+ ]
+}

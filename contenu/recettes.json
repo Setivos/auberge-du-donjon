@@ -1,0 +1,440 @@
+{
+ "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente.",
+ "recettes": [
+  {
+   "id": "tartine-de-cave",
+   "nom": "Tartine de cave",
+   "ingredients": {
+    "mie-dure": 1,
+    "fromage-fondant": 1
+   },
+   "etoiles": 1,
+   "prix": 29,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 5
+   }
+  },
+  {
+   "id": "soupe-a-l-ail",
+   "nom": "Soupe à l'ail pâle",
+   "ingredients": {
+    "gousse-pale": 2,
+    "legumes": 1
+   },
+   "etoiles": 1,
+   "prix": 43,
+   "bonus": {
+    "effet": "resist-ombre%",
+    "valeur": 15
+   }
+  },
+  {
+   "id": "pain-perdu",
+   "nom": "Pain retrouvé",
+   "ingredients": {
+    "mie-dure": 2,
+    "oeuf": 1,
+    "lait": 1
+   },
+   "etoiles": 1,
+   "prix": 39,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 8
+   }
+  },
+  {
+   "id": "raclette",
+   "nom": "Raclette du mineur",
+   "ingredients": {
+    "raclette-parfaite": 1,
+    "legumes": 1
+   },
+   "etoiles": 2,
+   "prix": 41,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 8
+   }
+  },
+  {
+   "id": "pattes-croustillantes",
+   "nom": "Pattes croustillantes",
+   "ingredients": {
+    "patte-croustillante": 2,
+    "beurre": 1
+   },
+   "etoiles": 2,
+   "prix": 80,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 5
+   }
+  },
+  {
+   "id": "cidre-chaud",
+   "nom": "Cidre chaud",
+   "ingredients": {
+    "cidre-des-caves": 1,
+    "herbes": 1
+   },
+   "etoiles": 1,
+   "prix": 23,
+   "bonus": {
+    "effet": "resist-glace%",
+    "valeur": 12
+   }
+  },
+  {
+   "id": "poelee-de-bolets",
+   "nom": "Poêlée de bolets",
+   "ingredients": {
+    "chapeau-de-bolet": 2,
+    "beurre": 1,
+    "herbes": 1
+   },
+   "etoiles": 2,
+   "prix": 82,
+   "bonus": {
+    "effet": "atq%",
+    "valeur": 6
+   }
+  },
+  {
+   "id": "escargots-au-beurre",
+   "nom": "Escargots au beurre",
+   "ingredients": {
+    "escargot-au-beurre": 1,
+    "herbes": 1
+   },
+   "etoiles": 3,
+   "prix": 85,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 12
+   }
+  },
+  {
+   "id": "tourte-sauvage",
+   "nom": "Tourte sauvage",
+   "ingredients": {
+    "lard-sauvage": 2,
+    "farine": 1,
+    "morille": 1
+   },
+   "etoiles": 3,
+   "prix": 123,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 12
+   }
+  },
+  {
+   "id": "roti-aux-morilles",
+   "nom": "Rôti aux morilles",
+   "ingredients": {
+    "roti-sauvage": 1,
+    "morille-entiere": 1,
+    "lait": 1
+   },
+   "etoiles": 3,
+   "prix": 179,
+   "bonus": {
+    "effet": "atq%",
+    "valeur": 10
+   }
+  },
+  {
+   "id": "omelette-truffee",
+   "nom": "Omelette à la truffe",
+   "ingredients": {
+    "truffe-noire": 1,
+    "oeuf": 2,
+    "beurre": 1
+   },
+   "etoiles": 4,
+   "prix": 345,
+   "bonus": {
+    "effet": "critique%",
+    "valeur": 8
+   }
+  },
+  {
+   "id": "brochette-du-samourai",
+   "nom": "Brochette du samouraï",
+   "ingredients": {
+    "crevette-grillee": 1,
+    "legumes": 1
+   },
+   "etoiles": 3,
+   "prix": 132,
+   "bonus": {
+    "effet": "critique%",
+    "valeur": 6
+   }
+  },
+  {
+   "id": "moules-geantes",
+   "nom": "Moules géantes marinière",
+   "ingredients": {
+    "moule-geante": 1,
+    "cidre-des-caves": 1,
+    "herbes": 1
+   },
+   "etoiles": 3,
+   "prix": 80,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 14
+   }
+  },
+  {
+   "id": "salade-de-poulpe",
+   "nom": "Salade de poulpe",
+   "ingredients": {
+    "tentacule-tendre": 1,
+    "legumes": 2
+   },
+   "etoiles": 3,
+   "prix": 139,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 8
+   }
+  },
+  {
+   "id": "bisque-de-crabe",
+   "nom": "Bisque de crabe",
+   "ingredients": {
+    "chair-de-crabe": 1,
+    "lait": 1,
+    "herbes": 1
+   },
+   "etoiles": 4,
+   "prix": 146,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 16
+   }
+  },
+  {
+   "id": "matelote-electrique",
+   "nom": "Matelote électrique",
+   "ingredients": {
+    "filet-d-anguille": 2,
+    "cidre-des-caves": 1
+   },
+   "etoiles": 4,
+   "prix": 135,
+   "bonus": {
+    "effet": "degats-foudre",
+    "valeur": 12
+   }
+  },
+  {
+   "id": "chili-infernal",
+   "nom": "Chili infernal",
+   "ingredients": {
+    "poudre-de-piment": 2,
+    "lard-sauvage": 1,
+    "legumes": 1
+   },
+   "etoiles": 4,
+   "prix": 198,
+   "bonus": {
+    "effet": "degats-feu",
+    "valeur": 14
+   }
+  },
+  {
+   "id": "pave-de-la-forge",
+   "nom": "Pavé de la forge",
+   "ingredients": {
+    "pave-de-salamandre": 1,
+    "beurre": 1
+   },
+   "etoiles": 4,
+   "prix": 176,
+   "bonus": {
+    "effet": "resist-feu%",
+    "valeur": 25
+   }
+  },
+  {
+   "id": "poulet-divin",
+   "nom": "Poulet rôti divin",
+   "ingredients": {
+    "poulet-roti-divin": 1,
+    "herbes": 1,
+    "beurre": 1
+   },
+   "etoiles": 5,
+   "prix": 194,
+   "bonus": {
+    "effet": "renaissance",
+    "valeur": 1
+   }
+  },
+  {
+   "id": "the-des-chauves-souris",
+   "nom": "Thé des profondeurs",
+   "ingredients": {
+    "the-parfume": 1,
+    "lait": 1
+   },
+   "etoiles": 3,
+   "prix": 173,
+   "bonus": {
+    "effet": "vol-vie%",
+    "valeur": 2
+   }
+  },
+  {
+   "id": "caramel-de-forge",
+   "nom": "Caramel de forge",
+   "ingredients": {
+    "sucre-brule": 2,
+    "lait": 1
+   },
+   "etoiles": 3,
+   "prix": 159,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 7
+   }
+  },
+  {
+   "id": "glace-pilee-vanille",
+   "nom": "Glace vanille du griffon",
+   "ingredients": {
+    "glace-pilee": 1,
+    "vanille-royale": 1,
+    "lait": 1
+   },
+   "etoiles": 5,
+   "prix": 438,
+   "bonus": {
+    "effet": "resist-feu%",
+    "valeur": 30
+   }
+  },
+  {
+   "id": "choux-chantilly",
+   "nom": "Choux à la chantilly",
+   "ingredients": {
+    "chantilly-ferme": 1,
+    "farine": 1,
+    "oeuf": 1
+   },
+   "etoiles": 5,
+   "prix": 226,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 20
+   }
+  },
+  {
+   "id": "fish-and-chips",
+   "nom": "Sardines dorées et frites",
+   "ingredients": {
+    "sardine-doree": 1,
+    "legumes": 1,
+    "farine": 1
+   },
+   "etoiles": 4,
+   "prix": 225,
+   "bonus": {
+    "effet": "chance-butin%",
+    "valeur": 8
+   }
+  },
+  {
+   "id": "cornichons-furieux",
+   "nom": "Assiette de cornichons furieux",
+   "ingredients": {
+    "cornichon-furieux": 2,
+    "mie-dure": 1
+   },
+   "etoiles": 4,
+   "prix": 214,
+   "bonus": {
+    "effet": "epines%",
+    "valeur": 15
+   }
+  },
+  {
+   "id": "banquet-de-croute",
+   "nom": "Banquet de la Croûte",
+   "ingredients": {
+    "coeur-de-mie": 1,
+    "fromage-fondant": 2
+   },
+   "etoiles": 4,
+   "prix": 185,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 18
+   }
+  },
+  {
+   "id": "jambon-des-ombres",
+   "nom": "Jambon braisé aux truffes",
+   "ingredients": {
+    "jambon-braise": 1,
+    "truffe-noire": 1
+   },
+   "etoiles": 5,
+   "prix": 590,
+   "bonus": {
+    "effet": "atq%",
+    "valeur": 16
+   }
+  },
+  {
+   "id": "carpaccio-du-kraken",
+   "nom": "Carpaccio du Kraken",
+   "ingredients": {
+    "carpaccio-abyssal": 1,
+    "herbes": 1
+   },
+   "etoiles": 5,
+   "prix": 390,
+   "bonus": {
+    "effet": "critique%",
+    "valeur": 12
+   }
+  },
+  {
+   "id": "steak-de-dragon",
+   "nom": "Steak de dragon saignant",
+   "ingredients": {
+    "steak-saignant": 1,
+    "poudre-de-piment": 1,
+    "beurre": 1
+   },
+   "etoiles": 6,
+   "prix": 573,
+   "bonus": {
+    "effet": "degats-feu",
+    "valeur": 30
+   }
+  },
+  {
+   "id": "coupe-royale",
+   "nom": "Coupe royale aux cinq parfums",
+   "ingredients": {
+    "coulis-royal": 1,
+    "sorbet-royal": 1,
+    "chantilly-ferme": 1,
+    "vanille-royale": 1
+   },
+   "etoiles": 6,
+   "prix": 1284,
+   "bonus": {
+    "effet": "tout%",
+    "valeur": 8
+   }
+  }
+ ]
+}

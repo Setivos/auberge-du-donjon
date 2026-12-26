@@ -1,0 +1,127 @@
+/* donnees.h — lit les .json de contenu/ dans des tableaux (une seule fois), et tire le butin (butinTirer). Tout se modifie dans la page d'admin du serveur. */
+#pragma once
+#include "cJSON.h"
+
+#define MAX_OBJ 260
+#define MAX_MON 80
+#define MAX_PIECE 160
+#define MAX_AFF 48
+#define MAX_TEINTE 48
+#define MAX_REC 90
+#define MAX_TABLE 140
+#define MAX_LIGNE 10
+#define MAX_VENT 32
+enum { RA_COMMUN, RA_PEU, RA_RARE, RA_EPIQUE, RA_LEGENDE, RA_N };
+enum { EM_ARME, EM_TETE, EM_CORPS, EM_PIEDS, EM_BIJOU, EM_N };
+enum { FM_COUTEAU, FM_HACHOIR, FM_ROULEAU, FM_BROCHE, FM_POELE, FM_LOUCHE, FM_N };
+enum { CO_NEUTRE, CO_TRANCHANT, CO_CONTONDANT, CO_PERFORANT, CO_FEU, CO_GLACE, CO_FOUDRE, CO_EAU, CO_OMBRE, CO_NATURE, CO_N };
+static const char *CO_ID[CO_N] = {"neutre", "tranchant", "contondant", "perforant", "feu", "glace", "foudre", "eau", "ombre", "nature"};
+static const char *CO_NOM[CO_N] = {"Neutre", "Tranchant", "Contondant", "Perforant", "Feu", "Glace", "Foudre", "Eau", "Ombre", "Nature"};
+static const char *EM_ID[EM_N] = {"arme", "tete", "corps", "pieds", "bijou"}, *EM_NOM[EM_N] = {"Arme", "Tête", "Tenue", "Pieds", "Bijou"};
+static const char *FM_ID[FM_N] = {"couteau", "hachoir", "rouleau", "broche", "poele", "louche"};
+enum { CP_FONCEUR, CP_SAUTEUR, CP_TIREUR, CP_EMBUSQUE, CP_ESSAIM, CP_GARDIEN, CP_VOLEUR, CP_SOIGNEUR, CP_POSEUR, CP_KAMIKAZE, CP_DUELLISTE, CP_INVOCATEUR, CP_BOSS, CP_N };
+static const char *CP_ID[CP_N] = {"fonceur", "sauteur", "tireur", "embusque", "essaim", "gardien", "voleur", "soigneur", "poseur", "kamikaze", "duelliste", "invocateur", "gardien-etage"};
+
+typedef struct { char id[40], nom[48], genre[16], source[40]; int rarete, prix; } Objet;
+typedef struct { char id[40], nom[48], desc[200], butin[56], biome[24]; int e0, e1, boss, cp, pv, atq, def, xp, element, faible; float vit, taille; V3 c1, c2; cJSON *formes; Mesh mesh; } MonstreT;
+typedef struct { char id[40], nom[48], trait[120], pouvoir[20]; int em, fam, niv, atq, def, val, coup; int teinte[3]; char zone[3][16]; } Piece;
+typedef struct { char id[24], nom[32], effet[24]; int sur, min, max; } Affixe;
+typedef struct { char id[24], nom[32], obt[40]; V3 c; } Teinte;
+typedef struct { char id[40], nom[48], effet[24]; int ing[5], qte[5], n, etoiles, prix, val; } Recette;
+typedef struct { int objet, equip, min, max, coup, niveau, rarMin, rare; float chance; } LigneB;     /* coup : −1 toujours ; equip : tirer une pièce */
+typedef struct { char id[56], nom[48]; int or0, or1, n; LigneB l[MAX_LIGNE]; } TableB;
+typedef struct { char id[24], nom[40], effet[90]; } Vent;
+typedef struct { char id[24], nom[40], danger[60]; int e0, e1; V3 c[3]; } Biome;
+typedef struct { char id[24], nom[32]; V3 c; float poids, puis; int affixes; } Rarete;
+typedef struct { char id[24], nom[32]; int p[3], v2, v3; char k2[20], k3[20], t2[60], t3[60]; } Panoplie;
+typedef struct { char id[24], nom[40], effet[60]; int prix; } Travaux;
+typedef struct { char id[24], nom[40], idee[160]; } Client;
+
+static Objet OBJ[MAX_OBJ]; static int NOBJ;       static MonstreT MON[MAX_MON]; static int NMON;
+static Piece PIE[MAX_PIECE]; static int NPIE;     static Affixe AFF[MAX_AFF]; static int NAFF;
+static Teinte TEI[MAX_TEINTE]; static int NTEI;   static Recette REC[MAX_REC]; static int NREC;
+static TableB TAB[MAX_TABLE]; static int NTAB;    static Vent VEN[MAX_VENT]; static int NVEN;
+static Biome BIO[8]; static int NBIO;             static Rarete RAR[RA_N];
+static Panoplie PAN[12]; static int NPAN;         static Travaux TRA[20]; static int NTRA; static Client CLI[16]; static int NCLI;
+static struct { float cadence, portee, degats; } FAM[FM_N];
+static struct { float mOr, mPv, mAtq, mPvE, mAtqE, defMoitie, faible, crit, critBase, invul; int pvBase, pvNiv, portees, sac, pitie, sacPerdu, heure, etages, sMin, sMax, ventsN, sp[5]; } RG;
+
+static cJSON *lireJSON(const char *nom) { char *t = lireContenu(nom, NULL); cJSON *j = t ? cJSON_Parse(t) : NULL; if (!j) SDL_Log("contenu illisible : %s", nom); free(t); return j; }
+static const char *jstr(const cJSON *o, const char *k, const char *def) { const char *s = cJSON_GetStringValue(cJSON_GetObjectItem((cJSON *)o, k)); return s ? s : def; }
+static float jnum(const cJSON *o, const char *k, float def) { cJSON *v = cJSON_GetObjectItem((cJSON *)o, k); return cJSON_IsNumber(v) ? (float)v->valuedouble : def; }
+static int dansListe(const char *s, const char **l, int n, int def) { for (int i = 0; s && i < n; i++) if (!strcmp(s, l[i])) return i; return def; }
+#define COPIE(d, s) snprintf(d, sizeof(d), "%s", s)
+static int objetDe(const char *id) { for (int i = 0; id && i < NOBJ; i++) if (!strcmp(OBJ[i].id, id)) return i; return -1; }
+static int pieceDe(const char *id) { for (int i = 0; id && i < NPIE; i++) if (!strcmp(PIE[i].id, id)) return i; return -1; }
+static int teinteDe(const char *id) { for (int i = 0; id && i < NTEI; i++) if (!strcmp(TEI[i].id, id)) return i; return -1; }
+static int monstreDe(const char *id) { for (int i = 0; id && i < NMON; i++) if (!strcmp(MON[i].id, id)) return i; return -1; }
+static int tableDe(const char *id) { for (int i = 0; id && i < NTAB; i++) if (!strcmp(TAB[i].id, id)) return i; return -1; }
+static int recetteDe(const char *id) { for (int i = 0; id && i < NREC; i++) if (!strcmp(REC[i].id, id)) return i; return -1; }
+static int affixeDe(const char *id) { for (int i = 0; id && i < NAFF; i++) if (!strcmp(AFF[i].id, id)) return i; return -1; }
+static int rareteDe(const char *id) { static const char *R[RA_N] = {"commun", "peu-commun", "rare", "epique", "legendaire"}; return dansListe(id, R, RA_N, 0); }
+#define LISTE(j, cle) cJSON *x; cJSON_ArrayForEach(x, cJSON_GetObjectItem(j, cle))
+
+static int donneesCharger(void) {
+    NOBJ = NMON = NPIE = NAFF = NTEI = NREC = NTAB = NVEN = NBIO = NPAN = NTRA = NCLI = 0;
+    cJSON *j = lireJSON("regles.json"); if (!j) return 0;
+    RG.defMoitie = jnum(j, "def_moitie", 60); RG.faible = jnum(j, "faiblesse", 1.5f); RG.crit = jnum(j, "critique", 1.75f); RG.critBase = jnum(j, "critique_base", 5); RG.invul = jnum(j, "roulade_invulnerable", .28f);
+    RG.mOr = jnum(j, "or", 1); RG.mPv = jnum(j, "monstres_pv", 1); RG.mAtq = jnum(j, "monstres_atq", 1); RG.mPvE = jnum(j, "monstres_pv_par_etage", 0); RG.mAtqE = jnum(j, "monstres_atq_par_etage", 0); RG.pvBase = (int)jnum(j, "pv_base", 100); RG.pvNiv = (int)jnum(j, "pv_par_niveau", 12); RG.sac = (int)jnum(j, "sac_depart", 16); cJSON_Delete(j);
+    j = lireJSON("objets.json"); { LISTE(j, "objets") if (NOBJ < MAX_OBJ) { Objet *o = &OBJ[NOBJ++]; COPIE(o->id, jstr(x, "id", "?")); COPIE(o->nom, jstr(x, "nom", "?")); COPIE(o->genre, jstr(x, "genre", "")); COPIE(o->source, jstr(x, "source", "")); o->prix = (int)jnum(x, "prix", 1); o->rarete = rareteDe(jstr(x, "rarete", "")); } } cJSON_Delete(j);
+    j = lireJSON("biomes.json"); { LISTE(j, "biomes") if (NBIO < 8) { Biome *b = &BIO[NBIO++]; COPIE(b->id, jstr(x, "id", "")); COPIE(b->nom, jstr(x, "nom", "")); COPIE(b->danger, jstr(x, "danger", "")); cJSON *e = cJSON_GetObjectItem(x, "etages"), *c = cJSON_GetObjectItem(x, "couleurs");
+        b->e0 = cJSON_GetArrayItem(e, 0)->valueint; b->e1 = cJSON_GetArrayItem(e, 1)->valueint; for (int k = 0; k < 3; k++) b->c[k] = couleurHex(cJSON_GetStringValue(cJSON_GetArrayItem(c, k))); } } cJSON_Delete(j);
+    j = lireJSON("equipement.json");
+    { LISTE(j, "teintes") if (NTEI < MAX_TEINTE) { Teinte *t = &TEI[NTEI++]; COPIE(t->id, jstr(x, "id", "")); COPIE(t->nom, jstr(x, "nom", "")); COPIE(t->obt, jstr(x, "obtention", "")); t->c = couleurHex(jstr(x, "couleur", "#888888")); } }
+    { LISTE(j, "affixes") if (NAFF < MAX_AFF) { Affixe *a = &AFF[NAFF++]; COPIE(a->id, jstr(x, "id", "")); COPIE(a->nom, jstr(x, "nom", "")); COPIE(a->effet, jstr(x, "effet", "")); a->min = (int)jnum(x, "min", 1); a->max = (int)jnum(x, "max", 1); a->sur = 0; cJSON *s; cJSON_ArrayForEach(s, cJSON_GetObjectItem(x, "sur")) a->sur |= 1 << dansListe(s->valuestring, EM_ID, EM_N, 0); } }
+    { LISTE(j, "pieces") if (NPIE < MAX_PIECE) { Piece *p = &PIE[NPIE++]; COPIE(p->id, jstr(x, "id", "")); COPIE(p->nom, jstr(x, "nom", "")); COPIE(p->trait, jstr(x, "trait", "")); COPIE(p->pouvoir, jstr(x, "pouvoir", "")); p->val = (int)jnum(x, "valeur", 0); p->em = dansListe(jstr(x, "emplacement", ""), EM_ID, EM_N, 0); p->fam = dansListe(jstr(x, "famille", ""), FM_ID, FM_N, -1);
+        p->niv = (int)jnum(x, "niveau", 1); p->atq = (int)jnum(x, "atq", 0); p->def = (int)jnum(x, "def", 0); p->coup = dansListe(jstr(x, "coup", ""), CO_ID, CO_N, 0);
+        for (int k = 0; k < 3; k++) { p->teinte[k] = teinteDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "teintes"), k))); if (p->teinte[k] < 0) p->teinte[k] = 0; const char *z = cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "zones"), k)); COPIE(p->zone[k], z ? z : ""); } } }
+    { LISTE(j, "panoplies") if (NPAN < 12) { Panoplie *p = &PAN[NPAN++]; COPIE(p->id, jstr(x, "id", "")); COPIE(p->nom, jstr(x, "nom", "")); for (int k = 0; k < 3; k++) p->p[k] = pieceDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(x, "pieces"), k)));
+        cJSON *a = cJSON_GetObjectItem(x, "bonus2"), *b = cJSON_GetObjectItem(x, "bonus3"); COPIE(p->k2, jstr(a, "pouvoir", "")); p->v2 = (int)jnum(a, "valeur", 0); COPIE(p->t2, jstr(a, "texte", "")); COPIE(p->k3, jstr(b, "pouvoir", "")); p->v3 = (int)jnum(b, "valeur", 0); COPIE(p->t3, jstr(b, "texte", "")); } }
+    for (int k = 0; k < FM_N; k++) { cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "familles"), FM_ID[k]); FAM[k].cadence = jnum(f, "cadence", 1.5f); FAM[k].portee = jnum(f, "portee", 1.4f); FAM[k].degats = jnum(f, "degats", .8f); }
+    cJSON_Delete(j);
+    static cJSON *JM; JM = lireJSON("monstres.json");      /* gardé : les formes des modèles */
+    { LISTE(JM, "monstres") if (NMON < MAX_MON) { MonstreT *m = &MON[NMON++]; COPIE(m->id, jstr(x, "id", "")); COPIE(m->nom, jstr(x, "nom", "")); COPIE(m->desc, jstr(x, "description", "")); COPIE(m->butin, jstr(x, "butin", "")); COPIE(m->biome, jstr(x, "biome", ""));
+        cJSON *e = cJSON_GetObjectItem(x, "etages"), *c = cJSON_GetObjectItem(x, "couleurs"); m->e0 = cJSON_GetArrayItem(e, 0)->valueint; m->e1 = cJSON_GetArrayItem(e, 1)->valueint; m->boss = cJSON_IsTrue(cJSON_GetObjectItem(x, "gardien"));
+        m->cp = dansListe(jstr(x, "comportement", ""), CP_ID, CP_N, 0); m->pv = (int)jnum(x, "pv", 20); m->atq = (int)jnum(x, "atq", 5); m->def = (int)jnum(x, "def", 0); m->vit = jnum(x, "vitesse", 2); m->taille = jnum(x, "taille", 1); m->xp = (int)jnum(x, "xp", 5);
+        m->element = dansListe(jstr(x, "element", ""), CO_ID, CO_N, 0); m->faible = dansListe(jstr(x, "faiblesse", ""), CO_ID, CO_N, 0); m->c1 = couleurHex(cJSON_GetStringValue(cJSON_GetArrayItem(c, 0))); m->c2 = couleurHex(cJSON_GetStringValue(cJSON_GetArrayItem(c, 1))); m->formes = cJSON_GetObjectItem(x, "formes"); } }
+    j = lireJSON("recettes.json"); { LISTE(j, "recettes") if (NREC < MAX_REC) { Recette *r = &REC[NREC++]; COPIE(r->id, jstr(x, "id", "")); COPIE(r->nom, jstr(x, "nom", "")); r->prix = (int)jnum(x, "prix", 5); r->etoiles = (int)jnum(x, "etoiles", 1); cJSON *b = cJSON_GetObjectItem(x, "bonus"); COPIE(r->effet, jstr(b, "effet", "")); r->val = (int)jnum(b, "valeur", 0);
+        cJSON *q; cJSON_ArrayForEach(q, cJSON_GetObjectItem(x, "ingredients")) { int o = objetDe(q->string); if (o >= 0 && r->n < 5) { r->ing[r->n] = o; r->qte[r->n++] = q->valueint; } } } } cJSON_Delete(j);
+    j = lireJSON("butin.json"); RG.pitie = (int)jnum(j, "pitie", 18);
+    { int k = 0; LISTE(j, "raretes") if (k < RA_N) { Rarete *r = &RAR[k++]; COPIE(r->id, jstr(x, "id", "")); COPIE(r->nom, jstr(x, "nom", "")); r->c = couleurHex(jstr(x, "couleur", "#ffffff")); r->poids = jnum(x, "poids", 1); r->puis = jnum(x, "puissance", 1); r->affixes = (int)jnum(x, "affixes", 0); } }
+    { LISTE(j, "tables") if (NTAB < MAX_TABLE) { TableB *t = &TAB[NTAB++]; COPIE(t->id, x->string); COPIE(t->nom, jstr(x, "nom", "")); cJSON *o = cJSON_GetObjectItem(x, "or"), *q; t->or0 = o ? cJSON_GetArrayItem(o, 0)->valueint : 0; t->or1 = o ? cJSON_GetArrayItem(o, 1)->valueint : 0;
+        cJSON_ArrayForEach(q, cJSON_GetObjectItem(x, "lignes")) if (t->n < MAX_LIGNE) { LigneB *l = &t->l[t->n]; l->equip = !strcmp(jstr(q, "tirage", ""), "equipement"); l->objet = objetDe(jstr(q, "objet", "")); if (!l->equip && l->objet < 0) { SDL_Log("butin %s : objet inconnu %s", t->id, jstr(q, "objet", "?")); continue; }
+            l->chance = jnum(q, "chance", 0); l->min = (int)jnum(q, "min", 1); l->max = (int)jnum(q, "max", 1); l->niveau = (int)jnum(q, "niveau", 0); l->rarMin = rareteDe(jstr(q, "rarete_min", "commun")); l->rare = cJSON_IsTrue(cJSON_GetObjectItem(q, "rare")); const char *c = jstr(cJSON_GetObjectItem(q, "si"), "coup", NULL); l->coup = c ? dansListe(c, CO_ID, CO_N, -1) : -1; t->n++; } } } cJSON_Delete(j);
+    j = lireJSON("donjon.json"); RG.heure = (int)jnum(j, "heure_nouveau", 5); RG.etages = (int)jnum(j, "etages", 25); RG.ventsN = (int)jnum(j, "vents_par_jour", 2); RG.sacPerdu = (int)jnum(j, "sac_perdu", 50); { cJSON *s = cJSON_GetObjectItem(j, "salles"); RG.sMin = s ? cJSON_GetArrayItem(s, 0)->valueint : 7; RG.sMax = s ? cJSON_GetArrayItem(s, 1)->valueint : 12; }
+    { int k = 0; LISTE(j, "salles_speciales") if (k < 5) RG.sp[k++] = (int)jnum(x, "chance", 0); } { LISTE(j, "vents") if (NVEN < MAX_VENT) { Vent *v = &VEN[NVEN++]; COPIE(v->id, jstr(x, "id", "")); COPIE(v->nom, jstr(x, "nom", "")); COPIE(v->effet, jstr(x, "effet", "")); } } cJSON_Delete(j);
+    j = lireJSON("auberge.json"); { LISTE(j, "ameliorations") if (NTRA < 20) { Travaux *t = &TRA[NTRA++]; COPIE(t->id, jstr(x, "id", "")); COPIE(t->nom, jstr(x, "nom", "")); COPIE(t->effet, jstr(x, "effet", "")); t->prix = (int)jnum(x, "prix", 0); } }
+    { LISTE(j, "clients") if (NCLI < 16) { Client *c = &CLI[NCLI++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->idee, jstr(x, "idee", "")); } } cJSON_Delete(j);
+    return NOBJ && NMON && NPIE && NTAB && NREC && NBIO;
+}
+
+/* ---- le butin ---- */
+typedef struct { int piece, rarete, aff[4], val[4], teinte[3]; } Equip;       /* une pièce trouvée ; piece < 0 : rien */
+typedef struct { int po, nobj, obj[MAX_LIGNE], qte[MAX_LIGNE], neq; Equip eq[4]; } Butin;
+/* une pièce au hasard autour de ce niveau ; chance : +x % sur les raretés au-dessus de commun ; pitie : le compteur du joueur (peut être NULL) */
+static Equip equipTirer(unsigned *r, int niveau, int rarMin, float chance, int *pitie) {
+    Equip e; memset(&e, 0, sizeof e); e.piece = -1; for (int k = 0; k < 4; k++) e.aff[k] = -1;
+    int l[MAX_PIECE], n = 0; for (int marge = 4; !n && marge < 60; marge += 4) for (int i = 0; i < NPIE; i++) if (PIE[i].niv <= niveau + 1 && PIE[i].niv >= niveau - marge) l[n++] = i;
+    if (!n) return e;
+    if (pitie && *pitie >= RG.pitie && rarMin < RA_RARE) rarMin = RA_RARE;
+    float som = 0, p[RA_N]; for (int k = 0; k < RA_N; k++) { p[k] = k < rarMin ? 0 : RAR[k].poids * (k ? 1 + chance / 100 : 1); som += p[k]; }
+    float t = djUn(r) * som; int ra = rarMin; for (int k = rarMin; k < RA_N; k++) { ra = k; if ((t -= p[k]) <= 0) break; }
+    if (pitie) { if (ra >= RA_RARE) *pitie = 0; else (*pitie)++; }
+    e.piece = l[djEntre(r, 0, n - 1)]; e.rarete = ra; const Piece *q = &PIE[e.piece];
+    for (int k = 0; k < RAR[ra].affixes && k < 4; k++) for (int essai = 0; essai < 400; essai++) { int a = djEntre(r, 0, NAFF - 1), deja = !(AFF[a].sur & (1 << q->em)); for (int m = 0; m < k; m++) deja |= e.aff[m] == a; if (deja) continue; e.aff[k] = a; e.val[k] = djEntre(r, AFF[a].min, AFF[a].max); break; }
+    for (int k = 0; k < 3; k++) e.teinte[k] = djEntre(r, 0, 99) < 35 + ra * 12 ? djEntre(r, 0, NTEI - 1) : q->teinte[k];     /* une variante de couleur, plus souvent quand c'est rare */
+    return e;
+}
+static Butin butinTirer(int table, unsigned *r, int coup, int etage, float mult, float bonusIng, float bonusRare, int *pitie) {
+    Butin b; memset(&b, 0, sizeof b); if (table < 0) return b;
+    const TableB *t = &TAB[table]; b.po = (int)(djEntre(r, t->or0, t->or1) * mult * RG.mOr + .5f);
+    for (int i = 0; i < t->n; i++) { const LigneB *l = &t->l[i]; if (l->coup >= 0 && l->coup != coup) continue;
+        float c = l->chance * mult; if (l->rare || l->equip) c += l->chance > 0 && l->chance < 100 ? bonusRare * (l->equip ? .5f : 1) : 0; else c *= 1 + bonusIng / 100;
+        if (djUn(r) * 100 >= c) continue;
+        if (l->equip) { if (b.neq < 4) { Equip e = equipTirer(r, l->niveau ? l->niveau : etage, l->rarMin, bonusRare, pitie); if (e.piece >= 0) b.eq[b.neq++] = e; } }
+        else { b.obj[b.nobj] = l->objet; b.qte[b.nobj++] = djEntre(r, l->min, l->max); } }
+    return b;
+}

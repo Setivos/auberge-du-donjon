@@ -1,0 +1,29 @@
+#!/bin/sh
+# Compile la version PC et joue les tests (sans fenêtre visible : Xvfb).
+#   tools/test_pc.sh              compile puis lance le jeu
+#   tools/test_pc.sh compiler     compile seulement
+#   tools/test_pc.sh generateur   deux ans de donjons et le butin, sans fenêtre
+#   tools/test_pc.sh base         titre, auberge, toutes les pages du menu, sauvegarde, un service entier
+#   tools/test_pc.sh donjon       un robot descend les 25 étages (invulnérable)
+#   tools/test_pc.sh equilibre    un robot joue sans triche : jusqu'où va-t-on au début ?
+#   tools/test_pc.sh tactile      de vrais doigts, sur un écran de téléphone
+#   tools/test_pc.sh betes        une image par monstre
+#   tools/test_pc.sh serveur      le serveur, son admin, et le jeu qui prend son contenu
+#   tools/test_pc.sh tout         tout ce qui a un verdict
+set -e
+cd "$(dirname "$0")/.."; mkdir -p build-pc
+CAP="${AUBERGE_CAPTURES:-/tmp/auberge}"; mkdir -p "$CAP"; export AUBERGE_CAPTURES="$CAP"
+F="-O2 -g -Wall -Wno-unused-function -Wno-unused-variable -Wno-misleading-indentation -Wno-format-truncation -Iinclude"
+compiler() { gcc $F $(sdl2-config --cflags) source/main.c -o build-pc/auberge $(sdl2-config --libs) -lGLESv2 -lcurl -lm; echo "compilé : build-pc/auberge"; }
+jouer() { export SDL_AUDIODRIVER=dummy AUBERGE_DATA="${AUBERGE_DATA:-$CAP/donnees}" AUBERGE_JOUR="${AUBERGE_JOUR:-20261226}" AUBERGE_LISSAGE="${AUBERGE_LISSAGE:-0}"; mkdir -p "$AUBERGE_DATA"
+  if [ -z "$DISPLAY" ]; then AUBERGE_TEST=$1 xvfb-run -a -s "-screen 0 ${AUBERGE_ECRAN:-1280x720}x24" ./build-pc/auberge; else AUBERGE_TEST=$1 ./build-pc/auberge; fi; }
+generateur() { gcc -O2 -Iinclude $(sdl2-config --cflags) tools/test_donjon.c -o build-pc/test_donjon $(sdl2-config --libs) -lGLESv2 -lcurl -lm; ./build-pc/test_donjon; }
+case "$1" in
+  "") compiler; exec ./build-pc/auberge;;
+  compiler) compiler;;
+  generateur) generateur;;
+  serveur) compiler; python3 tools/test_serveur.py;;
+  tout) generateur; compiler; jouer base; jouer donjon; jouer equilibre; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile); python3 tools/test_serveur.py; echo "TOUT EST BON";;
+  tactile) compiler; export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile;;
+  *) compiler; jouer "$1";;
+esac

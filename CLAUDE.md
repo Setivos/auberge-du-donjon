@@ -1,0 +1,32 @@
+# CLAUDE.md — L'Auberge du Donjon
+
+Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC pour les tests. **Tout est écrit en français** : code, commentaires, fichiers, commits, textes du jeu.
+À lire en premier : `docs/AVANCEMENT.md` (ce qui est fait, ce qui reste, les décisions), puis `docs/DONJON.md` et `docs/CONTENU.md`.
+
+## Règles
+- **Jamais dans le dépôt** : clé de signature, mot de passe, adresse du NAS, parties des joueurs. La clé Android est le secret GitHub `CLE_ANDROID`, l'adresse la variable `NAS_ADRESSE`.
+- Le contenu (`contenu/*.json`) fait foi : aucun nom, prix ou pourcentage dans le code. Le contenu du NAS peut être plus récent que celui du dépôt : ne pas l'écraser sans le dire.
+- Les **tables de butin se modifient dans l'admin** : toute nouvelle clé de `butin.json` doit être lue par `donnees.h`, vérifiée par `serveur.py` et éditable dans `admin.html`.
+- Un texte d'équipement promet un effet exact : changer le texte et le code ensemble.
+- Même jour + même étage = même donjon : `donjon.h` ne tire qu'avec `djRand`, jamais `rand()`.
+- La sauvegarde garde des identifiants, jamais des numéros. Ne pas renommer un `id` déjà joué.
+- L'interface doit rester utilisable **au doigt** (`AUBERGE_TACTILE=1` pour l'essayer).
+- Après chaque changement : `tools/test_pc.sh tout`, regarder les captures, mettre à jour `docs/AVANCEMENT.md`.
+
+## Organisation
+| Chemin | Rôle |
+|---|---|
+| `source/main.c` | La boucle, l'écran titre ; **une seule unité de compilation**, tous les `.h` y sont inclus dans l'ordre |
+| `source/moteur/` | Le moteur repris d'Animone 3D : plateforme, maths, rendu, texte, entrées, sons |
+| `source/donjon.h` | Le générateur d'étages, sans rien du moteur |
+| `source/donnees.h` | Lit `contenu/`, tire l'équipement et le butin |
+| `source/nas.h` | Prend sur le NAS ce qui a changé ; sans lui, on joue avec la copie |
+| `source/jeu.h` | La partie, les statistiques (`st("effet")` additionne équipement, affixes, panoplies, plat), la sauvegarde |
+| `source/modeles.h`, `monde.h`, `combat.h` | Modèles 3D, étage et caméra, monstres et coups |
+| `source/auberge.h`, `menus.h` | La salle et le service ; tout ce qui est en 2D |
+| `source/autotest.h` | Les scénarios et le robot qui joue |
+| `serveur/` | `serveur.py` (Python seul, port 8897), `admin.html`, `docker-compose.yml` |
+| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre betes serveur tout` |
+| `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS à chaque push sur `main` ; Release à la main (« publier ») |
+
+Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_CAPTURES`.

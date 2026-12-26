@@ -1,0 +1,90 @@
+{
+ "_aide": "Les étages du donjon. « danger » : ce que les salles pièges utilisent.",
+ "biomes": [
+  {
+   "id": "caves",
+   "nom": "Les Caves Oubliées",
+   "etages": [
+    1,
+    5
+   ],
+   "ambiance": "tonneaux éventrés, toiles, bougies",
+   "sols": "pave,terre-battue",
+   "danger": "tonneaux qui roulent",
+   "gardien": "roi-croute",
+   "couleurs": [
+    "#8a6f56",
+    "#c9a26b",
+    "#3c2f2a"
+   ]
+  },
+  {
+   "id": "champignonniere",
+   "nom": "La Champignonnière",
+   "etages": [
+    6,
+    10
+   ],
+   "ambiance": "champignons géants lumineux, brume verte",
+   "sols": "mousse,terre-battue",
+   "danger": "spores qui endorment",
+   "gardien": "mere-truffe",
+   "couleurs": [
+    "#4f7a5a",
+    "#b7e08a",
+    "#5b3f6b"
+   ]
+  },
+  {
+   "id": "cuisines",
+   "nom": "Les Cuisines Englouties",
+   "etages": [
+    11,
+    15
+   ],
+   "ambiance": "carrelage cassé, eau aux genoux, cuivres",
+   "sols": "carrelage,eau-basse",
+   "danger": "courants et eau électrisée",
+   "gardien": "kraken-marmite",
+   "couleurs": [
+    "#3b7f93",
+    "#d98b4a",
+    "#c9c2ae"
+   ]
+  },
+  {
+   "id": "forge",
+   "nom": "La Forge aux Braises",
+   "etages": [
+    16,
+    20
+   ],
+   "ambiance": "fours géants, rails, coulées de lave",
+   "sols": "fer,roche-noire",
+   "danger": "coulées de lave et clapets de four",
+   "gardien": "dragon-fourneau",
+   "couleurs": [
+    "#6b4640",
+    "#8a5a4a",
+    "#3a2a2c"
+   ]
+  },
+  {
+   "id": "givre",
+   "nom": "Le Garde-Manger de Givre",
+   "etages": [
+    21,
+    25
+   ],
+   "ambiance": "chambre froide sans fin, bocaux gelés",
+   "sols": "glace,neige",
+   "danger": "sol glissant et souffle gelé",
+   "gardien": "reine-sorbet",
+   "couleurs": [
+    "#9dbfd4",
+    "#b9d6e4",
+    "#6f86b8"
+   ]
+  }
+ ]
+}
