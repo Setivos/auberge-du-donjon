@@ -1,5 +1,6 @@
 {
  "_aide": "Une table = de l'or (min, max) et des lignes tirées chacune à part. « chance » en % ; « si.coup » : seulement si le dernier coup est de cette sorte ; « tirage: equipement » : une pièce au hasard du niveau dit (0 = celui de l'étage). « raretes » : poids de base ; « pitie » : après n pièces sans rareté rare ou mieux, la suivante l'est.",
+ "version": 1,
  "raretes": [
   {
    "id": "commun",
@@ -1449,6 +1450,309 @@
    "or": [
     60,
     140
+   ]
+  },
+  "monstre:scarabee-cumin": {
+   "depuis": 1,
+   "nom": "Scarabée cumin",
+   "lignes": [
+    {
+     "objet": "graine-de-cumin",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "cumin-torrefie",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "contondant"
+     }
+    },
+    {
+     "objet": "carapace-de-bronze",
+     "chance": 6,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8,
+     "niveau": 28
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:cobra-cannelle": {
+   "depuis": 1,
+   "nom": "Cobra cannelle",
+   "lignes": [
+    {
+     "objet": "ecorce-de-cannelle",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "baton-de-cannelle",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "tranchant"
+     }
+    },
+    {
+     "objet": "croc-ambre",
+     "chance": 6,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8,
+     "niveau": 28
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:cactus-moutarde": {
+   "depuis": 1,
+   "nom": "Cactus moutarde",
+   "lignes": [
+    {
+     "objet": "graine-de-moutarde",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "figue-de-barbarie",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "fleur-du-desert",
+     "chance": 6,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8,
+     "niveau": 28
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:fennec-sesame": {
+   "depuis": 1,
+   "nom": "Fennec sésame",
+   "lignes": [
+    {
+     "objet": "graines-de-sesame",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "halva",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "eau"
+     }
+    },
+    {
+     "objet": "queue-de-fennec",
+     "chance": 6,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8,
+     "niveau": 28
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:djinn-safran": {
+   "depuis": 1,
+   "nom": "Djinn safran",
+   "lignes": [
+    {
+     "objet": "pistil-de-safran",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "safran-pur",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "glace"
+     }
+    },
+    {
+     "objet": "lampe-cabossee",
+     "chance": 6,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 8,
+     "niveau": 29
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:momie-feuilletee": {
+   "depuis": 1,
+   "nom": "Momie feuilletée",
+   "lignes": [
+    {
+     "objet": "pate-filo",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "feuilletage-ancien",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "feu"
+     }
+    },
+    {
+     "objet": "bandelette-benie",
+     "chance": 9,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 18,
+     "niveau": 29
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:scorpion-paprika": {
+   "depuis": 1,
+   "nom": "Scorpion paprika",
+   "lignes": [
+    {
+     "objet": "poudre-de-paprika",
+     "chance": 65,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objet": "paprika-fume",
+     "chance": 42,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "perforant"
+     }
+    },
+    {
+     "objet": "dard-brulant",
+     "chance": 9,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 18,
+     "niveau": 29
+    }
+   ],
+   "or": [
+    30,
+    66
+   ]
+  },
+  "monstre:sphinx-loukoum": {
+   "depuis": 1,
+   "nom": "Le Sphinx Loukoum",
+   "lignes": [
+    {
+     "objet": "loukoum-royal",
+     "chance": 100,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "objet": "eau-de-rose",
+     "chance": 80,
+     "min": 1,
+     "max": 1,
+     "si": {
+      "coup": "eau"
+     }
+    },
+    {
+     "objet": "enigme-confite",
+     "chance": 25,
+     "min": 1,
+     "max": 1,
+     "rare": true
+    },
+    {
+     "tirage": "equipement",
+     "chance": 100,
+     "niveau": 30,
+     "rarete_min": "rare"
+    },
+    {
+     "objet": "recette-perdue",
+     "chance": 35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "or": [
+    700,
+    1100
    ]
   }
  }

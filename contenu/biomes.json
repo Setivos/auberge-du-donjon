@@ -1,5 +1,6 @@
 {
  "_aide": "Les étages du donjon. « danger » : ce que les salles pièges utilisent.",
+ "version": 1,
  "biomes": [
   {
    "id": "caves",
@@ -85,6 +86,24 @@
     "#b9d6e4",
     "#6f86b8"
    ]
+  },
+  {
+   "id": "epices",
+   "nom": "Le Désert des Épices",
+   "etages": [
+    26,
+    30
+   ],
+   "ambiance": "souk enseveli, jarres et dunes dorées",
+   "sols": "sable,gres",
+   "danger": "sables mouvants qui freinent et piquent",
+   "gardien": "sphinx-loukoum",
+   "couleurs": [
+    "#d8a860",
+    "#e8c484",
+    "#a85a34"
+   ],
+   "depuis": 1
   }
  ]
 }

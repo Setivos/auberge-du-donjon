@@ -1150,6 +1150,26 @@
     "prix": 45,
     "pousse": "toujours",
     "couleur": "#8a5a34"
+   },
+   {
+    "objet": "poudre-de-paprika",
+    "forme": "fruits",
+    "min": 2,
+    "max": 3,
+    "heures": 20,
+    "prix": 55,
+    "pousse": "jour",
+    "couleur": "#d8432a"
+   },
+   {
+    "objet": "pistil-de-safran",
+    "forme": "feuilles",
+    "min": 2,
+    "max": 3,
+    "heures": 20,
+    "prix": 55,
+    "pousse": "nuit",
+    "couleur": "#ff9a2a"
    }
   ]
  },

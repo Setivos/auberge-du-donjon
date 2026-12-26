@@ -1,5 +1,6 @@
 {
  "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente. « gouts » : qui l'aime (simple, sucre, viande, mer, epice, ombre, raffine) ; « geste » : ce qu'on fait au fourneau (saisir, remuer, assaisonner). « secrete » : ne s'apprend pas toute seule, un client fidèle la donne.",
+ "version": 1,
  "recettes": [
   {
    "id": "tartine-de-cave",
@@ -770,6 +771,132 @@
    ],
    "geste": "saisir",
    "secrete": true
+  },
+  {
+   "id": "chakchouka",
+   "nom": "Chakchouka au paprika",
+   "ingredients": {
+    "poudre-de-paprika": 1,
+    "oeuf": 2,
+    "legumes": 1
+   },
+   "etoiles": 5,
+   "prix": 245,
+   "bonus": {
+    "effet": "degats-feu",
+    "valeur": 20
+   },
+   "gouts": [
+    "epice",
+    "simple"
+   ],
+   "geste": "remuer",
+   "depuis": 1
+  },
+  {
+   "id": "cornes-de-gazelle",
+   "nom": "Cornes de gazelle à la cannelle",
+   "ingredients": {
+    "ecorce-de-cannelle": 1,
+    "farine": 1,
+    "beurre": 1
+   },
+   "etoiles": 5,
+   "prix": 228,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 20
+   },
+   "gouts": [
+    "sucre"
+   ],
+   "geste": "assaisonner",
+   "depuis": 1
+  },
+  {
+   "id": "poulet-au-cumin",
+   "nom": "Tajine de poulet au cumin",
+   "ingredients": {
+    "cumin-torrefie": 1,
+    "aile-de-phenix": 1,
+    "legumes": 1
+   },
+   "etoiles": 5,
+   "prix": 560,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 16
+   },
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "geste": "saisir",
+   "depuis": 1
+  },
+  {
+   "id": "baklava-antique",
+   "nom": "Baklava de la momie",
+   "ingredients": {
+    "pate-filo": 2,
+    "graines-de-sesame": 1,
+    "beurre": 1
+   },
+   "etoiles": 5,
+   "prix": 640,
+   "bonus": {
+    "effet": "chance-butin%",
+    "valeur": 14
+   },
+   "gouts": [
+    "sucre",
+    "ombre"
+   ],
+   "geste": "assaisonner",
+   "depuis": 1
+  },
+  {
+   "id": "riz-au-safran",
+   "nom": "Riz doré au safran",
+   "ingredients": {
+    "pistil-de-safran": 1,
+    "queue-de-crevette": 1,
+    "herbes": 1
+   },
+   "etoiles": 5,
+   "prix": 330,
+   "bonus": {
+    "effet": "atq%",
+    "valeur": 14
+   },
+   "gouts": [
+    "mer",
+    "epice"
+   ],
+   "geste": "remuer",
+   "depuis": 1
+  },
+  {
+   "id": "plateau-du-sphinx",
+   "nom": "Plateau du Sphinx",
+   "ingredients": {
+    "loukoum-royal": 1,
+    "eau-de-rose": 1,
+    "halva": 1,
+    "safran-pur": 1
+   },
+   "etoiles": 6,
+   "prix": 2350,
+   "bonus": {
+    "effet": "tout%",
+    "valeur": 10
+   },
+   "gouts": [
+    "sucre",
+    "raffine"
+   ],
+   "geste": "assaisonner",
+   "depuis": 1
   }
  ]
 }

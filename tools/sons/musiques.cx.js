@@ -149,6 +149,17 @@ song("givre", { bpm: 92, steps: 2, fx: [delay({ time: 0.489, feedback: 0.32, mix
   track("basse", acc([GA, GB, GA].join(" "), 2, (c) => `${c[0]} - - - - . . .`), { vol: 0.42 }),
   track("tambourin", ". . . . x . . .", { vol: 0.35 }))
 
+/* ---- le désert des épices : une caravane en mi, tierce majeure et seconde mineure ---- */
+const A_EPI = mel(8, `E5:3 F5 G#5:2 A5:2 | B5:3 A5 G#5 F5 E5:2 | F5:2 A5:2 C6 B5 A5:2 | G#5:2 F5 G#5 E5:2 .:2 | E5:3 F5 G#5:2 B5:2 | C6:3 B5 A5:2 G#5:2 | F5 G#5 A5 G#5 F5:2 D5:2 | E5:6 .:2`)
+const B_EPI = mel(8, `A5:2 C6:2 E6:3 D6 | C6 D6 C6 B5 A5:4 | F5:2 A5:2 D6:3 C6 | B5 C6 B5 A5 G#5:4 | A5:2 C6:2 E6:3 F6 | E6 D6 C6 B5 A5:2 C6:2 | B5:2 A5 G#5 F5:2 A5:2 | G#5:6 .:2`)
+const EA = "E E F E E Am Dm E", EB = "Am Am Dm E Am Am F E"
+song("epices", { bpm: 104, steps: 2, fx: [delay({ time: 0.433, feedback: 0.25, mix: 0.1, pingpong: true }), reverb({ size: 0.7, damp: 0.45, mix: 0.18 }), limiter({ ceiling: 0.9 })] },
+  track("flute", joint(A_EPI, muet(8, 8), B_EPI, A_EPI), { vol: 0.85 }),
+  track("vielle", joint(muet(8, 8), A_EPI, B_EPI, muet(8, 8)), { vol: 0.6, pan: 0.25, transpose: -12 }),
+  track("harpe", acc([EA, EA, EB, EA].join(" "), 3, (c, h) => `${c[0]} . ${c[2]} ${h[0]} . ${c[2]} ${h[0]} .`), { vol: 0.7, pan: -0.3 }),
+  track("basse", acc([EA, EA, EB, EA].join(" "), 2, (c) => `${c[0]} - . ${c[0]} . . ${c[2]} .`), { vol: 0.6 }),
+  track("tambour", "X . . x X . x ."), track("cuillere", ". x . . . . . x", { vol: 0.7 }), track("tambourin", "x . x x . x x .", { vol: 0.7, pan: 0.3 }))
+
 /* ---- les gardiens : le motif au galop ---- */
 const A_GAR = mel(8, `A4 D5 F5 A5 A#5:2 A5 F5 | D5:2 F5 D5 A4:2 .:2 | A#4 D5 F5 A#5 C6:2 A#5 F5 | A5:2 G5 E5 C#5:2 .:2 | A4 D5 F5 A5 D6:2 C6 A5 | A#5:2 A5 G5 D5:2 G5:2 | A5 G5 F5 E5 C#5 E5 G5 A#5 | A5:2 F5 D5 D5:2 .:2`)
 const B_GAR = mel(8, `C6:3 A5 F5:2 A5:2 | G5:3 E5 C5:2 E5:2 | A#5:3 G5 D5:2 G5:2 | A5:6 .:2 | D6:3 C6 A#5:2 F5:2 | A#5:3 A5 G5:2 D5:2 | C#5 E5 A5 C#6 E6:2 C#6 A5 | G5 F5 E5 C#5 A4:4`)

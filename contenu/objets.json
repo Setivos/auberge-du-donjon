@@ -1,4 +1,5 @@
 {
+ "version": 1,
  "objets": [
   {
    "id": "mie-dure",
@@ -927,6 +928,222 @@
    "rarete": "peu-commun",
    "prix": 35,
    "source": "coffres"
+  },
+  {
+   "id": "graine-de-cumin",
+   "nom": "Graine de cumin",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 64,
+   "source": "scarabee-cumin",
+   "depuis": 1
+  },
+  {
+   "id": "cumin-torrefie",
+   "nom": "Cumin torréfié",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 142,
+   "source": "scarabee-cumin",
+   "depuis": 1
+  },
+  {
+   "id": "carapace-de-bronze",
+   "nom": "Carapace de bronze",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 580,
+   "source": "scarabee-cumin",
+   "depuis": 1
+  },
+  {
+   "id": "ecorce-de-cannelle",
+   "nom": "Écorce de cannelle",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 63,
+   "source": "cobra-cannelle",
+   "depuis": 1
+  },
+  {
+   "id": "baton-de-cannelle",
+   "nom": "Bâton de cannelle",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 141,
+   "source": "cobra-cannelle",
+   "depuis": 1
+  },
+  {
+   "id": "croc-ambre",
+   "nom": "Croc d'ambre",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 574,
+   "source": "cobra-cannelle",
+   "depuis": 1
+  },
+  {
+   "id": "graine-de-moutarde",
+   "nom": "Graine de moutarde",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 64,
+   "source": "cactus-moutarde",
+   "depuis": 1
+  },
+  {
+   "id": "figue-de-barbarie",
+   "nom": "Figue de barbarie",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 141,
+   "source": "cactus-moutarde",
+   "depuis": 1
+  },
+  {
+   "id": "fleur-du-desert",
+   "nom": "Fleur du désert",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 576,
+   "source": "cactus-moutarde",
+   "depuis": 1
+  },
+  {
+   "id": "graines-de-sesame",
+   "nom": "Graines de sésame",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 63,
+   "source": "fennec-sesame",
+   "depuis": 1
+  },
+  {
+   "id": "halva",
+   "nom": "Halva",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 140,
+   "source": "fennec-sesame",
+   "depuis": 1
+  },
+  {
+   "id": "queue-de-fennec",
+   "nom": "Queue de fennec",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 571,
+   "source": "fennec-sesame",
+   "depuis": 1
+  },
+  {
+   "id": "pistil-de-safran",
+   "nom": "Pistil de safran",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 64,
+   "source": "djinn-safran",
+   "depuis": 1
+  },
+  {
+   "id": "safran-pur",
+   "nom": "Safran pur",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 142,
+   "source": "djinn-safran",
+   "depuis": 1
+  },
+  {
+   "id": "lampe-cabossee",
+   "nom": "Lampe cabossée",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 578,
+   "source": "djinn-safran",
+   "depuis": 1
+  },
+  {
+   "id": "pate-filo",
+   "nom": "Pâte filo",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 66,
+   "source": "momie-feuilletee",
+   "depuis": 1
+  },
+  {
+   "id": "feuilletage-ancien",
+   "nom": "Feuilletage ancien",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 146,
+   "source": "momie-feuilletee",
+   "depuis": 1
+  },
+  {
+   "id": "bandelette-benie",
+   "nom": "Bandelette bénie",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 595,
+   "source": "momie-feuilletee",
+   "depuis": 1
+  },
+  {
+   "id": "poudre-de-paprika",
+   "nom": "Poudre de paprika",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 67,
+   "source": "scorpion-paprika",
+   "depuis": 1
+  },
+  {
+   "id": "paprika-fume",
+   "nom": "Paprika fumé",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 150,
+   "source": "scorpion-paprika",
+   "depuis": 1
+  },
+  {
+   "id": "dard-brulant",
+   "nom": "Dard brûlant",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 612,
+   "source": "scorpion-paprika",
+   "depuis": 1
+  },
+  {
+   "id": "loukoum-royal",
+   "nom": "Loukoum royal",
+   "genre": "ingredient",
+   "rarete": "commun",
+   "prix": 184,
+   "source": "sphinx-loukoum",
+   "depuis": 1
+  },
+  {
+   "id": "eau-de-rose",
+   "nom": "Eau de rose",
+   "genre": "ingredient",
+   "rarete": "peu-commun",
+   "prix": 405,
+   "source": "sphinx-loukoum",
+   "depuis": 1
+  },
+  {
+   "id": "enigme-confite",
+   "nom": "Énigme confite",
+   "genre": "materiau",
+   "rarete": "rare",
+   "prix": 1660,
+   "source": "sphinx-loukoum",
+   "depuis": 1
   }
  ]
 }

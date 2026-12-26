@@ -22,7 +22,14 @@ static int essaiPotager(void) {      /* semer, arroser, le temps qui passe, réc
     if (k == 30) capture("92-jardin"); if (k == 31) for (int i = 0; i < 4 && i + 6 < NCUL; i++) { P.potObj[i] = CUL[i + 6].objet + 1; P.potPousse[i] = CUL[i + 6].heures * 6000; } if (k == 32) P.potObj[5] = 0; if (k == 33) { P.heure = 23 * 60; H.x = JAR_PX + .8f; H.z = -2.2f; } if (k == 60) capture("93-jardin-nuit"); if (k == 61) { potagerAgir(5); verifier(Q.on && Q.quoi == QU_SEMER, "le carré nu demande quoi semer"); } if (k == 64) capture("94-semer"); if (k == 65) { repondre(SEM_PAGE); verifier(Q.on && JAR.page == 1, "d'autres graines sur la page suivante"); repondre(0); verifier(!Q.on && P.potObj[5] && JAR.geste == PG_SEMER, "on sème depuis la deuxième page"); } if (k == 100) { verifier(!JAR.geste, "le geste se termine"); potagerAgir(0); }
     if (k == 150) { verifier(!P.potObj[0], "cueillir à la main"); potagerAgir(8); verifier(!JAR.on, "on rentre à l'auberge"); P.heure = 11 * 60; } if (k == 170) capture("95-porte-du-jardin"); return k > 172;
 }
+static int essaiEpices(void) {      /* le désert : ses images, son gardien */
+    static int k; k++; P.pv = 9999; H.mort = 0; int b = -1; for (int i = 0; i < NBIO; i++) if (!strcmp(BIO[i].id, "epices")) b = i; if (k == 1) { verifier(b >= 0 && RG.etages == BIO[b].e1, "le désert finit le donjon"); int n = 0; for (int i = 0; i < NMON; i++) n += !strcmp(MON[i].biome, "epices"); verifier(n >= 8, "sept monstres et un gardien"); P.tuto = 6; P.niveau = 32; statsCalculer(); ROBOT_IMM = 1; descendreMaintenant(BIO[b].e0); }
+    if (k == 2 || k == 42 || k == 82) { static int vu; for (int q = 0, v = 0; q < D.nm; q++) if (v++ == vu * 9) { H.x = D.m[q].x * CASE + 1; H.z = D.m[q].y * CASE + 2.6f; break; } vu++; CAMR.x = H.x; CAMR.z = H.z; memset(MSG, 0, sizeof MSG); }
+    if (k == 30) capture("86-desert-1"); if (k == 70) capture("86-desert-2"); if (k == 110) capture("86-desert-3"); if (k == 111) { int fait = 0; for (int z = 0; z < DJ_N && !fait; z++) for (int x = 0; x < DJ_N && !fait; x++) if (D.c[z][x] == DC_DANGER) { H.x = x * CASE + 1; H.z = z * CASE + 1; fait = 1; } CAMR.x = H.x; CAMR.z = H.z; NBET = 0; } if (k == 116) { capture("87-sables"); }
+    if (k == 117) { descendreMaintenant(BIO[b].e1); int i = bossVivant(); verifier(i >= 0, "le Sphinx attend au trentième étage"); if (i >= 0) { H.x = BET[i].x; H.z = BET[i].z + 3.2f; CAMR.x = H.x; CAMR.z = H.z - 3; CAMR.dist = 12; BET[i].et = BE_CHASSE; } memset(MSG, 0, sizeof MSG); } if (k == 122) { int i = bossVivant(); NECL = 0; signature(&BET[i]); verifier(NECL >= 12, "son attaque à lui"); } if (k == 130) capture("88-sphinx"); return k > 131;
+}
 static int essais(const char *t) {
+    if (!strcmp(t, "epices")) return essaiEpices();
     if (!strcmp(t, "potager")) return essaiPotager();
     if (!strcmp(t, "decor")) return essaiDecor();
     return -1;

@@ -1,5 +1,6 @@
 {
  "_aide": "« zones » : les trois parties à colorer ; « teintes » : leurs couleurs de départ. Toute teinte gagnée va sur toute zone. Une pièce trouvée = base + rareté + affixes + graine de teinte.",
+ "version": 1,
  "familles": {
   "couteau": {
    "nom": "Couteaux",
@@ -1700,6 +1701,27 @@
    "nom": "Arc-en-ciel (animée)",
    "couleur": "#ffffff",
    "obtention": "donjon:25"
+  },
+  {
+   "id": "safran",
+   "nom": "Safran",
+   "couleur": "#f0a020",
+   "obtention": "biome:epices",
+   "depuis": 1
+  },
+  {
+   "id": "cannelle",
+   "nom": "Cannelle",
+   "couleur": "#9a5a30",
+   "obtention": "biome:epices",
+   "depuis": 1
+  },
+  {
+   "id": "loukoum",
+   "nom": "Loukoum",
+   "couleur": "#ffb6cc",
+   "obtention": "gardien:sphinx-loukoum",
+   "depuis": 1
   }
  ],
  "panoplies": [
