@@ -7,4 +7,6 @@ Presque tout se change dans l'admin. Onglet « Fichiers » pour le reste.
 - **objets.json**, **recettes.json** (`ingredients`, `prix`, `bonus`), **equipement.json** (`pieces`, `familles`, `affixes`, `teintes`, `panoplies`), **auberge.json**, **donjon.json**, **biomes.json**, **regles.json**.
 
 Un nouveau `pouvoir`, vent ou agrandissement demande aussi du code (`st("…")`, `vent("…")`, `travaux("…")`).
+**Employés** (`auberge.json`) : `prix`, ce qu'ils demandent pour venir (`renom`, `etage` déjà atteint, `travaux`), `valeur` (la force de l'effet) et `effet` (le texte affiché : le changer avec la valeur). `valeur` : gaspard, sa vitesse en % de celle du joueur ; mirabelle, % des clients qui veulent son plat ; bougon, plats en main (2 à 4) ; lison, ingrédients par matin ; octave, secondes ; fanette, pièces pour une panoplie complète (2 ou 3) ; baptiste, % ; plume, places. Sans `effet`, l'employé n'apparaît pas : un NAS qui a encore l'ancien `auberge.json` n'en montre aucun. Un nouvel employé demande aussi du code (`employe("…")`).
+
 Limites de lecture : en haut de `source/donnees.h`. Vérifier avec `tools/test_pc.sh generateur` et `tools/test_pc.sh betes`.

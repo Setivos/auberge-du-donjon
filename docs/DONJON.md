@@ -15,6 +15,8 @@
 
 **Combat** : dégâts = attaque × famille × 60 / (60 + défense), × 1,5 sur la faiblesse, × 1,75 en critique. Le 3e coup d'une suite est plus fort. La roulade rend intouchable. Une marque au sol annonce chaque attaque. Les gardes s'ouvrent dans le dos ou avec un perce-garde ; un fonceur qui tape un mur est étourdi ; un kamikaze blesse aussi les siens ; un voleur rattrapé rend le double.
 
+**Gardiens** : chacun a une attaque à lui (`signature` dans `combat.h`), en cercles qui se remplissent puis éclatent : pluie de fromage qui colle, ronds de spores qui s'élargissent, tentacules en ligne, souffle en éventail qui brûle le sol, couronne de glace. Elle s'élargit sous la moitié de la vie.
+
 **La façon de vaincre** : dans une table de butin, `"si": {"coup": "tranchant"}` ne vaut que si le dernier coup est de cette sorte. Changer d'arme, c'est changer de menu.
 **Variantes** : doré (vie ×1,5, butin ×3), costaud (vie ×1,8, attaque ×1,2, butin ×2), affamé (vitesse ×1,3, butin ×1,5).
 **Pitié** : après 18 pièces sans « rare » ou mieux, la suivante l'est.

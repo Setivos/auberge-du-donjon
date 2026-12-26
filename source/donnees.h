@@ -36,13 +36,14 @@ typedef struct { char id[24], nom[32]; V3 c; float poids, puis; int affixes; } R
 typedef struct { char id[24], nom[32]; int p[3], v2, v3; char k2[20], k3[20], t2[60], t3[60]; } Panoplie;
 typedef struct { char id[24], nom[40], effet[60]; int prix; } Travaux;
 typedef struct { char id[24], nom[40], idee[160]; } Client;
+typedef struct { char id[24], nom[32], metier[24], idee[120], effet[90], travaux[24]; int prix, renom, etage, val; } Employe;      /* renom, etage (record), travaux : ce qu'il demande pour venir */
 
 static Objet OBJ[MAX_OBJ]; static int NOBJ;       static MonstreT MON[MAX_MON]; static int NMON;
 static Piece PIE[MAX_PIECE]; static int NPIE;     static Affixe AFF[MAX_AFF]; static int NAFF;
 static Teinte TEI[MAX_TEINTE]; static int NTEI;   static Recette REC[MAX_REC]; static int NREC;
 static TableB TAB[MAX_TABLE]; static int NTAB;    static Vent VEN[MAX_VENT]; static int NVEN;
 static Biome BIO[8]; static int NBIO;             static Rarete RAR[RA_N];
-static Panoplie PAN[12]; static int NPAN;         static Travaux TRA[20]; static int NTRA; static Client CLI[16]; static int NCLI;
+static Panoplie PAN[12]; static int NPAN;         static Travaux TRA[20]; static int NTRA; static Client CLI[16]; static int NCLI; static Employe EMP[12]; static int NEMP;
 static struct { float cadence, portee, degats; } FAM[FM_N];
 static struct { float mOr, mPv, mAtq, mPvE, mAtqE, defMoitie, faible, crit, critBase, invul; int pvBase, pvNiv, portees, sac, pitie, sacPerdu, heure, etages, sMin, sMax, ventsN, sp[5]; } RG;
 
@@ -62,7 +63,7 @@ static int rareteDe(const char *id) { static const char *R[RA_N] = {"commun", "p
 #define LISTE(j, cle) cJSON *x; cJSON_ArrayForEach(x, cJSON_GetObjectItem(j, cle))
 
 static int donneesCharger(void) {
-    NOBJ = NMON = NPIE = NAFF = NTEI = NREC = NTAB = NVEN = NBIO = NPAN = NTRA = NCLI = 0;
+    NOBJ = NMON = NPIE = NAFF = NTEI = NREC = NTAB = NVEN = NBIO = NPAN = NTRA = NCLI = NEMP = 0;
     cJSON *j = lireJSON("regles.json"); if (!j) return 0;
     RG.defMoitie = jnum(j, "def_moitie", 60); RG.faible = jnum(j, "faiblesse", 1.5f); RG.crit = jnum(j, "critique", 1.75f); RG.critBase = jnum(j, "critique_base", 5); RG.invul = jnum(j, "roulade_invulnerable", .28f);
     RG.mOr = jnum(j, "or", 1); RG.mPv = jnum(j, "monstres_pv", 1); RG.mAtq = jnum(j, "monstres_atq", 1); RG.mPvE = jnum(j, "monstres_pv_par_etage", 0); RG.mAtqE = jnum(j, "monstres_atq_par_etage", 0); RG.pvBase = (int)jnum(j, "pv_base", 100); RG.pvNiv = (int)jnum(j, "pv_par_niveau", 12); RG.sac = (int)jnum(j, "sac_depart", 16); cJSON_Delete(j);
@@ -94,7 +95,9 @@ static int donneesCharger(void) {
     j = lireJSON("donjon.json"); RG.heure = (int)jnum(j, "heure_nouveau", 5); RG.etages = (int)jnum(j, "etages", 25); RG.ventsN = (int)jnum(j, "vents_par_jour", 2); RG.sacPerdu = (int)jnum(j, "sac_perdu", 50); { cJSON *s = cJSON_GetObjectItem(j, "salles"); RG.sMin = s ? cJSON_GetArrayItem(s, 0)->valueint : 7; RG.sMax = s ? cJSON_GetArrayItem(s, 1)->valueint : 12; }
     { int k = 0; LISTE(j, "salles_speciales") if (k < 5) RG.sp[k++] = (int)jnum(x, "chance", 0); } { LISTE(j, "vents") if (NVEN < MAX_VENT) { Vent *v = &VEN[NVEN++]; COPIE(v->id, jstr(x, "id", "")); COPIE(v->nom, jstr(x, "nom", "")); COPIE(v->effet, jstr(x, "effet", "")); } } cJSON_Delete(j);
     j = lireJSON("auberge.json"); { LISTE(j, "ameliorations") if (NTRA < 20) { Travaux *t = &TRA[NTRA++]; COPIE(t->id, jstr(x, "id", "")); COPIE(t->nom, jstr(x, "nom", "")); COPIE(t->effet, jstr(x, "effet", "")); t->prix = (int)jnum(x, "prix", 0); } }
-    { LISTE(j, "clients") if (NCLI < 16) { Client *c = &CLI[NCLI++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->idee, jstr(x, "idee", "")); } } cJSON_Delete(j);
+    { LISTE(j, "clients") if (NCLI < 16) { Client *c = &CLI[NCLI++]; COPIE(c->id, jstr(x, "id", "")); COPIE(c->nom, jstr(x, "nom", "")); COPIE(c->idee, jstr(x, "idee", "")); } }
+    { LISTE(j, "employes") if (NEMP < 12 && *jstr(x, "effet", "")) { Employe *e = &EMP[NEMP++]; COPIE(e->id, jstr(x, "id", "")); COPIE(e->nom, jstr(x, "nom", "")); COPIE(e->metier, jstr(x, "metier", "")); COPIE(e->idee, jstr(x, "idee", "")); COPIE(e->effet, jstr(x, "effet", "")); COPIE(e->travaux, jstr(x, "travaux", ""));      /* sans « effet » : un contenu d'avant les employés */
+        e->prix = (int)jnum(x, "prix", 0); e->renom = (int)jnum(x, "renom", 0); e->etage = (int)jnum(x, "etage", 0); e->val = (int)jnum(x, "valeur", 1); if (e->val < 1) e->val = 1; } } cJSON_Delete(j);
     return NOBJ && NMON && NPIE && NTAB && NREC && NBIO;
 }
 

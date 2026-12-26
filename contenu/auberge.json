@@ -66,49 +66,97 @@
    "id": "gaspard",
    "nom": "Gaspard",
    "metier": "serveur",
-   "idee": "Un ancien squelette du donjon. Très léger, très poli."
+   "idee": "Un ancien squelette du donjon. Très léger, très poli.",
+   "prix": 300,
+   "renom": 15,
+   "etage": 0,
+   "travaux": "",
+   "valeur": 55,
+   "effet": "Apporte les plats prêts, un à la fois"
   },
   {
    "id": "mirabelle",
    "nom": "Mirabelle",
    "metier": "cuisinière",
-   "idee": "Prépare un plat toute seule ; se vexe si on change sa recette."
+   "idee": "Prépare un plat toute seule ; se vexe si on change sa recette.",
+   "prix": 700,
+   "renom": 40,
+   "etage": 0,
+   "travaux": "",
+   "valeur": 35,
+   "effet": "Cuisine seule son plat ; 35 % des clients le demandent"
   },
   {
    "id": "bougon",
    "nom": "Bougon",
    "metier": "plongeur",
-   "idee": "Un golem qui adore l'eau chaude."
+   "idee": "Un golem qui adore l'eau chaude.",
+   "prix": 250,
+   "renom": 10,
+   "etage": 0,
+   "travaux": "",
+   "valeur": 3,
+   "effet": "Toujours des assiettes propres : on porte 3 plats au lieu de 2"
   },
   {
    "id": "lison",
    "nom": "Lison",
    "metier": "jardinière",
-   "idee": "Fait pousser les graines rares du donjon."
+   "idee": "Fait pousser les graines rares du donjon.",
+   "prix": 500,
+   "renom": 25,
+   "etage": 0,
+   "travaux": "potager",
+   "valeur": 3,
+   "effet": "Chaque matin, 3 ingrédients d'un monstre déjà vaincu"
   },
   {
    "id": "octave",
    "nom": "Octave",
    "metier": "barman",
-   "idee": "Huit bras. Enfin, tentacules."
+   "idee": "Huit bras. Enfin, tentacules.",
+   "prix": 600,
+   "renom": 50,
+   "etage": 0,
+   "travaux": "",
+   "valeur": 8,
+   "effet": "Un verre à chaque client qui s'impatiente : 8 secondes de plus"
   },
   {
    "id": "fanette",
    "nom": "Fanette",
    "metier": "couturière",
-   "idee": "Teintures, retouches et panoplies."
+   "idee": "Teintures, retouches et panoplies.",
+   "prix": 900,
+   "renom": 60,
+   "etage": 0,
+   "travaux": "teinturerie",
+   "valeur": 2,
+   "effet": "Une panoplie est complète dès 2 pièces"
   },
   {
    "id": "baptiste",
    "nom": "Baptiste",
    "metier": "forgeron",
-   "idee": "Améliore et recycle l'équipement."
+   "idee": "Améliore et recycle l'équipement.",
+   "prix": 650,
+   "renom": 35,
+   "etage": 0,
+   "travaux": "forge",
+   "valeur": 25,
+   "effet": "Améliorer l'équipement coûte 25 % de moins, le vendre rapporte 25 % de plus"
   },
   {
    "id": "plume",
    "nom": "Plume",
    "metier": "compagnon",
-   "idee": "Un griffon miniature qui porte un second sac."
+   "idee": "Un griffon miniature qui porte un second sac.",
+   "prix": 1200,
+   "renom": 0,
+   "etage": 6,
+   "travaux": "",
+   "valeur": 6,
+   "effet": "Vous suit au donjon : 6 sortes de plus dans le sac"
   }
  ],
  "ameliorations": [

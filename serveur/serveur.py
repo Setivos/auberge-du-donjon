@@ -123,6 +123,22 @@ def verifier(nom, d):
                     e.append(f'{n} : « {k} » doit aller de {a:g} à {b:g}.')
     if nom == 'regles.json':
         e += [f'« {k} » doit être un nombre positif.' for k, v in avant.items() if k != '_aide' and not nombre(d.get(k), 0, 1e4)]
+    if nom == 'auberge.json':
+        travaux = {t.get('id') for t in d.get('ameliorations', []) if isinstance(t, dict)}
+        for t in d.get('ameliorations', []):
+            if not nombre(t.get('prix'), 0, 1e6):
+                e.append(f"{t.get('nom')} : prix à revoir.")
+        for m in d.get('employes', []):
+            if 'prix' not in m and 'effet' not in m:      # (un contenu d'avant les employés)
+                continue
+            n = m.get('nom', '?')
+            for k, a, b in (('prix', 0, 1e6), ('renom', 0, 1e5), ('etage', 0, 99), ('valeur', 1, 100)):
+                if not nombre(m.get(k), a, b) or m[k] != int(m[k]):
+                    e.append(f'{n} : « {k} » doit être un entier de {a:g} à {b:g}.')
+            if m.get('travaux') and m['travaux'] not in travaux:
+                e.append(f"{n} : travaux inconnus « {m['travaux']} ».")
+            if not str(m.get('effet') or '').strip():
+                e.append(f"{n} : sans texte d'effet, il n'apparaît pas dans le jeu.")
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
         for r in d.get('recettes', []):

@@ -36,6 +36,9 @@ try:
     for k, v in (('chance', 140), ('objet', 'nexiste-pas'), ('max', 0)):
         s = l[k]; l[k] = v; ok(req('/api/contenu/butin.json', b)[0] == 422, f'une table fausse est refusée ({k} = {v})'); l[k] = s
     t = b['tables'].pop('coffre:or'); ok(req('/api/contenu/butin.json', b)[0] == 422, 'une table qui manque est refusée'); b['tables']['coffre:or'] = t
+    a = json.loads(req('/auberge.json')[1]); g = a['employes'][0]
+    for k, v in (('valeur', 0), ('prix', -5), ('travaux', 'nexiste-pas'), ('effet', '')):
+        s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'un employé faux est refusé ({k} = {v})'); g[k] = s
     ok('butin mie-dure 70' in jouer(), 'la console joue avec le contenu du NAS')
     l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')
     ok(req('/api/contenu/butin.json', b, **{'X-Version': 'vieux'})[0] == 409, "deux onglets ne s'écrasent pas")
