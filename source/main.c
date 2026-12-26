@@ -33,6 +33,7 @@
 #include "journee.h"         /* l'heure, la lumière, la vie des clients */
 #include "nouveautes.h"      /* le banquet, les commandes, le marchand ambulant, les surprises */
 #include "potager.h"         /* le jardin derrière l'auberge */
+#include "classement.h"      /* le défi du jour */
 #include "menus.h"
 #include "partage.h"         /* la partie partagée par le NAS */
 #include "galerie.h"
@@ -57,7 +58,7 @@ static void tutoDessiner(void) {
 static void imageJeu(float dt) {
     if (P.tuto < 6 && ETAT == E_AUBERGE && !MN.on && !Q.on && !BILAN.on) { H.vit = 0; }
     int libre = !MN.on && !Q.on && !BILAN.on && !SV.fini, a = IN.a, menu = IN.menu; DGA.att = DGT.att && !DGA.att; if (TACTILE && libre) { a = DGA.att || IN.a; if (DGT.roule) IN.b = 1; if (DGT.tis && !DGA.tis) IN.y = 1; if (DGT.menu && !DGA.menu) menu = 1; }
-    partageMaj(); if (IN.mx * IN.mx + IN.my * IN.my > 1) { float l = hypotf(IN.mx, IN.my); IN.mx /= l; IN.my /= l; }
+    partageMaj(); defiMaj(ETAT == E_AUBERGE); if (IN.mx * IN.mx + IN.my * IN.my > 1) { float l = hypotf(IN.mx, IN.my); IN.mx /= l; IN.my /= l; }
     if (GAL_PAGE >= 0) { galerieDessiner(); return; }
     if (ETAT == E_TITRE) { H.x = 0; H.z = 1; journeeMaj(dt, 0); aubergeMaj(dt, 0, 0); aubergeDessiner(0); }
     else if (ETAT == E_AUBERGE) {
@@ -73,7 +74,7 @@ static void imageJeu(float dt) {
     if (MN.on) menuDessiner(); if (BILAN.on || SV.fini) bilanDessiner(); else if (Q.on) { int quoi = Q.quoi, sel = Q.sel; int v = IN.a || IN.tap; questionDessiner(); (void)sel; if (v && quoi == QU_REMONTER && !Q.on && Q.sel == 2 && ETAT == E_DESCENTE) { menuOuvrir(PG_EQUIP); } } tutoDessiner(); if (SAISIE.on) saisieDessiner(); messagesDessiner(); fin2D();
 }
 int main(int argc, char **argv) {
-    (void)argc; (void)argv; platInit(); const char *test = getenv("AUBERGE_TEST"); AUTOTEST = test && *test; int partage = AUTOTEST && !strcmp(test, "partage"); { const char *j = getenv("AUBERGE_JOUR"); if (j) JOUR_FORCE = atoi(j); }
+    (void)argc; (void)argv; platInit(); const char *test = getenv("AUBERGE_TEST"); AUTOTEST = test && *test; int partage = AUTOTEST && (!strcmp(test, "partage") || getenv("AUBERGE_GESTE")); { const char *j = getenv("AUBERGE_JOUR"); if (j) JOUR_FORCE = atoi(j); }
     if (AUTOTEST) HASARDS = !strcmp(test, "economie"); if (AUTOTEST && !partage) { srand(42); char p[600]; snprintf(p, sizeof p, "%spartie.json", DATA_DIR); remove(p); } else srand((unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight"); SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0"); SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0"); SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
 #ifdef __ANDROID__
@@ -89,7 +90,7 @@ int main(int argc, char **argv) {
         entreesDebut(); SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e); entreesTenues(); Uint64 m = SDL_GetPerformanceCounter(); float dt = (float)(m - avant) / SDL_GetPerformanceFrequency(); avant = m; if (dt > .05f) dt = .05f; if (AUTOTEST) dt = 1 / 30.f; TEMPS += dt; memset(&STATS, 0, sizeof STATS);
         if (AUTOTEST && autotestMaj(test)) break; SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H); glViewport(0, 0, ECR_L, ECR_H); if (SANS_DESSIN) { glEnable(GL_SCISSOR_TEST); glScissor(0, 0, 1, 1); } imageJeu(dt); if (AUTOTEST) autotestCapture(); if (!SANS_DESSIN) SDL_GL_SwapWindow(WIN); glDisable(GL_SCISSOR_TEST);
     }
-    if (!AUTOTEST && ETAT != E_TITRE) sauvegarder(); partageFinir(); manettesArreter(); SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
+    if (!AUTOTEST && ETAT != E_TITRE) sauvegarder(); partageFinir(); defiFinir(); manettesArreter(); SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
 #ifdef __SWITCH__
     curl_global_cleanup(); socketExit(); romfsExit();
 #endif

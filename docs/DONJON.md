@@ -9,6 +9,10 @@
 | 11–15 | Les Cuisines Englouties | eau électrisée par moments | Le Kraken Marmite |
 | 16–20 | La Forge aux Braises | lave | Le Dragon Fourneau |
 | 21–25 | Le Garde-Manger de Givre | glace | La Reine Sorbet |
+| 26–30 | Le Désert des Épices | sables mouvants | Le Sphinx Loukoum |
+
+**Le défi du jour** : la descente n° 1, si elle part de l'étage 1. On classe par étage atteint, puis monstres vaincus, puis temps (`classement.h`). Un seul résultat par jour et par joueur ; il est noté à chaque étage, donc fermer le jeu ne le perd pas.
+**Un allié** (`allies.h`) : le monstre timide servi à table est d'une espèce déjà vaincue, jamais un gardien. Servie assez souvent, elle devient amie ; invitée depuis le bestiaire, elle se bat pendant le premier étage de chaque descente.
 
 **Salles** : départ, monstres, trésor, marchand, piège, coin cuisine, passage secret (un mur fissuré à frapper), escalier ou gardien.
 **Remonter** par l'escalier garde tout. Tomber ou abandonner perd environ la moitié du sac ; l'or et l'équipement restent.

@@ -57,7 +57,7 @@ try:
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
     noms = [n + '.json' for n in ('auberge', 'biomes', 'monstres', 'objets', 'recettes', 'butin', 'equipement', 'donjon')]; gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant le désert, la décoration et le potager
     for n in noms:
-        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'potager', 'reglages_allies', 'fetes')]
+        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'potager', 'reglages_allies', 'fetes', 'enseignes')]
         for k, v in d.items():
             if isinstance(v, list): d[k] = [x for x in v if not (isinstance(x, dict) and x.get('depuis'))]
             elif k == 'tables': d[k] = {a: b for a, b in v.items() if not b.get('depuis')}
@@ -96,6 +96,12 @@ try:
     ecrire(neuf); ok(etat(jouer('partage', 'salon', AUBERGE_GESTE='voir')) == e, "elles reviennent avec le nouveau contenu")
     jouer('partage', 'salon', AUBERGE_GESTE='or910'); l = json.loads(req('/api/parties', {})[1]); ok(len(l) == 1 and l[0]['po'] == 910 and l[0]['consoles'] == 2 and 'jetons' not in l[0], "l'admin voit la partie, sans ses jetons")
     ok(re.fullmatch(r'\d{6}', json.loads(req('/api/parties/code', {'id': l[0]['id']})[1])['code']), "l'admin peut donner un code"); g = COOKIE; COOKIE = ''; ok(req('/api/parties', {})[0] == 401 and req('/api/parties/code', {'id': l[0]['id']})[0] == 401, "sans connexion, l'admin des parties est fermé"); COOKIE = g
+    # le classement du jour : deux consoles, un seul résultat chacune
+    auj = int(time.strftime('%Y%m%d', time.localtime(time.time() - 5 * 3600))); C = lambda **d: json.loads(req('/api/classement', {'jour': auj, **d})[1]); D = lambda c, g, **e: jouer('classement', c, AUBERGE_GESTE=g, AUBERGE_JOUR=str(auj), **e)
+    ok('rang 1 sur 1, envoyé 1' in D('salon', '7,30,400'), 'le salon envoie son résultat'); ok('rang 2 sur 2, envoyé 1' in D('grenier', '7,29,300'), 'le grenier vient ensuite'); ok('envoyé 0' in D('cave', '9,1,50', AUBERGE_NAS='http://127.0.0.1:9'), 'NAS éteint : le résultat attend'); ok('rang 1 sur 3, envoyé 1' in D('cave', 'voir'), 'et part au lancement suivant')
+    ok('rang 2 sur 3' in D('salon', '20,99,9'), 'un seul résultat par jour : le premier compte'); r = C(action='lire', cle='x' * 24); ok([x['etage'] for x in r['lignes']] == [9, 7, 7] and r['rang'] == 0 and all(set(x) == {'nom', 'etage', 'tues', 'temps', 'moi'} for x in r['lignes']), 'le classement est dans l\'ordre, sans les clés')
+    ok(all('erreur' in C(action='poser', cle='y' * 24, **x) for x in (dict(nom='A', etage=500, tues=1, temps=1), dict(nom='A', etage=2, tues='x', temps=1), dict(nom='', etage=2, tues=1, temps=1), dict(nom='A', etage=2, tues=1, temps=1, jour=20200101), dict(nom='A', etage=2, tues=1, temps=1, jour='../x'))) and 'erreur' in C(action='poser', cle='court', nom='A', etage=2, tues=1, temps=1), 'un résultat impossible est refusé')
+    ok(len(json.loads(req('/api/classements', {})[1])[0]['lignes']) == 3, "l'admin voit le classement"); g = COOKIE; COOKIE = ''; ok(req('/api/classements', {})[0] == 401, "sans connexion, il ne le voit pas"); COOKIE = g
     ok('inconnu' in json.loads(req('/api/partie', {'action': 'prendre', 'jeton': '../admin.x', 'version': 0})[1]), 'un faux jeton ne lit rien')
     for _ in range(12): req('/api/partie', {'action': 'rejoindre', 'code': 'faux'})
     ok('essais' in json.loads(req('/api/partie', {'action': 'rejoindre', 'code': 'faux'})[1])['erreur'], 'les codes ne se devinent pas à la chaîne')

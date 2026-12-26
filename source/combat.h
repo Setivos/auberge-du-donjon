@@ -38,6 +38,7 @@ static void beteMeurt(int i, int coup) {
     if (m->boss && !b.petit) NECL = 0; BET[i] = BET[--NBET];
 }
 static void allieEtage(int premier); static void allieMaj(float dt); static void allieDessiner(void);      /* allies.h */
+static void defiEtage(int premier); static float DEFI_T;      /* classement.h */
 static int ETAGE_1;      /* l'étage où la descente a commencé */
 static void etageEntrer(int e) {
     ETAGE = e; NBET = NTIR = NZON = NECL = NSOL = NPART = NNOM = 0; CHRONO = 0; EXPRESS = 0; memset(COFFRE, 0, sizeof COFFRE);
@@ -45,7 +46,7 @@ static void etageEntrer(int e) {
     DjChoix ch[MAX_MON]; int nc = 0, boss = -1; for (int i = 0; i < NMON; i++) { int ici = e >= MON[i].e0 && e <= MON[i].e1; if (MON[i].boss) { if (ici) boss = i; continue; } if (!ici && !(vent("nid-de-voleurs") && MON[i].cp == CP_VOLEUR)) continue; DjChoix c = {i, MON[i].cp == CP_ESSAIM ? 3 : 1, MON[i].cp == CP_SOIGNEUR || MON[i].cp == CP_INVOCATEUR ? .6f : MON[i].cp == CP_ESSAIM ? .5f : 1}; ch[nc++] = c; }
     donjonGenerer(&D, graineEtage(P.jour, P.id, DESCENTE, e), e, &g, ch, nc, boss); RBUT = djHacher(D.graine ^ P.id ^ (AUTOTEST ? 0 : (unsigned)SDL_GetTicks()));
     for (int i = 0; i < D.nm; i++) { Bete *b = beteAjouter(D.m[i].sorte, D.m[i].x * CASE + 1, D.m[i].y * CASE + 1, D.m[i].variante, 0); if (b && MON[b->t].boss) b->ang = 0; }
-    H.x = D.dx * CASE + 1; H.z = D.dy * CASE + 1; H.ang = 0; H.roule = H.coup = -1; H.flash = H.invul = H.lent = H.mort = 0; H.boucl = st("bouclier"); H.cloche = 1; CAMR.x = PLX = H.x; CAMR.z = PLZ = H.z; etageMaillage(); if (e > P.record) P.record = e; if (DESCENTE == 1 && e > P.recordJour) P.recordJour = e; allieEtage(ETAGE_1 == e);
+    H.x = D.dx * CASE + 1; H.z = D.dy * CASE + 1; H.ang = 0; H.roule = H.coup = -1; H.flash = H.invul = H.lent = H.mort = 0; H.boucl = st("bouclier"); H.cloche = 1; CAMR.x = PLX = H.x; CAMR.z = PLZ = H.z; etageMaillage(); if (e > P.record) P.record = e; if (DESCENTE == 1 && e > P.recordJour) P.recordJour = e; allieEtage(ETAGE_1 == e); defiEtage(ETAGE_1 == e);
     musique(boss >= 0 ? "gardien" : BIO[biomeDe(e)].id);
 }
 static void descendre(int etage) { DESCENTE = ++P.descentes; TUES = BUTIN_N = OR_GAGNE = 0; memset(P.sac, 0, sizeof P.sac); statsCalculer(); P.tisanes += (int)st("tisanes"); memset(&H, 0, sizeof H); ETAGE_1 = etage; etageEntrer(etage); }
@@ -195,7 +196,7 @@ static void descenteMaj(float dt, int attaque) {
         if (fin) { etincelles(t->x, t->y, t->z, t->c, 4, 1.5f); TIR[i] = TIR[--NTIR]; } else i++; }
     for (int i = 0; i < NZON;) { Zone *z = &ZON[i]; z->t -= dtm; z->tic -= dtm; if (z->tic <= 0) { z->tic = .4f; if (z->ami) { for (int k = NBET - 1; k >= 0; k--) if (hypotf(BET[k].x - z->x, BET[k].z - z->z) < z->r + BET[k].r) { BET[k].pv -= z->deg; BET[k].brule = 1; BET[k].brulD = S.atq * .1f; if (BET[k].pv <= 0) beteMeurt(k, CO_FEU); } } else if (hypotf(H.x - z->x, H.z - z->z) < z->r && H.roule < 0) { if (z->genre) H.lent = .6f; else toucherHeros(z->deg, z->el, NULL); } } if (z->t <= 0) ZON[i] = ZON[--NZON]; else i++; }
     for (int i = 0; i < NSOL;) { Sol *s = &SOL[i]; s->t += dt; s->vy -= 12 * dt; s->y += s->vy * dt; if (s->y < .25f) { s->y = .25f; s->vy = 0; } float d = hypotf(s->x - H.x, s->z - H.z), po = st("aimant") > 0 ? 9 : 1.7f; if (s->t > .5f && d < po && H.mort <= 0) { float k = fminf(1, dt * 9); s->x += (H.x - s->x) * k; s->z += (H.z - s->z) * k; } if (s->t > .5f && d < .7f && H.mort <= 0) { if (ramasser(s)) { SOL[i] = SOL[--NSOL]; continue; } static float dit; if (TEMPS - dit > 3) { dit = TEMPS; message(0xffa0a0, "Le sac est plein ! (%d sortes)", S.sac); } } i++; }
-    allieMaj(dtm); eclatsMaj(dtm); if (employe("plume")) { float dx = H.x - PLX, dz = H.z - PLZ, l = hypotf(dx, dz); if (l > 12) { PLX = H.x; PLZ = H.z; } else if (l > 1.3f) { float k = (l - 1.3f) / l * (1 - expf(-dt * 5)); PLX += dx * k; PLZ += dz * k; PLA = angleVers(PLA, atan2f(dx, dz), 1 - expf(-dt * 8)); } }
+    DEFI_T += dtm; allieMaj(dtm); eclatsMaj(dtm); if (employe("plume")) { float dx = H.x - PLX, dz = H.z - PLZ, l = hypotf(dx, dz); if (l > 12) { PLX = H.x; PLZ = H.z; } else if (l > 1.3f) { float k = (l - 1.3f) / l * (1 - expf(-dt * 5)); PLX += dx * k; PLZ += dz * k; PLA = angleVers(PLA, atan2f(dx, dz), 1 - expf(-dt * 8)); } }
     particulesMaj(dt); cameraSuivre(dt);
 }
 static Mesh M_COFFRE[4], M_OUVERT, M_TONNEAU, M_MARMITE, M_MARCHAND, M_FISSURE, M_SAC;

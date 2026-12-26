@@ -25,4 +25,16 @@ Pour en changer un : mettre un autre fichier du même nom dans `contenu/` sur le
 
 **Les demandes** : un client a `quete` : `sorte` (objet ou monstre), `cible`, `nombre`, `recette` (celle qu'il donne) et `phrase` (100 lettres). Une recette avec `secrete` ne s'apprend que là ; elle doit donc être promise par un client.
 
+**Le décor** (`auberge.json`, `decor`) : quinze modèles au départ, chacun d'une `sorte` (tables, tapis ou murs), avec un `prix`, ce qu'il demande et un `effet` (patience, pourboire, affluence, nuit, repas) de `valeur` %.
+
+**Le potager** (`auberge.json`, `potager`) : le nombre de carrés, l'arrosage et les `cultures` (ce qu'on sème, ce qu'on récolte, en combien d'heures de l'auberge). Le temps y avance avec l'horloge, et d'une journée quand le donjon change.
+
+**Les fêtes** (`auberge.json`, `fetes`, huit au plus) : `du` et `au` (mois-jour, l'année peut être franchie), `decor` (sapin, citrouille, lampions), trois `couleurs`, `affluence` (% de clients en plus), `invites` (% des clients qui sont des invités), `prime` (% payés en plus), trois `phrases` (ravi, servi, déçu). Une recette avec `fete` n'est à la carte que pendant cette fête.
+
+**Les alliés** (`auberge.json`, `reglages_allies`) : `repas` pour devenir ami (0 : jamais), `force` (% de l'attaque du héros), `cadence` (centièmes de seconde entre deux coups).
+
+**Les enseignes** (`auberge.json`, `enseignes`) : `debuts` et `fins`, les mots dont le jeu compose le nom de chaque auberge au classement.
+
+**Ajouter au contenu d'un NAS plus ancien** : un élément marqué `"depuis": 1` est ajouté par le jeu quand la `version` du fichier du NAS est plus basse ; une clé absente d'`auberge.json` est prise dans le jeu.
+
 **Les événements** (`auberge.json`, `reglages_evenements`) : `banquet_tous_les` (services entre deux banquets, 0 : jamais), `banquet_delai` (services pour tout réunir), `banquet_renom` (demandé), `banquet_gain` (renom gagné, un tiers perdu si c'est manqué) ; `marchand_chance` (%), `marchand_recette` (prix d'une recette, en fois le prix du plat) ; `critique_chance` (% par service), `critique_gain` (renom au plus, en plus ou en moins) ; `surprise_chance` (% par service : bagarre, souris ou orage).

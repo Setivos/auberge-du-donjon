@@ -54,7 +54,18 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Surprises** pendant un service sur trois : bagarre (trois appuis pour la calmer), souris (lui courir dessus, sinon elle emporte un ingrédient), orage (la salle se remplit).
 - Tout se règle dans l'admin (Auberge, Recettes) ; le jeu complète un NAS d'avant ce lot. Mesuré sur 12 parties de trois soirées : 858 or par service contre 867, 10,6 achats contre 10,4. Le banquet n'arrive qu'après : son gain n'est pas mesuré sur une longue partie. Test `nouveautes`.
 
+## Fait (lot 9)
+- **Le potager** : une porte à gauche de la salle mène au jardin. Semer, arroser, cueillir dix cultures, qui poussent avec l'horloge de l'auberge.
+- **L'auberge à décorer** : page « Décor », quinze modèles de tables, tapis et murs, chacun avec son effet. Le marchand ambulant en vend un parfois.
+- **Le Désert des Épices** : étages 26 à 30, sept monstres, un gardien, 24 objets, six plats, trois teintes, une musique, des sables mouvants.
+- **Les monstres alliés** : le monstre timide servi trois fois devient un ami ; on l'invite depuis le bestiaire et il se bat pendant le premier étage.
+- **Les fêtes** : Noël (15 décembre au 5 janvier), Halloween (20 octobre au 2 novembre), l'été (21 juin au 31 août). Un décor, un plat, des invités qui paient mieux, le jardin sous la neige à Noël.
+- **Le défi du jour** : page « Défi », le classement de la première descente entre les consoles reliées au même NAS. Il faut mettre à jour `serveur.py` et `admin.html` sur le NAS.
+- Tout se règle dans l'admin ; un NAS d'avant ce lot est complété par le jeu. Tests `decor`, `potager`, `epices`, `allies`, `fetes`, `classement`.
+
 ## Pas encore fait
+- Le classement n'a été essayé qu'entre des copies du jeu sur PC.
+- **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
 - **Équilibre** réglé par des robots seulement : ils esquivent un coup sur deux et ne choisissent pas leurs plats. À revoir avec de vrais joueurs.
@@ -63,12 +74,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Musiques et bruitages** vérifiés à la mesure (niveaux, notes, bouclage), pas encore écoutés par quelqu'un.
 
 ## Idées pour la suite
-1. **Classement du jour** entre joueurs de la maison (même donjon : qui descend le plus bas, le plus vite ?).
-2. **Servir les monstres** : un monstre servi trois fois devient un allié pour un étage.
-3. **À deux** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
-4. Potager vivant, meubles à choisir pour les chambres, fêtes de saison.
+1. **À deux** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
+2. Meubles à choisir pour les chambres.
 
 ## Décisions
+- Au classement, on se présente par une enseigne composée par le jeu : rien à taper, aucun nom réel.
+- Le défi ne compte qu'une descente par jour, depuis l'étage 1 : le monte-plats fausserait la comparaison.
 - Hors du monde d'Animone ; seul le moteur en vient.
 - Chaque push sur `main` dont les tests et les compilations réussissent crée une Release v0.1.<n>.
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.

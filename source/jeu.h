@@ -18,6 +18,7 @@ static struct {
     int colJour, colVu, colRec;                                       /* le marchand ambulant : sa visite (P.services), ce qu'il a déjà vendu (un bit par ligne), la recette vendue */
     unsigned char decor[MAX_DEC]; int decorMis[DE_N];                 /* le décor acheté ; celui qui est posé, par sorte (−1 : celui d'origine) */
     int ami[MAX_MON], amiInvite, amiN;      /* les monstres apprivoisés : repas servis à chaque espèce ; celui qui vient au donjon (−1 : personne) */
+    char enseigne[48], defiCle[32]; int defiJour, defiEtage, defiTues, defiTemps, defiEnvoye;      /* le défi du jour (classement.h) */
     int potObj[MAX_POT], potPousse[MAX_POT], potEau[MAX_POT], recoltes;      /* le potager : ce qui pousse (numéro + 1, 0 : rien), en centièmes de minute, arrosé */
     unsigned id; int tuto, heure;                                     /* heure : celle de l'auberge, en minutes (0 à 1439) */
 } P;
@@ -31,7 +32,8 @@ static int VENTS[4], NVENTS;
 static int FETE = -1;
 static int feteDe(int jour) { int d = jour % 10000; for (int i = 0; i < NFET; i++) if (FET[i].d0 <= FET[i].d1 ? d >= FET[i].d0 && d <= FET[i].d1 : d >= FET[i].d0 || d <= FET[i].d1) return i; return -1; }
 static int platDeFete(int r) { return FETE >= 0 && *REC[r].fete && !strcmp(REC[r].fete, FET[FETE].id); }
-static void fetesDuJour(int jour) { FETE = feteDe(jour); for (int r = 0; r < NREC; r++) if (*REC[r].fete) { int la = platDeFete(r); if (la && !P.recette[r]) P.carte[r] = 1; P.recette[r] = la; if (!la) P.carte[r] = 0; } }
+static void platMirabelle(int prem);      /* menus.h */
+static void fetesDuJour(int jour) { FETE = feteDe(jour); for (int r = 0; r < NREC; r++) if (*REC[r].fete) { int la = platDeFete(r); if (la && !P.recette[r]) P.carte[r] = 1; P.recette[r] = la; if (!la) { P.carte[r] = 0; if (P.habitue == r) P.habitue = -1; if (P.platMira == r) { P.platMira = -1; platMirabelle(1); } } } }      /* la fête finie, Mirabelle et l'habitué changent de plat sans se vexer */
 static void ventsDuJour(int jour) { unsigned r = djHacher((unsigned)jour * 31u + 5u); NVENTS = 0; while (NVENTS < RG.ventsN && NVENTS < 4 && NVENTS < NVEN) { int v = djEntre(&r, 0, NVEN - 1), deja = 0; for (int i = 0; i < NVENTS; i++) deja |= VENTS[i] == v; if (!deja) VENTS[NVENTS++] = v; } fetesDuJour(jour); }
 static int vent(const char *id) { for (int i = 0; i < NVENTS; i++) if (!strcmp(VEN[VENTS[i]].id, id)) return 1; return 0; }
 static int travaux(const char *id) { for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, id)) return P.travaux[i]; return 0; }
@@ -127,6 +129,7 @@ static void sauvegarder(void) {
     a = cJSON_AddArrayToObject(j, "decor"); for (int i = 0; i < NDEC; i++) if (P.decor[i]) cJSON_AddItemToArray(a, cJSON_CreateString(DEC[i].id));
     a = cJSON_AddObjectToObject(j, "decorMis"); for (int s = 0; s < DE_N; s++) { const char *q = P.decorMis[s] >= 0 ? DEC[P.decorMis[s]].id : jstr(cJSON_GetObjectItem(AUTRES, "decorMis"), DE_ID[s], ""); if (*q) cJSON_AddStringToObject(a, DE_ID[s], q); }      /* (un modèle que cette console ne connaît pas reste posé chez l'autre) */
     a = cJSON_AddObjectToObject(j, "amis"); for (int i = 0; i < NMON; i++) if (P.ami[i]) cJSON_AddNumberToObject(a, MON[i].id, P.ami[i]); { cJSON *k; cJSON_ArrayForEach(k, cJSON_GetObjectItem(AUTRES, "amis")) if (monstreDe(k->string) < 0) cJSON_AddItemToObject(a, k->string, cJSON_Duplicate(k, 1)); } cJSON_AddStringToObject(j, "amiInvite", P.amiInvite >= 0 ? MON[P.amiInvite].id : ""); cJSON_AddNumberToObject(j, "amiN", P.amiN);
+    if (P.enseigne[0]) cJSON_AddStringToObject(j, "enseigne", P.enseigne); if (P.defiCle[0]) { cJSON_AddStringToObject(j, "defiCle", P.defiCle); a = cJSON_AddObjectToObject(j, "defi"); cJSON_AddNumberToObject(a, "jour", P.defiJour); cJSON_AddNumberToObject(a, "etage", P.defiEtage); cJSON_AddNumberToObject(a, "tues", P.defiTues); cJSON_AddNumberToObject(a, "temps", P.defiTemps); cJSON_AddNumberToObject(a, "envoye", P.defiEnvoye); }
     a = cJSON_AddArrayToObject(j, "potager"); for (int i = 0; i < MAX_POT; i++) { const cJSON *av = cJSON_GetArrayItem(cJSON_GetObjectItem(AUTRES, "potager"), i); const char *q = jstr(av, "objet", ""); if (P.potObj[i] <= 0 && *q && objetDe(q) < 0) { cJSON_AddItemToArray(a, cJSON_Duplicate(av, 1)); continue; }      /* (une plante d'un contenu plus récent) */
         cJSON *k = cJSON_CreateObject(); if (P.potObj[i] > 0) { cJSON_AddStringToObject(k, "objet", OBJ[P.potObj[i] - 1].id); cJSON_AddNumberToObject(k, "pousse", P.potPousse[i]); cJSON_AddNumberToObject(k, "eau", P.potEau[i]); } cJSON_AddItemToArray(a, k); }
     cJSON_AddNumberToObject(j, "recoltes", P.recoltes);
@@ -157,6 +160,7 @@ static int partieCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "travaux")) for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, o->valuestring)) P.travaux[i] = 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) for (int i = 0; i < NDEC; i++) if (!strcmp(DEC[i].id, o->valuestring ? o->valuestring : "")) P.decor[i] = 1;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "amis")) { int i = monstreDe(o->string); if (i >= 0 && o->valueint > 0) P.ami[i] = o->valueint; } P.amiInvite = monstreDe(jstr(j, "amiInvite", "")); P.amiN = (int)jnum(j, "amiN", 0);
+    COPIE(P.enseigne, jstr(j, "enseigne", "")); COPIE(P.defiCle, jstr(j, "defiCle", "")); a = cJSON_GetObjectItem(j, "defi"); P.defiJour = (int)jnum(a, "jour", 0); P.defiEtage = (int)jnum(a, "etage", 0); P.defiTues = (int)jnum(a, "tues", 0); P.defiTemps = (int)jnum(a, "temps", 0); P.defiEnvoye = (int)jnum(a, "envoye", 0);
     P.recoltes = (int)jnum(j, "recoltes", 0); for (int i = 0; i < MAX_POT; i++) { const cJSON *k = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "potager"), i); P.potObj[i] = objetDe(jstr(k, "objet", "")) + 1; if (P.potObj[i]) { P.potPousse[i] = (int)jnum(k, "pousse", 0); if (P.potPousse[i] < 0) P.potPousse[i] = 0; P.potEau[i] = jnum(k, "eau", 0) > 0; } }
     for (int s = 0; s < DE_N; s++) { const char *q = jstr(cJSON_GetObjectItem(j, "decorMis"), DE_ID[s], "?"); P.decorMis[s] = -1; for (int i = 0; i < NDEC; i++) if (DEC[i].sorte == s && !strcmp(DEC[i].id, q)) P.decorMis[s] = i; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, o->valuestring)) P.equipe[i] = 1;

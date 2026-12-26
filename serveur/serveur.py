@@ -20,6 +20,7 @@ VERROU, SESSIONS, ESSAIS = threading.Lock(), {}, []
 EMPREINTES = {}
 CODES, ESSAIS_CODE = {}, []      # les codes pour rejoindre une partie : code -> (partie, fin)
 PARTIES_MAX, PARTIE_MAX = 60, 400_000
+CLASSEMENT_MAX = 100      # résultats gardés par jour
 TYPES = {'.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8', '.ttf': 'font/ttf', '.png': 'image/png', '.ogg': 'audio/ogg'}
 COUPS = {'tranchant', 'contondant', 'perforant', 'feu', 'glace', 'foudre', 'eau', 'ombre', 'nature', 'neutre'}
 
@@ -190,6 +191,9 @@ def verifier_fetes(d):
 def verifier_potager(d, ids):
     """Le jardin derrière l'auberge (absent d'un contenu d'avant lui)."""
     e, p = [], d.get('potager')
+    n = d.get('enseignes')
+    if n is not None and not (isinstance(n, dict) and all(isinstance(n.get(k), list) and 0 < len(n[k]) <= m and all(isinstance(x, str) and 0 < len(x.encode()) < 24 for x in n[k]) for k, m in (('debuts', 24), ('fins', 32)))):
+        e.append('Enseignes : 1 à 24 débuts et 1 à 32 fins, de 23 caractères au plus.')
     a = d.get('reglages_allies')
     if a is not None and not (isinstance(a, dict) and nombre(a.get('repas'), 0, 50) and nombre(a.get('force'), 1, 500) and nombre(a.get('cadence'), 20, 1000)):
         e.append('Monstres alliés : repas de 0 à 50, force de 1 à 500 %, cadence de 20 à 1000 centièmes.')
@@ -427,6 +431,55 @@ def partie_api(d):
     return {'erreur': 'Demande inconnue.'}
 
 
+def classement_fichier(jour):
+    return os.path.join(DONNEES, 'classements', f'{jour}.json')
+
+
+def classement_trie(jour):
+    """[(clé, résultat)], le meilleur d'abord : étage, puis monstres, puis temps ; à égalité, le premier arrivé."""
+    return sorted((lire(classement_fichier(jour)) or {}).items(), key=lambda x: (-x[1]['etage'], -x[1]['tues'], x[1]['temps'], x[1]['quand']))
+
+
+def classement_api(d):
+    """Le défi du jour. Toujours 200, comme partie_api ; « refus » : inutile de renvoyer ce résultat."""
+    jour, cle = d.get('jour'), d.get('cle')
+    if type(jour) is not int or not isinstance(cle, str) or not re.fullmatch(r'[0-9a-zA-Z]{16,40}', cle):
+        return {'erreur': 'Demande illisible.', 'refus': True}
+    try:
+        t = time.mktime(time.strptime(str(jour), '%Y%m%d'))
+    except (ValueError, OverflowError):
+        return {'erreur': 'Ce jour n\'existe pas.', 'refus': True}
+    if abs(time.time() - t) > 4 * 86400:
+        return {'erreur': 'Ce défi est terminé : vérifiez la date de la console.', 'refus': True}
+    moi = empreinte(cle)
+    if d.get('action') == 'poser':
+        nom = ' '.join(''.join(c for c in str(d.get('nom', '')) if c.isprintable()).split())
+        if not 0 < len(nom.encode()) < 48 or any(type(d.get(k)) is not int or not a <= d[k] <= b for k, a, b in (('etage', 1, 99), ('tues', 0, 5000), ('temps', 0, 86400))):
+            return {'erreur': 'Ce résultat est illisible.', 'refus': True}
+        c = lire(classement_fichier(jour)) or {}
+        if moi not in c and len(c) >= CLASSEMENT_MAX:
+            return {'erreur': 'Le classement du jour est complet.', 'refus': True}
+        c[moi] = {**c[moi], 'nom': nom} if moi in c else {'nom': nom, 'etage': d['etage'], 'tues': d['tues'], 'temps': d['temps'], 'quand': int(time.time())}
+        dos = os.path.join(DONNEES, 'classements')
+        os.makedirs(dos, exist_ok=True)
+        ecrire(classement_fichier(jour), json.dumps(c, ensure_ascii=False))
+        for x in sorted(x for x in os.listdir(dos) if re.fullmatch(r'\d{8}\.json', x))[:-30]:
+            os.remove(os.path.join(dos, x))
+    elif d.get('action') != 'lire':
+        return {'erreur': 'Demande inconnue.', 'refus': True}
+    l = classement_trie(jour)
+    hier = classement_trie(time.strftime('%Y%m%d', time.localtime(t - 43200)))
+    return {'ok': True, 'jour': jour, 'total': len(l), 'rang': next((i + 1 for i, x in enumerate(l) if x[0] == moi), 0),
+            'lignes': [{**{k: r[k] for k in ('nom', 'etage', 'tues', 'temps')}, 'moi': c == moi} for c, r in l[:10]],
+            **({'hier': {'nom': hier[0][1]['nom'], 'etage': hier[0][1]['etage']}} if hier else {})}
+
+
+def classements_liste():
+    dos = os.path.join(DONNEES, 'classements')
+    j = sorted((x[:-5] for x in (os.listdir(dos) if os.path.isdir(dos) else []) if re.fullmatch(r'\d{8}\.json', x)), reverse=True)[:7]
+    return [{'jour': x, 'lignes': [{k: r[k] for k in ('nom', 'etage', 'tues', 'temps')} for _, r in classement_trie(x)]} for x in j]
+
+
 def parties_liste():
     dos, l = os.path.join(DONNEES, 'parties'), []
     for x in os.listdir(dos) if os.path.isdir(dos) else []:
@@ -503,8 +556,13 @@ class Page(BaseHTTPRequestHandler):
         if p == '/api/partie':
             with VERROU:
                 return self.rendre(200, partie_api(d if isinstance(d, dict) else {}))
+        if p == '/api/classement':
+            with VERROU:
+                return self.rendre(200, classement_api(d if isinstance(d, dict) else {}))
         if not self.connecte():
             return self.rendre(401, {'erreur': 'Il faut se connecter.'})
+        if p == '/api/classements':
+            return self.rendre(200, classements_liste())
         if p == '/api/parties':
             return self.rendre(200, parties_liste())
         if p == '/api/parties/code':

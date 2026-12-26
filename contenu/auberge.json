@@ -1264,5 +1264,39 @@
     "Il faisait plus frais dehors."
    ]
   }
- ]
+ ],
+ "enseignes": {
+  "debuts": [
+   "Le Chaudron",
+   "Le Dragon",
+   "Le Sanglier",
+   "Le Fromage",
+   "Le Tonneau",
+   "Le Corbeau",
+   "Le Champignon",
+   "Le Troll",
+   "Le Hibou",
+   "Le Jambon",
+   "Le Navet",
+   "Le Griffon"
+  ],
+  "fins": [
+   "qui chante",
+   "qui ronfle",
+   "doré",
+   "joyeux",
+   "affamé",
+   "bien cuit",
+   "de minuit",
+   "à trois pattes",
+   "du roi",
+   "enchanté",
+   "moustachu",
+   "qui louche",
+   "fumant",
+   "sans fond",
+   "rouge",
+   "du bout du monde"
+  ]
+ }
 }

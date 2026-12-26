@@ -12,6 +12,9 @@ Première console : écran titre → « Partie partagée » → partager ; un co
 Les parties sont dans `donnees/parties/` (60 au plus) ; une copie par jour est gardée sept jours dans `donnees/parties/avant/`. Le NAS ne garde que l'empreinte des jetons des consoles.
 Il faut le `serveur.py` et l'`admin.html` de cette version : remplacer les deux fichiers sur le NAS, sans toucher à `contenu/` ni à `donnees/`, puis relancer le projet.
 
+## Le classement du jour
+Rien à régler : chaque console envoie le résultat de sa première descente, sans inscription. L'admin → « Parties » montre les sept derniers jours. Les résultats sont dans `donnees/classements/` (100 par jour, 30 jours). Un joueur n'y est qu'un nom d'enseigne et l'empreinte d'une clé tirée au hasard. Il faut le `serveur.py` et l'`admin.html` de cette version ; avec les anciens, le jeu garde le résultat et dit que le classement ne répond pas.
+
 Depuis Internet, passer par un reverse proxy en https.
 
 **Clé Android** : sans le secret `CLE_ANDROID` (un keystore en base64, alias `androiddebugkey`, mots de passe `android`), chaque APK a une clé d'essai différente : il faut désinstaller l'ancienne version, et la partie s'efface. Le secret est défini depuis le 26/12/2026 ; l'original est gardé par Steve, hors du dépôt. Ne pas le remplacer : les mises à jour ne s'installeraient plus.

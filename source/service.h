@@ -47,7 +47,7 @@ static int clientType(const int *l, int n) {
 static int platPeser(int type, const int *l, int n) { int w[MAX_REC], som = 0; for (int i = 0; i < n; i++) som += w[i] = 10 + (clientAime(type, l[i]) || (type == 0 && NCLI && (CLI[0].gouts & REC[l[i]].gouts)) ? RS.envie : 0) + (SV.moment >= 0 && (MOM[SV.moment].gouts & REC[l[i]].gouts) ? RS.envieMoment : 0); int r = rand() % som, i = 0; while (r >= w[i]) r -= w[i++]; return l[i]; }
 static int platChoisir(int type, const int *l0, int n0) {
     int l[MAX_REC], n = 0; for (int i = 0; i < n0; i++) if (type >= NCLI || !CLI[type].exigeant || clientAime(type, l0[i])) l[n++] = l0[i]; if (!n) return l0[rand() % n0];
-    if (type == 0) { if (P.habitue < 0) P.habitue = platPeser(0, l, n); if (carteStock(P.habitue)) return P.habitue; }
+    if (type == 0) { if (P.habitue < 0) { int s[MAX_REC], m = 0; for (int i = 0; i < n; i++) if (!platDeFete(l[i])) s[m++] = l[i]; if (!m) return l[0]; P.habitue = platPeser(0, s, m); } if (carteStock(P.habitue)) return P.habitue; }
     if (type == 11) { int b = l[0]; for (int i = 0; i < n; i++) if (REC[l[i]].prix > REC[b].prix) b = l[i]; return b; }
     int m = employe("mirabelle"); for (int i = 0; m && !P.boude && i < n; i++) if (l[i] == P.platMira && rand() % 100 < m) return P.platMira;
     for (int i = 0; i < n; i++) if (l[i] == SV.jour && rand() % 100 < RS.jour) return SV.jour; return platPeser(type, l, n);
