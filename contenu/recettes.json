@@ -9,7 +9,7 @@
     "fromage-fondant": 1
    },
    "etoiles": 1,
-   "prix": 29,
+   "prix": 41,
    "bonus": {
     "effet": "pv%",
     "valeur": 5
@@ -23,7 +23,7 @@
     "legumes": 1
    },
    "etoiles": 1,
-   "prix": 43,
+   "prix": 60,
    "bonus": {
     "effet": "resist-ombre%",
     "valeur": 15
@@ -38,7 +38,7 @@
     "lait": 1
    },
    "etoiles": 1,
-   "prix": 39,
+   "prix": 55,
    "bonus": {
     "effet": "pv%",
     "valeur": 8
@@ -52,7 +52,7 @@
     "legumes": 1
    },
    "etoiles": 2,
-   "prix": 41,
+   "prix": 57,
    "bonus": {
     "effet": "def%",
     "valeur": 8
@@ -66,7 +66,7 @@
     "beurre": 1
    },
    "etoiles": 2,
-   "prix": 80,
+   "prix": 112,
    "bonus": {
     "effet": "vitesse%",
     "valeur": 5
@@ -80,7 +80,7 @@
     "herbes": 1
    },
    "etoiles": 1,
-   "prix": 23,
+   "prix": 32,
    "bonus": {
     "effet": "resist-glace%",
     "valeur": 12
@@ -95,7 +95,7 @@
     "herbes": 1
    },
    "etoiles": 2,
-   "prix": 82,
+   "prix": 115,
    "bonus": {
     "effet": "atq%",
     "valeur": 6
@@ -109,7 +109,7 @@
     "herbes": 1
    },
    "etoiles": 3,
-   "prix": 85,
+   "prix": 119,
    "bonus": {
     "effet": "def%",
     "valeur": 12
@@ -124,7 +124,7 @@
     "morille": 1
    },
    "etoiles": 3,
-   "prix": 123,
+   "prix": 172,
    "bonus": {
     "effet": "pv%",
     "valeur": 12
@@ -139,7 +139,7 @@
     "lait": 1
    },
    "etoiles": 3,
-   "prix": 179,
+   "prix": 251,
    "bonus": {
     "effet": "atq%",
     "valeur": 10
@@ -154,7 +154,7 @@
     "beurre": 1
    },
    "etoiles": 4,
-   "prix": 345,
+   "prix": 483,
    "bonus": {
     "effet": "critique%",
     "valeur": 8
@@ -168,7 +168,7 @@
     "legumes": 1
    },
    "etoiles": 3,
-   "prix": 132,
+   "prix": 185,
    "bonus": {
     "effet": "critique%",
     "valeur": 6
@@ -183,7 +183,7 @@
     "herbes": 1
    },
    "etoiles": 3,
-   "prix": 80,
+   "prix": 112,
    "bonus": {
     "effet": "pv%",
     "valeur": 14
@@ -197,7 +197,7 @@
     "legumes": 2
    },
    "etoiles": 3,
-   "prix": 139,
+   "prix": 195,
    "bonus": {
     "effet": "vitesse%",
     "valeur": 8
@@ -212,7 +212,7 @@
     "herbes": 1
    },
    "etoiles": 4,
-   "prix": 146,
+   "prix": 204,
    "bonus": {
     "effet": "def%",
     "valeur": 16
@@ -226,7 +226,7 @@
     "cidre-des-caves": 1
    },
    "etoiles": 4,
-   "prix": 135,
+   "prix": 189,
    "bonus": {
     "effet": "degats-foudre",
     "valeur": 12
@@ -241,7 +241,7 @@
     "legumes": 1
    },
    "etoiles": 4,
-   "prix": 198,
+   "prix": 277,
    "bonus": {
     "effet": "degats-feu",
     "valeur": 14
@@ -255,7 +255,7 @@
     "beurre": 1
    },
    "etoiles": 4,
-   "prix": 176,
+   "prix": 246,
    "bonus": {
     "effet": "resist-feu%",
     "valeur": 25
@@ -270,7 +270,7 @@
     "beurre": 1
    },
    "etoiles": 5,
-   "prix": 194,
+   "prix": 272,
    "bonus": {
     "effet": "renaissance",
     "valeur": 1
@@ -284,7 +284,7 @@
     "lait": 1
    },
    "etoiles": 3,
-   "prix": 173,
+   "prix": 242,
    "bonus": {
     "effet": "vol-vie%",
     "valeur": 2
@@ -298,7 +298,7 @@
     "lait": 1
    },
    "etoiles": 3,
-   "prix": 159,
+   "prix": 223,
    "bonus": {
     "effet": "vitesse%",
     "valeur": 7
@@ -313,7 +313,7 @@
     "lait": 1
    },
    "etoiles": 5,
-   "prix": 438,
+   "prix": 613,
    "bonus": {
     "effet": "resist-feu%",
     "valeur": 30
@@ -328,7 +328,7 @@
     "oeuf": 1
    },
    "etoiles": 5,
-   "prix": 226,
+   "prix": 316,
    "bonus": {
     "effet": "pv%",
     "valeur": 20
@@ -343,7 +343,7 @@
     "farine": 1
    },
    "etoiles": 4,
-   "prix": 225,
+   "prix": 315,
    "bonus": {
     "effet": "chance-butin%",
     "valeur": 8
@@ -357,7 +357,7 @@
     "mie-dure": 1
    },
    "etoiles": 4,
-   "prix": 214,
+   "prix": 300,
    "bonus": {
     "effet": "epines%",
     "valeur": 15
@@ -371,7 +371,7 @@
     "fromage-fondant": 2
    },
    "etoiles": 4,
-   "prix": 185,
+   "prix": 259,
    "bonus": {
     "effet": "def%",
     "valeur": 18
@@ -385,7 +385,7 @@
     "truffe-noire": 1
    },
    "etoiles": 5,
-   "prix": 590,
+   "prix": 826,
    "bonus": {
     "effet": "atq%",
     "valeur": 16
@@ -399,7 +399,7 @@
     "herbes": 1
    },
    "etoiles": 5,
-   "prix": 390,
+   "prix": 546,
    "bonus": {
     "effet": "critique%",
     "valeur": 12
@@ -414,7 +414,7 @@
     "beurre": 1
    },
    "etoiles": 6,
-   "prix": 573,
+   "prix": 802,
    "bonus": {
     "effet": "degats-feu",
     "valeur": 30
@@ -430,7 +430,7 @@
     "vanille-royale": 1
    },
    "etoiles": 6,
-   "prix": 1284,
+   "prix": 1798,
    "bonus": {
     "effet": "tout%",
     "valeur": 8

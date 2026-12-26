@@ -157,98 +157,241 @@
    "travaux": "",
    "valeur": 6,
    "effet": "Vous suit au donjon : 6 sortes de plus dans le sac"
+  },
+  {
+   "id": "colette",
+   "nom": "Colette",
+   "metier": "femme de chambre",
+   "idee": "Parle aux oreillers. Ils lui répondent, dit-elle.",
+   "prix": 900,
+   "renom": 30,
+   "etage": 0,
+   "travaux": "chambres-1",
+   "valeur": 3,
+   "effet": "Refait 3 chambres après chaque nuit"
+  },
+  {
+   "id": "balthazar",
+   "nom": "Balthazar",
+   "metier": "valet de nuit",
+   "idee": "Un vampire très soigneux. Il balaie avant l'aube.",
+   "prix": 2200,
+   "renom": 90,
+   "etage": 0,
+   "travaux": "chambres-1",
+   "valeur": 5,
+   "effet": "Refait 5 chambres après chaque nuit"
   }
  ],
  "ameliorations": [
   {
    "id": "tables-1",
    "nom": "Quatre tables de plus",
-   "prix": 150,
+   "prix": 200,
    "effet": "Quatre tables de plus"
   },
   {
    "id": "fourneau-1",
    "nom": "Deuxième fourneau",
-   "prix": 220,
+   "prix": 300,
    "effet": "Deux plats cuisent en même temps"
   },
   {
    "id": "cellier",
    "nom": "Le cellier",
-   "prix": 300,
+   "prix": 400,
    "effet": "Les tisanes sont offertes chaque matin"
   },
   {
    "id": "potager",
    "nom": "Le potager",
-   "prix": 350,
+   "prix": 500,
    "effet": "5 légumes et 3 herbes chaque matin"
   },
   {
    "id": "forge",
    "nom": "L'atelier de Baptiste",
-   "prix": 500,
+   "prix": 700,
    "effet": "Améliorer l'équipement, jusqu'à +10"
   },
   {
    "id": "teinturerie",
    "nom": "La teinturerie",
-   "prix": 450,
+   "prix": 600,
    "effet": "Teindre les trois zones de chaque pièce"
   },
   {
    "id": "chambres-1",
-   "nom": "Trois chambres",
-   "prix": 800,
-   "effet": "Des clients dorment ici : de l'or chaque matin"
+   "nom": "L'étage",
+   "prix": 1100,
+   "effet": "Trois chambres : des clients y dorment et paient leur nuit"
   },
   {
    "id": "scene",
    "nom": "La petite scène",
-   "prix": 900,
+   "prix": 1300,
    "effet": "Les clients patientent 15 % de plus"
   },
   {
    "id": "fourneau-2",
    "nom": "Le grand piano",
-   "prix": 1400,
+   "prix": 2000,
    "effet": "Deux fourneaux de plus"
   },
   {
    "id": "trophees",
    "nom": "La salle des trophées",
-   "prix": 1200,
+   "prix": 1700,
    "effet": "+1 % de dégâts par monstre battu 10 fois"
   },
   {
    "id": "terrasse",
    "nom": "La grande salle",
-   "prix": 1800,
+   "prix": 2500,
    "effet": "Quatre tables de plus"
   },
   {
    "id": "bains",
    "nom": "Les bains chauds",
-   "prix": 2500,
+   "prix": 3500,
    "effet": "10 % de vie en plus"
   },
   {
    "id": "ascenseur",
    "nom": "Le monte-plats",
-   "prix": 3000,
+   "prix": 4200,
    "effet": "Repartir d'après le dernier gardien battu"
   },
   {
    "id": "chambres-2",
    "nom": "La suite royale",
-   "prix": 5000,
-   "effet": "Le roi peut venir, et il paie triple"
+   "prix": 7000,
+   "effet": "La plus belle chambre ; le roi peut venir, il paie triple"
   },
   {
    "id": "etoile",
    "nom": "L'enseigne étoilée",
-   "prix": 9000,
+   "prix": 12500,
    "effet": "Toute l'auberge brille : pourboires +50 %"
   }
- ]
+ ],
+ "chambres": [
+  {
+   "id": "bleuet",
+   "nom": "La chambre Bleuet",
+   "prix": 0,
+   "renom": 0,
+   "travaux": "chambres-1",
+   "nuit": 30,
+   "couleurs": [
+    "#5a8fd8",
+    "#eef4fb"
+   ],
+   "motif": "rayures",
+   "effet": "Petite, bleue, et le lit ne grince presque pas"
+  },
+  {
+   "id": "coquelicot",
+   "nom": "La chambre Coquelicot",
+   "prix": 0,
+   "renom": 0,
+   "travaux": "chambres-1",
+   "nuit": 35,
+   "couleurs": [
+    "#d8484a",
+    "#fff0e6"
+   ],
+   "motif": "fleurs",
+   "effet": "Vue sur le potager, réveil au chant du coq"
+  },
+  {
+   "id": "miel",
+   "nom": "La chambre Miel",
+   "prix": 0,
+   "renom": 0,
+   "travaux": "chambres-1",
+   "nuit": 40,
+   "couleurs": [
+    "#e0a030",
+    "#fff6dc"
+   ],
+   "motif": "vichy",
+   "effet": "Elle sent la brioche, on ne sait pas pourquoi"
+  },
+  {
+   "id": "sous-bois",
+   "nom": "La chambre Sous-bois",
+   "prix": 1500,
+   "renom": 50,
+   "travaux": "chambres-1",
+   "nuit": 60,
+   "couleurs": [
+    "#5a9a4a",
+    "#eef6e0"
+   ],
+   "motif": "fleurs",
+   "effet": "Mousse au plafond, garantie sans champignons"
+  },
+  {
+   "id": "ecume",
+   "nom": "La chambre Écume",
+   "prix": 2600,
+   "renom": 90,
+   "travaux": "chambres-1",
+   "nuit": 85,
+   "couleurs": [
+    "#2f9ab0",
+    "#e4f6f6"
+   ],
+   "motif": "ecailles",
+   "effet": "On y entend la mer, ou la plonge de Bougon"
+  },
+  {
+   "id": "braise",
+   "nom": "La chambre Braise",
+   "prix": 4000,
+   "renom": 140,
+   "travaux": "chambres-1",
+   "nuit": 115,
+   "couleurs": [
+    "#c8502a",
+    "#ffeedd"
+   ],
+   "motif": "tapis",
+   "effet": "Toujours tiède, même en plein hiver"
+  },
+  {
+   "id": "givre",
+   "nom": "La chambre Givre",
+   "prix": 6000,
+   "renom": 200,
+   "travaux": "chambres-1",
+   "nuit": 150,
+   "couleurs": [
+    "#8a9ee8",
+    "#f0f4ff"
+   ],
+   "motif": "rayures",
+   "effet": "Draps frais, très frais"
+  },
+  {
+   "id": "royale",
+   "nom": "La suite royale",
+   "prix": 0,
+   "renom": 0,
+   "travaux": "chambres-2",
+   "nuit": 220,
+   "couleurs": [
+    "#8a3ab0",
+    "#f8e8c8"
+   ],
+   "motif": "fleurs",
+   "effet": "Un lit à baldaquin et une baignoire de cuivre"
+  }
+ ],
+ "reglages_chambres": {
+  "clients": 50,
+  "soin": 25,
+  "trouvaille": 35
+ }
 }

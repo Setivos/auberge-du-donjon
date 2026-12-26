@@ -97,6 +97,7 @@ static void lisserDe(Constr *c, int i0) {
 static void lisser(Constr *c) { lisserDe(c, 0); }
 /* une forme tournée : n points (hauteur, rayon) de bas en haut, dans le repère m */
 static void cTour(Constr *c, M4 m, const float (*p)[2], int n, V3 col, float lum, int seg) {
+    seg = facettes(seg);
     V3 L = m4axes(m); float rm = 0, v = 0; for (int i = 0; i < n; i++) rm = fmaxf(rm, p[i][1]); float tour = PI * (L.x + L.z) * rm;
     for (int i = 0; i + 1 < n; i++) { float y0 = p[i][0], r0 = p[i][1], y1 = p[i + 1][0], r1 = p[i + 1][1], l = hypotf((y1 - y0) * L.y, (r1 - r0) * L.x);
         for (int k = 0; k < seg; k++) { float a0 = 2 * PI * k / seg, a1 = 2 * PI * (k + 1) / seg, u0 = tour * k / seg, u1 = tour * (k + 1) / seg;

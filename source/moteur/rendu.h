@@ -257,7 +257,10 @@ static void cQuadUV(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum, const 
 static V3 m4axes(M4 m) { return v3(vlen(v3(m.m[0], m.m[1], m.m[2])), vlen(v3(m.m[4], m.m[5], m.m[6])), vlen(v3(m.m[8], m.m[9], m.m[10]))); }
 
 /* formes de base, déformées par une matrice (position, rotation, taille) */
+static float FACETTES = 1;      /* moins de 1 : des formes à moins de facettes, pour les modèles vus de loin */
+static int facettes(int n) { int k = (int)(n * FACETTES + .5f); return FACETTES >= 1 ? n : n < 5 ? n : k < 5 ? 5 : k; }
 static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
+    lon = facettes(lon); lat = facettes(lat);
     colNoter(m, 1, 1, 2);
     if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("sphere", m, 1, 1, col, lum, lon, lat); return; }
@@ -275,6 +278,7 @@ static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
 }
 /* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
 static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
+    seg = facettes(seg);
     colNoter(m, fmaxf(rb, rt), .5f, 1);
     if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("cylindre", m, rb, rt, col, lum, seg, 0); return; }
