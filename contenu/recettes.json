@@ -1,5 +1,5 @@
 {
- "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente. « gouts » : qui l'aime (simple, sucre, viande, mer, epice, ombre, raffine) ; « geste » : ce qu'on fait au fourneau (saisir, remuer, assaisonner).",
+ "_aide": "« prix » : prix conseillé au menu. « bonus » : si le héros mange le plat avant la descente. « gouts » : qui l'aime (simple, sucre, viande, mer, epice, ombre, raffine) ; « geste » : ce qu'on fait au fourneau (saisir, remuer, assaisonner). « secrete » : ne s'apprend pas toute seule, un client fidèle la donne.",
  "recettes": [
   {
    "id": "tartine-de-cave",
@@ -567,6 +567,209 @@
     "raffine"
    ],
    "geste": "assaisonner"
+  },
+  {
+   "id": "pain-dore",
+   "nom": "Pain doré de grand-mère",
+   "ingredients": {
+    "tranche-nette": 1,
+    "oeuf": 1,
+    "beurre": 1
+   },
+   "etoiles": 2,
+   "prix": 96,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 12
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "saisir",
+   "secrete": true
+  },
+  {
+   "id": "gouter-des-petits",
+   "nom": "Goûter des petits",
+   "ingredients": {
+    "tranche-nette": 1,
+    "cidre-des-caves": 1,
+    "lait": 1
+   },
+   "etoiles": 2,
+   "prix": 102,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 6
+   },
+   "gouts": [
+    "sucre",
+    "simple"
+   ],
+   "geste": "remuer",
+   "secrete": true
+  },
+  {
+   "id": "ragout-du-heros",
+   "nom": "Ragoût du héros",
+   "ingredients": {
+    "lard-sauvage": 2,
+    "ail-entier": 1,
+    "legumes": 1
+   },
+   "etoiles": 3,
+   "prix": 225,
+   "bonus": {
+    "effet": "atq%",
+    "valeur": 12
+   },
+   "gouts": [
+    "viande"
+   ],
+   "geste": "remuer",
+   "secrete": true
+  },
+  {
+   "id": "escargots-gratines",
+   "nom": "Escargots gratinés",
+   "ingredients": {
+    "escargot-au-beurre": 1,
+    "fromage-fondant": 1,
+    "ail-entier": 1
+   },
+   "etoiles": 4,
+   "prix": 240,
+   "bonus": {
+    "effet": "def%",
+    "valeur": 12
+   },
+   "gouts": [
+    "raffine"
+   ],
+   "geste": "saisir",
+   "secrete": true
+  },
+  {
+   "id": "sirop-des-fees",
+   "nom": "Sirop des fées",
+   "ingredients": {
+    "cidre-des-caves": 2,
+    "poudre-de-spore": 1,
+    "lait": 1
+   },
+   "etoiles": 3,
+   "prix": 150,
+   "bonus": {
+    "effet": "chance-butin%",
+    "valeur": 10
+   },
+   "gouts": [
+    "sucre"
+   ],
+   "geste": "remuer",
+   "secrete": true
+  },
+  {
+   "id": "veloute-de-minuit",
+   "nom": "Velouté de minuit",
+   "ingredients": {
+    "ail-entier": 1,
+    "chapeau-de-bolet": 2,
+    "lait": 1
+   },
+   "etoiles": 3,
+   "prix": 215,
+   "bonus": {
+    "effet": "resist-ombre%",
+    "valeur": 25
+   },
+   "gouts": [
+    "ombre"
+   ],
+   "geste": "remuer",
+   "secrete": true
+  },
+  {
+   "id": "sandwich-express",
+   "nom": "Sandwich express",
+   "ingredients": {
+    "tranche-nette": 1,
+    "raclette-parfaite": 1,
+    "herbes": 1
+   },
+   "etoiles": 2,
+   "prix": 118,
+   "bonus": {
+    "effet": "vitesse%",
+    "valeur": 8
+   },
+   "gouts": [
+    "simple"
+   ],
+   "geste": "assaisonner",
+   "secrete": true
+  },
+  {
+   "id": "fricassee-qui-pique",
+   "nom": "Fricassée qui pique",
+   "ingredients": {
+    "patte-croustillante": 2,
+    "spore-fraiche": 1,
+    "herbes": 1
+   },
+   "etoiles": 3,
+   "prix": 232,
+   "bonus": {
+    "effet": "critique%",
+    "valeur": 6
+   },
+   "gouts": [
+    "epice",
+    "ombre"
+   ],
+   "geste": "assaisonner",
+   "secrete": true
+  },
+  {
+   "id": "soupe-de-l-etang",
+   "nom": "Soupe de l'étang",
+   "ingredients": {
+    "queue-de-crevette": 1,
+    "moule-geante": 1,
+    "legumes": 1
+   },
+   "etoiles": 3,
+   "prix": 218,
+   "bonus": {
+    "effet": "pv%",
+    "valeur": 14
+   },
+   "gouts": [
+    "mer"
+   ],
+   "geste": "remuer",
+   "secrete": true
+  },
+  {
+   "id": "grillade-de-la-fete",
+   "nom": "Grillade de la fête",
+   "ingredients": {
+    "lard-sauvage": 1,
+    "patte-croustillante": 1,
+    "cidre-des-caves": 1
+   },
+   "etoiles": 3,
+   "prix": 176,
+   "bonus": {
+    "effet": "or%",
+    "valeur": 10
+   },
+   "gouts": [
+    "viande",
+    "epice"
+   ],
+   "geste": "saisir",
+   "secrete": true
   }
  ]
 }

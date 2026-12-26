@@ -45,14 +45,15 @@ try:
     g = a['reglages_journee']
     for k, v in (('secondes_par_heure', 0), ('lever', 14), ('coucher', 22.5), ('repas_prix', -1), ('plats_gardes', 200)):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'une journée fausse est refusée ({k} = {v})'); g[k] = s
-    for g, k, v in ((a['clients'][0], 'gouts', ['caillou']), (a['clients'][0], 'cadeau', {'sorte': 'objet', 'objet': 'nexiste-pas', 'nombre': 1}), (a['clients'][0], 'phrases', {'aime': []}), (a['moments'][1], 'debut', 3), (a['reglages_service'], 'brule_apres', -1)):
+    for g, k, v in ((a['clients'][0], 'gouts', ['caillou']), (a['clients'][0], 'cadeau', {'sorte': 'objet', 'objet': 'nexiste-pas', 'nombre': 1}), (a['clients'][0], 'phrases', {'aime': []}), (a['moments'][1], 'debut', 3), (a['reglages_service'], 'brule_apres', -1),
+                    (a['clients'][0]['quete'], 'cible', 'nexiste-pas'), (a['clients'][0]['quete'], 'recette', 'nexiste-pas'), (a['employes'][0], 'par_niveau', -1), (a['employes'][0]['talent'], 'nom', ''), (a['reglages_equipe'], 'niveau_3', 1), (a['reglages_evenements'], 'surprise_chance', 120)):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'un service faux est refusé ({k} = {v})'); g[k] = s
     r = json.loads(req('/recettes.json')[1]); r['recettes'][0]['geste'] = 'jongler'; ok(req('/api/contenu/recettes.json', r)[0] == 422, 'un geste inconnu est refusé')
     ok('butin mie-dure 70' in jouer(), 'la console joue avec le contenu du NAS')
     noms = ('auberge.json', 'recettes.json'); gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant les goûts
-    vieux = json.loads(gardes['auberge.json']); [vieux.pop(k) for k in ('moments', 'reglages_service')]; vieux['clients'] = [{k: c[k] for k in ('id', 'nom', 'idee')} for c in vieux['clients']]; vr = json.loads(gardes['recettes.json']); [(x.pop('gouts'), x.pop('geste')) for x in vr['recettes']]; vr['recettes'][0]['prix'] = 77
+    vieux = json.loads(gardes['auberge.json']); [vieux.pop(k) for k in ('moments', 'reglages_service', 'reglages_equipe', 'reglages_evenements')]; [(x.pop('talent'), x.pop('par_niveau')) for x in vieux['employes']]; vieux['clients'] = [{k: c[k] for k in ('id', 'nom', 'idee')} for c in vieux['clients']]; vr = json.loads(gardes['recettes.json']); vr['recettes'] = [x for x in vr['recettes'] if not x.get('secrete')]; [(x.pop('gouts'), x.pop('geste')) for x in vr['recettes']]; vr['recettes'][0]['prix'] = 77
     for n, d in zip(noms, (vieux, vr)): json.dump(d, open(T + '/contenu/' + n, 'w', encoding='utf-8'), ensure_ascii=False)
-    ok('service 3 moments, 12 clients, 30 plats, prix 77' in jouer(), "un NAS d'avant les goûts : le jeu complète avec les siens, et garde les prix du NAS")
+    ok('service 3 moments, 12 clients, 40 plats, prix 77, 10 demandes, 10 talents, banquet 4' in jouer(), "un NAS d'avant les goûts : le jeu complète avec les siens, et garde les prix du NAS")
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
     jouer()      # (elle reprend le contenu complet)
     l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')

@@ -9,28 +9,35 @@ static const struct { const char *dire, *bien; int n; float duree; } GESTE[CU_N]
 #define PARFAIT 1
 #define SOIGNE 2
 
-static int carteStock(int r) { return P.recette[r] && P.carte[r] ? recettePossible(r, P.reserve) : 0; }
+#define PAR_GASPARD 4
+/* nouveautes.h */
+static int banquetPret(void), surpriseMaj(float dt, int action); static void banquetInstaller(void), banquetFini(int reussi), queteProposer(int k), hasardsTirer(void), critiqueNoter(const ClientS *c, int q, int aime), nouveautesServiceFin(void);
+/* ce que le banquet du roi met de côté ne se sert à personne d'autre */
+static int stockLibre(int o) { int n = P.reserve[o]; for (int k = 0; k < 3 && P.banqN; k++) { Recette *r = &REC[P.banq[k]]; for (int i = 0; i < r->n; i++) if (r->ing[i] == o) n -= r->qte[i]; } return n > 0 ? n : 0; }
+static int carteStock(int r) { if (!P.recette[r] || !P.carte[r]) return 0; int n = 99; for (int k = 0; k < REC[r].n; k++) { int q = stockLibre(REC[r].ing[k]) / REC[r].qte[k]; if (q < n) n = q; } return n; }
 static int momentDe(int minutes) { int m = NMOM - 1; for (int i = 0; i < NMOM; i++) if (minutes >= MOM[i].debut * 60) m = i; return m; }      /* avant le premier : encore le dernier de la veille */
 static int clientAime(int type, int r) { if (type >= NCLI) return 0; return type == 0 ? r == P.habitue : (CLI[type].gouts & REC[r].gouts) != 0; }
 static int fidele(int type) { return type < NCLI && CLI[type].coeurs > 0 && P.cliCoeurs[type] >= CLI[type].coeurs; }
 static void goutsDire(int m, char *b, size_t n) { b[0] = 0; for (int i = 0; i < NGOUT; i++) if (m >> i & 1) snprintf(b + strlen(b), n - strlen(b), "%s%s", *b ? ", " : "", GOUT_NOM[i]); }
 static int auFourneau(void) { return H.z < -2.5f && H.x < -7 + nbFours() * 1.25f + 1.2f; }
-static int brule(int i) { return SV.four[i].rec >= 0 && RS.brule > 0 && SV.four[i].t > SV.four[i].d + RS.brule; }
+static int bruleApres(void) { return RS.brule > 0 ? RS.brule + talent("bougon") : 0; }
+static int brule(int i) { return SV.four[i].rec >= 0 && RS.brule > 0 && SV.four[i].t > SV.four[i].d + bruleApres(); }
 static int gesteOuvert(int i) { if (SV.four[i].rec < 0 || SV.four[i].soin) return 0; int g = REC[SV.four[i].rec].geste; float d = SV.four[i].d * FEU_DEBUT; return g >= 0 && SV.four[i].t >= d && SV.four[i].t < fminf(SV.four[i].d, d + GESTE[g].duree); }
 static int gesteFour(void) { int b = -1; for (int i = 0; i < nbFours(); i++) if (gesteOuvert(i) && (b < 0 || SV.four[i].t > SV.four[b].t)) b = i; return b; }
 /* combien de fois ce client attend encore ce plat */
 static int veut(const ClientS *c, int r) { int n = 0; for (int i = 0; i < c->ncom; i++) n += c->com[i] == r; return n; }
 
 static int serviceOuvrir(void) {
-    int n = 0; for (int r = 0; r < NREC; r++) n += carteStock(r); if (!P.service) { message(0xffa0a0, "La salle a déjà servi ce soir : redescendez d'abord au donjon."); return 0; } if (!n) { message(0xffa0a0, "Rien à servir : il faut des ingrédients pour un plat de la carte."); return 0; }
+    int n = 0; for (int r = 0; r < NREC; r++) n += carteStock(r); if (!P.service) { message(0xffa0a0, "La salle a déjà servi ce soir : redescendez d'abord au donjon."); return 0; } if (!n && !banquetPret()) { message(0xffa0a0, P.banqN ? "Rien à servir : le reste est gardé pour le banquet du roi." : "Rien à servir : il faut des ingrédients pour un plat de la carte."); return 0; }
     menageFinir(); memset(&SV, 0, sizeof SV); SV.on = 1; SV.duree = 95; SV.prochain = 1; for (int i = 0; i < 4; i++) SV.four[i].rec = -1; SV.gasp.rec = -1; SV.gasp.x = -2.1f; SV.gasp.z = -2.7f; P.service = 0; NPART = 0;
     SV.jour = PLAT_JOUR >= 0 && carteStock(PLAT_JOUR) ? PLAT_JOUR : -1; PLAT_JOUR = -1; if (!NMOM && P.heure < 11 * 60) { P.heure = 12 * 60; FONDU = 1; } SV.moment = momentDe(P.heure);
+    AUB_TABLES = nbTables(); hasardsTirer(); if (banquetPret()) banquetInstaller();
     vieService(); musique("service"); sfx_cloche(); if (SV.moment >= 0) message(0xffd447, "%s : la salle est ouverte !", MOM[SV.moment].nom); else message(0xffd447, "La salle est ouverte !"); if (P.boude && employe("mirabelle")) message(0xffa0a0, "On a changé la recette de Mirabelle : ce soir, elle boude."); return 1;
 }
 
 /* ---- qui vient, et ce qu'il commande ---- */
 static int clientPeut(int type, const int *l, int n) {
-    if (type == 11 && !travaux("chambres-2")) return 0; if (type >= NCLI) return 1; if (*CLI[type].moment && SV.moment >= 0 && strcmp(CLI[type].moment, MOM[SV.moment].id)) return 0;
+    if (type == 11 && (!travaux("chambres-2") || SV.banquet)) return 0; if (type >= NCLI) return 1; if (*CLI[type].moment && SV.moment >= 0 && strcmp(CLI[type].moment, MOM[SV.moment].id)) return 0;
     if (CLI[type].exigeant) { for (int i = 0; i < n; i++) if (clientAime(type, l[i])) return 1; return 0; } return 1;
 }
 static int clientType(const int *l, int n) {
@@ -49,7 +56,7 @@ static int carteListe(int *l) { int n = 0; for (int r = 0; r < NREC; r++) if (ca
 static void clientArrive(void) {
     int t[12], nt = 0; for (int i = 0; i < AUB_TABLES; i++) { int pris = 0; for (int k = 0; k < 20; k++) pris |= SV.c[k].et && SV.c[k].table == i; if (!pris) t[nt++] = i; } int l[MAX_REC], n = carteListe(l); if (!nt || !n) return;
     for (int k = 0; k < 20; k++) if (!SV.c[k].et) { ClientS *c = &SV.c[k]; memset(c, 0, sizeof *c); c->et = 1; c->type = clientType(l, n); c->table = t[rand() % nt]; c->x = -7; c->z = 4.7f;
-        for (int q = c->type == 1 ? 4 : 1; q > 0 && (n = carteListe(l)) > 0; q--) { int r = platChoisir(c->type, l, n); c->com[c->ncom++] = r; for (int i = 0; i < REC[r].n; i++) P.reserve[REC[r].ing[i]] -= REC[r].qte[i]; } c->manque = c->type == 0 && c->com[0] != P.habitue;
+        for (int q = c->type == 1 ? 4 : 1; q > 0 && (n = carteListe(l)) > 0; q--) { int r = platChoisir(c->type, l, n); c->com[c->ncom++] = r; for (int i = 0; i < REC[r].n; i++) P.reserve[REC[r].ing[i]] -= REC[r].qte[i]; } c->manque = c->type == 0 && c->com[0] != P.habitue; if (SV.crit == 1 && c->type < 10 && c->type != 3 && c->ncom == 1 && rand() % 3 == 0) { SV.crit = 2; c->deguise = 1; }
         int troupe = 0; for (int i = 0; i < 20; i++) troupe |= SV.c[i].et && SV.c[i].type == 9; c->patM = c->pat = (c->type == 6 ? 17 : c->type == 1 ? 18 + 7 * c->ncom : c->type == 0 ? 36 : 30) * (1 + (travaux("scene") ? .15f : 0) + (troupe ? .2f : 0) + decorEffet(DF_PATIENCE) / 100.f + (fidele(c->type) ? RS.patience / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].patience / 100.f : 0)); return; }
 }
 
@@ -59,14 +66,15 @@ static void cadeauDire(int type, char *b, size_t n) { Client *c = &CLI[type]; if
 static void cadeauDonner(int type) {
     Client *c = &CLI[type]; char b[90]; cadeauDire(type, b, sizeof b); if (c->cadeau == CA_OR) P.po += c->cadN; if (c->cadeau == CA_RENOM) P.renom += c->cadN; if (c->cadeau == CA_OBJET) P.reserve[c->cadObj] += c->cadN;
     if (c->cadeau == CA_EQUIP) for (int i = 0; i < c->cadN; i++) { Equip e = equipTirer(&RBUT, P.record > 1 ? P.record : 1, c->cadRar, 0, NULL); if (invAjouter(e) >= 0) COPIE(b, PIE[e.piece].nom); else if (e.piece >= 0) { InvE v = {e, 0, 0}; P.po += prixVente(&v); snprintf(b, sizeof b, "%d or (l'armoire est pleine)", prixVente(&v)); } }
-    sfx_succes(); message(0xff9ecb, "%s devient fidèle ! Cadeau : %s", c->nom, b);
+    sfx_succes(); message(0xff9ecb, "%s devient fidèle ! Cadeau : %s", c->nom, b); queteProposer(type);
 }
 /* un plat posé devant lui ; q : PARFAIT, SOIGNE. La famille paie chaque plat, et ne mange que quand tout est là */
 static void clientServi(ClientS *c, int r, int q) {
     for (int i = 0; i < c->ncom; i++) if (c->com[i] == r) { for (int k = i; k < c->ncom - 1; k++) c->com[k] = c->com[k + 1]; c->ncom--; break; }
     int aime = clientAime(c->type, r), p = REC[r].prix; if (r == SV.jour) p += p * RS.jourPrix / 100; if (c->type == 6) p *= 2; if (c->type == 11) p *= 3; float hum = c->pat / c->patM;
-    int pb = (int)(p * (.05f + .25f * hum + (q & PARFAIT ? .15f : 0) + (q & SOIGNE ? RS.geste / 100.f : 0) + (aime ? RS.aime / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].pourboire / 100.f : 0)) * (1 + (st("pourboire") + st("pourboire%")) / 100) + .5f); if (c->type == 10) p = pb = 0;
+    int pb = (int)(p * (.05f + .25f * hum + (q & PARFAIT ? .15f : 0) + (q & SOIGNE ? RS.geste / 100.f : 0) + (q & PAR_GASPARD ? talent("gaspard") / 100.f : 0) + (aime ? RS.aime / 100.f : 0) + (SV.moment >= 0 ? MOM[SV.moment].pourboire / 100.f : 0)) * (1 + (st("pourboire") + st("pourboire%")) / 100) + .5f); if (c->type == 10) p = pb = 0;
     P.po += p + pb; SV.or0 += p; SV.pourb += pb; c->aime |= aime; if (p) nombre(c->x, 1.8f, c->z, 0xffd447, 26, "+%d", p + pb); sfx_achat(); etincelles(c->x, 1.4f, c->z, HX("#ffd447"), 8, 2); if (c->ncom) { c->pat = fminf(c->patM, c->pat + 6); return; }
+    if (c->deguise) critiqueNoter(c, q, aime); if (c->banquet) banquetFini(1);
     SV.servis++; SV.servisT[c->type % 12]++; P.cliServis[c->type % 12]++; P.renom += c->type == 3 ? (hum > .5f ? 6 : 2) : 1; c->et = 3; c->mange = 4; clientDire(c, c->manque || hum < .2f ? HU_DECU : c->aime ? HU_AIME : HU_CONTENT);
     if (c->humeur == HU_AIME) { SV.coeurs++; P.cliCoeurs[c->type]++; etincelles(c->x, 1.7f, c->z, HX("#ff6a8a"), 10, 1.6f); if (P.cliCoeurs[c->type] == CLI[c->type].coeurs) cadeauDonner(c->type); }
     if (c->type == 4) { int t = teinteGagner("client:princesse"); if (t) message(0xff9ecb, "La princesse offre la teinte %s !", TEI[t - 1].nom); } if (c->type == 2 && hum > .4f && rand() % 100 < 35) { Equip e = equipTirer(&RBUT, P.record > 1 ? P.record : 1, 1, 100, &P.pitie); if (invAjouter(e) >= 0) message(hexDe(RAR[e.rarete].c), "L'aventurier vous laisse : %s", PIE[e.piece].nom); }
@@ -87,7 +95,7 @@ static void gaspardMaj(float dt) {
     float dx = gx - SV.gasp.x, dz = gz - SV.gasp.z, l = hypotf(dx, dz), v = fminf(l, 5.6f * val / 100 * dt); SV.gasp.vit = l > .1f; if (l > .1f) { dx /= l; dz /= l; SV.gasp.x += dx * v; SV.gasp.z += dz * v; SV.gasp.ang = angleVers(SV.gasp.ang, atan2f(dx, dz), 1 - expf(-dt * 10));
         for (int i = 0; i < AUB_TABLES; i++) { float tx, tz; tablePos(i, &tx, &tz); float ex = SV.gasp.x - tx, ez = SV.gasp.z - tz, e = hypotf(ex, ez); if (e < .78f && e > .01f) { float c = ex * dz - ez * dx > 0 ? 1 : -1; SV.gasp.x = tx + ex / e * .78f + dz * c * v * .5f; SV.gasp.z = tz + ez / e * .78f - dx * c * v * .5f; } } }
     else if (four >= 0) { SV.gasp.rec = SV.four[four].rec; SV.four[four].rec = -1; sfx_item(); } else SV.gasp.ang = angleVers(SV.gasp.ang, 0, dt * 6);
-    if (cl && hypotf(cl->x - SV.gasp.x, cl->z - SV.gasp.z) < .75f) { int r = SV.gasp.rec; SV.gasp.rec = -1; clientServi(cl, r, 0); }
+    if (cl && hypotf(cl->x - SV.gasp.x, cl->z - SV.gasp.z) < .75f) { int r = SV.gasp.rec; SV.gasp.rec = -1; clientServi(cl, r, PAR_GASPARD); }
 }
 static void equipeMaj(float dt) {
     gaspardMaj(dt); int oct = employe("octave"); if (oct) for (int k = 0; k < 20; k++) { ClientS *c = &SV.c[k]; if (c->et != 2 || c->verre || c->pat > c->patM * .4f) continue; c->verre = 1; c->pat = fminf(c->patM, c->pat + oct); nombre(c->x, 1.9f, c->z, 0xff9ecb, 22, "Santé !"); etincelles(c->x, 1.2f, c->z, HX("#e8a23a"), 6, 1.5f); }
@@ -103,10 +111,11 @@ static void fourneauAgir(void) {
     if (SV.nporte >= platsMax()) for (int p = 0; p < SV.nporte; p++) { int n = 0; for (int k = 0; k < 20; k++) if (SV.c[k].et == 1 || SV.c[k].et == 2) n += veut(&SV.c[k], SV.porte[p] & 255); if (!n) { porteRetirer(p); nombre(H.x, 2, H.z, 0xd8c4a0, 20, "Plus personne n'en veut"); sfx_back(); return; } }
 }
 static void serviceMaj(float dt, int action) {
-    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f); }
+    if (surpriseMaj(dt, action)) action = 0;
+    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f) * (orage() ? .4f : 1); }
     int attente = 0; for (int k = 0; k < 20; k++) { ClientS *c = &SV.c[k]; if (!c->et) continue; float tx, tz; tablePos(c->table, &tx, &tz); tx -= .85f; c->t += dt; c->ditT -= dt;
-        if (c->et == 1 || c->et == 4) { float gx = c->et == 1 ? tx : -7, gz = c->et == 1 ? tz : 4.9f, dx = gx - c->x, dz = gz - c->z, l = hypotf(dx, dz); if (l < .1f) { if (c->et == 4) c->et = 0; else { c->et = 2; c->x = tx; c->z = tz; c->ang = PI / 2; sfx_client(); } } else { float v = fminf(l, 3.2f * dt); c->x += dx / l * v; c->z += dz / l * v; c->ang = atan2f(dx, dz); } }
-        else if (c->et == 2) { c->pat -= dt; if (c->pat < c->patM * .3f && !c->presse) { c->presse = 1; COPIE(c->dit, "C'est long..."); c->ditT = 2.2f; } if (c->pat <= 0) { c->et = 4; SV.partis++; if (P.renom > 0) P.renom--; nombre(c->x, 1.8f, c->z, 0xff6a5a, 24, "Trop long !"); clientDire(c, HU_DECU); sfx_fache(); } }
+        if (c->et == 1 || c->et == 4) { float gx = c->et == 1 ? tx : -7, gz = c->et == 1 ? tz : 4.9f, dx = gx - c->x, dz = gz - c->z, l = hypotf(dx, dz); if (l < .1f) { if (c->et == 4) c->et = 0; else { c->et = 2; c->x = tx; c->z = tz; c->ang = PI / 2; sfx_client(); if (c->deguise) { COPIE(c->dit, "Je note, je note..."); c->ditT = 4; } } } else { float v = fminf(l, 3.2f * dt); c->x += dx / l * v; c->z += dz / l * v; c->ang = atan2f(dx, dz); } }
+        else if (c->et == 2) { c->pat -= dt; if (c->pat < c->patM * .3f && !c->presse) { c->presse = 1; COPIE(c->dit, "C'est long..."); c->ditT = 2.2f; } if (c->pat <= 0) { c->et = 4; if (c->banquet) banquetFini(0); SV.partis++; if (P.renom > 0) P.renom--; nombre(c->x, 1.8f, c->z, 0xff6a5a, 24, "Trop long !"); clientDire(c, HU_DECU); sfx_fache(); } }
         else if (c->et == 3) { c->mange -= dt; if (c->mange <= 0) c->et = 4; } if (c->et) attente = 1; }
     for (int i = 0; i < nbFours(); i++) if (SV.four[i].rec >= 0) { int b0 = brule(i); float av = SV.four[i].t; SV.four[i].t += dt; if (av < SV.four[i].d && SV.four[i].t >= SV.four[i].d) sfx_pret(); if (!b0 && brule(i)) { SV.brules++; nombre(-6.7f + i * 1.25f, 2, -3.9f, 0xff6a5a, 26, "Brûlé !"); sfx_casse(); } if (brule(i) && hasard() < dt * 9) etincelles(-6.7f + i * 1.25f, 1.3f, -4.1f, HX("#5a5460"), 1, .7f); }
     equipeMaj(dt);
@@ -114,5 +123,5 @@ static void serviceMaj(float dt, int action) {
         int servi = 0; for (int k = 0; k < 20 && !servi; k++) { ClientS *c = &SV.c[k]; if (c->et != 2 || hypotf(c->x + .4f - H.x, c->z - H.z) > 1.75f) continue; for (int p = 0; p < SV.nporte; p++) if (veut(c, SV.porte[p] & 255)) { int q = SV.porte[p]; porteRetirer(p); clientServi(c, q & 255, q >> 8); servi = 1; break; } }
         if (!servi && auFourneau()) fourneauAgir();
     }
-    if ((SV.t > SV.duree && !attente) || SV.t > SV.duree + 40) { SV.on = 0; SV.fini = 1; P.services++; P.boude = 0; P.renom += SV.servis / 4; chambresNuit(); musique("auberge"); sfx_quete(); sauvegarder(); }
+    if ((SV.t > SV.duree && !attente) || SV.t > SV.duree + 40) { SV.on = 0; SV.fini = 1; P.services++; P.boude = 0; P.renom += SV.servis / 4; chambresNuit(); nouveautesServiceFin(); musique("auberge"); sfx_quete(); sauvegarder(); }
 }

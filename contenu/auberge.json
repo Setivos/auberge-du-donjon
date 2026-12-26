@@ -23,6 +23,13 @@
     "decu": [
      "Ce n'est pas mon plat..."
     ]
+   },
+   "quete": {
+    "sorte": "objet",
+    "cible": "mie-dure",
+    "nombre": 10,
+    "recette": "pain-dore",
+    "phrase": "Ma grand-mère faisait un pain doré... Il me faudrait de la mie."
    }
   },
   {
@@ -50,6 +57,13 @@
     "decu": [
      "Les petits ont trop attendu..."
     ]
+   },
+   "quete": {
+    "sorte": "objet",
+    "cible": "cidre-des-caves",
+    "nombre": 8,
+    "recette": "gouter-des-petits",
+    "phrase": "Les petits rêvent d'un vrai goûter, avec du cidre doux."
    }
   },
   {
@@ -76,6 +90,13 @@
     "decu": [
      "Je saigne encore, moi..."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "truffier-sauvage",
+    "nombre": 8,
+    "recette": "ragout-du-heros",
+    "phrase": "Un truffier m'a mis dans cet état. Vengez-moi !"
    }
   },
   {
@@ -101,6 +122,13 @@
     "decu": [
      "Je note : décevant."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "escargot-cocotte",
+    "nombre": 10,
+    "recette": "escargots-gratines",
+    "phrase": "Ces escargots se croient au-dessus de la critique."
    }
   },
   {
@@ -128,6 +156,13 @@
     "decu": [
      "Au palais, on sert vite..."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "sporeline",
+    "nombre": 8,
+    "recette": "sirop-des-fees",
+    "phrase": "Les sporelines ont volé ma recette de sirop."
    }
   },
   {
@@ -156,6 +191,13 @@
     "decu": [
      "J'ai attendu un siècle..."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "ail-des-tombes",
+    "nombre": 12,
+    "recette": "veloute-de-minuit",
+    "phrase": "Tout cet ail, sur ma tombe... Ce n'est pas poli."
    }
   },
   {
@@ -181,6 +223,13 @@
     "decu": [
      "Le temps, c'est de l'or !"
     ]
+   },
+   "quete": {
+    "sorte": "objet",
+    "cible": "raclette-parfaite",
+    "nombre": 4,
+    "recette": "sandwich-express",
+    "phrase": "Le temps, c'est de l'or. La raclette aussi."
    }
   },
   {
@@ -207,6 +256,13 @@
     "decu": [
      "Je pourrais vous maudire..."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "araignee-torchon",
+    "nombre": 10,
+    "recette": "fricassee-qui-pique",
+    "phrase": "Il me faut des araignées. Pour la cuisine, voyons."
    }
   },
   {
@@ -233,6 +289,13 @@
     "decu": [
      "Je dérange, peut-être..."
     ]
+   },
+   "quete": {
+    "sorte": "monstre",
+    "cible": "crevette-samourai",
+    "nombre": 6,
+    "recette": "soupe-de-l-etang",
+    "phrase": "Les crevettes se moquent de moi, à l'étang."
    }
   },
   {
@@ -259,6 +322,13 @@
     "decu": [
      "On a joué le ventre vide..."
     ]
+   },
+   "quete": {
+    "sorte": "objet",
+    "cible": "patte-croustillante",
+    "nombre": 4,
+    "recette": "grillade-de-la-fete",
+    "phrase": "Pas de fête sans grillade !"
    }
   },
   {
@@ -324,7 +394,13 @@
    "etage": 0,
    "travaux": "",
    "valeur": 55,
-   "effet": "Apporte les plats prêts, un à la fois"
+   "effet": "Apporte les plats prêts, un à la fois, à 55 % de votre vitesse",
+   "par_niveau": 4,
+   "talent": {
+    "nom": "Le grand style",
+    "texte": "Pourboire + 10 % quand il sert",
+    "valeur": 10
+   }
   },
   {
    "id": "mirabelle",
@@ -336,7 +412,13 @@
    "etage": 0,
    "travaux": "",
    "valeur": 35,
-   "effet": "Cuisine seule son plat ; 35 % des clients le demandent"
+   "effet": "Cuisine seule son plat ; 35 % des clients le demandent",
+   "par_niveau": 3,
+   "talent": {
+    "nom": "Sans rancune",
+    "texte": "Ne boude plus quand on change son plat",
+    "valeur": 1
+   }
   },
   {
    "id": "bougon",
@@ -348,7 +430,13 @@
    "etage": 0,
    "travaux": "",
    "valeur": 3,
-   "effet": "Toujours des assiettes propres : on porte 3 plats au lieu de 2"
+   "effet": "Toujours des assiettes propres : on porte 3 plats au lieu de 2",
+   "par_niveau": 0.25,
+   "talent": {
+    "nom": "Eau bien froide",
+    "texte": "Un plat prêt brûle 6 secondes plus tard",
+    "valeur": 6
+   }
   },
   {
    "id": "lison",
@@ -360,7 +448,13 @@
    "etage": 0,
    "travaux": "potager",
    "valeur": 3,
-   "effet": "Chaque matin, 3 ingrédients d'un monstre déjà vaincu"
+   "effet": "Chaque matin, 3 ingrédients d'un monstre déjà vaincu",
+   "par_niveau": 0.5,
+   "talent": {
+    "nom": "Main verte",
+    "texte": "4 herbes de plus chaque matin",
+    "valeur": 4
+   }
   },
   {
    "id": "octave",
@@ -372,7 +466,13 @@
    "etage": 0,
    "travaux": "",
    "valeur": 8,
-   "effet": "Un verre à chaque client qui s'impatiente : 8 secondes de plus"
+   "effet": "Un verre à chaque client qui s'impatiente : 8 secondes de plus",
+   "par_niveau": 1,
+   "talent": {
+    "nom": "Tournée générale",
+    "texte": "Hors du service, chaque verre se paie 4 or",
+    "valeur": 4
+   }
   },
   {
    "id": "fanette",
@@ -384,7 +484,13 @@
    "etage": 0,
    "travaux": "teinturerie",
    "valeur": 2,
-   "effet": "Une panoplie est complète dès 2 pièces"
+   "effet": "Une panoplie est complète dès 2 pièces",
+   "par_niveau": 0,
+   "talent": {
+    "nom": "Coutures solides",
+    "texte": "+ 5 % de défense",
+    "valeur": 5
+   }
   },
   {
    "id": "baptiste",
@@ -396,7 +502,13 @@
    "etage": 0,
    "travaux": "forge",
    "valeur": 25,
-   "effet": "Améliorer l'équipement coûte 25 % de moins, le vendre rapporte 25 % de plus"
+   "effet": "Améliorer l'équipement coûte 25 % de moins, le vendre rapporte 25 % de plus",
+   "par_niveau": 3,
+   "talent": {
+    "nom": "Fil du rasoir",
+    "texte": "+ 5 % d'attaque",
+    "valeur": 5
+   }
   },
   {
    "id": "plume",
@@ -408,7 +520,13 @@
    "etage": 6,
    "travaux": "",
    "valeur": 6,
-   "effet": "Vous suit au donjon : 6 sortes de plus dans le sac"
+   "effet": "Vous suit au donjon : 6 sortes de plus dans le sac",
+   "par_niveau": 1,
+   "talent": {
+    "nom": "Flair de griffon",
+    "texte": "+ 8 % de chance de butin rare",
+    "valeur": 8
+   }
   },
   {
    "id": "colette",
@@ -420,7 +538,13 @@
    "etage": 0,
    "travaux": "chambres-1",
    "valeur": 3,
-   "effet": "Refait 3 chambres après chaque nuit"
+   "effet": "Refait 3 chambres après chaque nuit",
+   "par_niveau": 0.5,
+   "talent": {
+    "nom": "Oreillers parfumés",
+    "texte": "Les nuits se paient 10 % de plus",
+    "valeur": 10
+   }
   },
   {
    "id": "balthazar",
@@ -432,7 +556,13 @@
    "etage": 0,
    "travaux": "chambres-1",
    "valeur": 5,
-   "effet": "Refait 5 chambres après chaque nuit"
+   "effet": "Refait 5 chambres après chaque nuit",
+   "par_niveau": 0.5,
+   "talent": {
+    "nom": "Veilleur de nuit",
+    "texte": "+ 1 de renom chaque matin où un client a dormi",
+    "valeur": 1
+   }
   }
  ],
  "ameliorations": [
@@ -1022,5 +1152,24 @@
     "couleur": "#8a5a34"
    }
   ]
+ },
+ "reglages_equipe": {
+  "niveau_2": 3,
+  "niveau_3": 8,
+  "niveau_4": 15,
+  "niveau_5": 25,
+  "talent": 3
+ },
+ "reglages_evenements": {
+  "banquet_tous_les": 4,
+  "banquet_delai": 3,
+  "banquet_renom": 25,
+  "banquet_gain": 15,
+  "marchand_chance": 35,
+  "marchand_recette": 4,
+  "marchand_meuble": 70,
+  "critique_chance": 20,
+  "critique_gain": 10,
+  "surprise_chance": 35
  }
 }

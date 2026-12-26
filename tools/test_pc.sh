@@ -14,6 +14,7 @@
 #   tools/test_pc.sh chambres     l'étage : ouvrir, louer, refaire, l'équipe du ménage
 #   tools/test_pc.sh journee      le jour et la nuit : l'heure, ce que font les clients, le coucher, le lever
 #   tools/test_pc.sh cuisine      les goûts, le geste, le brûlé, les fidèles, l'ardoise, les trois moments (AUBERGE_SERVICES)
+#   tools/test_pc.sh nouveautes   le banquet, les demandes, l'équipe qui progresse, le marchand ambulant, le critique, les surprises
 #   tools/test_pc.sh galerie      tous les personnages et tous les monstres, de près, en mouvement
 #   tools/test_pc.sh serveur      le serveur, son admin, et le jeu qui prend son contenu
 #   tools/test_pc.sh tout         tout ce qui a un verdict
@@ -30,7 +31,7 @@ case "$1" in
   compiler) compiler;;
   generateur) generateur;;
   serveur) compiler; python3 tools/test_serveur.py;;
-  tout) generateur; compiler; jouer base; jouer donjon; jouer equilibre; jouer economie; jouer employes; jouer chambres; jouer journee; jouer cuisine; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile); python3 tools/test_serveur.py; echo "TOUT EST BON";;
+  tout) generateur; compiler; jouer base; jouer donjon; jouer equilibre; jouer economie; jouer employes; jouer chambres; jouer journee; jouer cuisine; jouer nouveautes; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile); python3 tools/test_serveur.py; echo "TOUT EST BON";;
   tactile) compiler; export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile;;
   *) compiler; jouer "$1";;
 esac

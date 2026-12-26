@@ -28,11 +28,12 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/meubles.h`, `chambres.h` | Les meubles ; l'étage : chambres, dormeurs, ménage |
 | `source/modeles.h`, `monde.h`, `combat.h` | Modèles 3D, étage et caméra, monstres et coups |
 | `source/auberge.h`, `service.h`, `menus.h` | La salle ; les clients, leurs goûts et la cuisine ; tout ce qui est en 2D |
+| `source/nouveautes.h` | Le banquet du roi, les demandes des fidèles, l'équipe qui progresse, le marchand ambulant, le critique déguisé, les surprises |
 | `source/journee.h` | L'heure de l'auberge, la lumière, ce que font les clients hors du service |
 | `source/autotest.h`, `galerie.h` | Les scénarios et le robot qui joue ; `galerie` : tous les modèles en images |
 | `contenu/musiques/`, `contenu/sons/` | Les sons, en `.ogg`, au nom du moment, du biome ou du bruitage ; faits par `tools/sons/faire.py`, ne pas les retoucher à la main |
 | `serveur/` | `serveur.py` (Python seul, port 8897), `admin.html`, `docker-compose.yml` |
-| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine galerie gardiens tactile betes serveur tout` |
+| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine nouveautes galerie gardiens tactile betes serveur tout` |
 | `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS et Release v0.1.<n> à chaque push sur `main` ; « publier » pour une Release à la main |
 
 Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_CAPTURES`.

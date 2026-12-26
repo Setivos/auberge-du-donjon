@@ -45,6 +45,15 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **L'équipe travaille aussi hors du service** : Mirabelle cuisine les commandes une à une (pas quand elle boude), Octave remplit les chopes, Gaspard apporte ; sans lui, c'est Mirabelle. Le client paie en s'asseyant et attend son plat. Sans équipe, il est servi tout de suite. Cela n'ajoute pas d'or.
 - Mesuré sur 12 parties de trois soirées : 10,4 achats contre 10,8, donc pas d'or facile. Test `journee`.
 
+## Fait (lot 8)
+- **Le banquet du roi** : à partir de 25 de renom, tous les quatre services, un héraut annonce trois plats parmi les plus chers que l'on sait faire. Trois services pour réunir les ingrédients, mis de côté dès qu'on les a. Quand tout est là, le roi vient à la prochaine ouverture : chaque plat payé trois fois, 15 de renom, une pièce rare ou mieux. Manqué : 5 de renom en moins.
+- **Les demandes des fidèles** : un client devenu fidèle veut des objets ou des monstres vaincus, et donne une des dix recettes secrètes, à son goût. Elles ne s'apprennent pas autrement. Page « Commandes », rappelée sous la bourse quand quelque chose attend.
+- **L'équipe progresse** : un service de plus pour chacun, cinq niveaux (3, 8, 15 et 25 services). La force de l'effet monte, le texte affiché suit ; au niveau 3, un talent.
+- **Le marchand ambulant** : là environ un service sur trois, d'un service au suivant. Une recette, deux ingrédients rares, une pièce d'équipement.
+- **Le critique déguisé** : un client ordinaire qui « note ». Goût, « Parfait », geste et rapidité font une note sur cinq, dite au bilan : de -10 à +10 de renom.
+- **Surprises** pendant un service sur trois : bagarre (trois appuis pour la calmer), souris (lui courir dessus, sinon elle emporte un ingrédient), orage (la salle se remplit).
+- Tout se règle dans l'admin (Auberge, Recettes) ; le jeu complète un NAS d'avant ce lot. Mesuré sur 12 parties de trois soirées : 858 or par service contre 867, 10,6 achats contre 10,4. Le banquet n'arrive qu'après : son gain n'est pas mesuré sur une longue partie. Test `nouveautes`.
+
 ## Pas encore fait
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
 - Pas joué sur une **vraie Switch ni un vrai téléphone** : images par seconde, taille des boutons, son.
@@ -55,10 +64,9 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Idées pour la suite
 1. **Classement du jour** entre joueurs de la maison (même donjon : qui descend le plus bas, le plus vite ?).
-2. **La veille du roi** : il commande un banquet pour le lendemain, il faut aller chercher les bons ingrédients.
-3. **Servir les monstres** : un monstre servi trois fois devient un allié pour un étage.
-4. **À deux** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
-5. Potager vivant, meubles à choisir pour les chambres, fêtes de saison.
+2. **Servir les monstres** : un monstre servi trois fois devient un allié pour un étage.
+3. **À deux** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
+4. Potager vivant, meubles à choisir pour les chambres, fêtes de saison.
 
 ## Décisions
 - Hors du monde d'Animone ; seul le moteur en vient.

@@ -26,7 +26,7 @@ static float nuitForce(void) { float h = P.heure / 60.f; return 1 - doux(5.2f, 7
 static V3 lumiere(int quoi) { float h = P.heure / 60.f; int i = 0; while (i < 6 && h >= LUM[i + 1].h) i++; float u = clampf((h - LUM[i].h) / (LUM[i + 1].h - LUM[i].h), 0, 1); const char *a = (&LUM[i].brume)[quoi], *b = (&LUM[i + 1].brume)[quoi]; return vlerp(HX(a), HX(b), u); }
 /* le soleil tourne par pas d'un quart d'heure : la carte d'ombre du décor ne se refait qu'à ce moment-là */
 static Ambiance ambianceAuberge(void) {
-    Ambiance a; memset(&a, 0, sizeof a); a.brume = a.cielHaut = lumiere(0); a.ciel = lumiere(1); a.sol = lumiere(2); a.soleilC = lumiere(3); a.brumeProche = 30; a.brumeLoin = 60; a.nuit = .4f * nuitForce();
+    Ambiance a; memset(&a, 0, sizeof a); a.brume = a.cielHaut = lumiere(0); a.ciel = lumiere(1); a.sol = lumiere(2); a.soleilC = lumiere(3); a.brumeProche = 30; a.brumeLoin = 60; a.nuit = .4f * nuitForce(); if (orage()) { a.ciel = vadd(vmul(a.ciel, .72f), vmul(v3(1.1f, 1.2f, 1.5f), SV.eclair * 2)); a.soleilC = vmul(a.soleilC, .55f); }
     float h = (P.heure / 15) / 4.f; a.soleil = vnorm(h > 6 && h < 20.5f ? v3(.85f * cosf((h - 6) / 14.5f * PI), 1, .6f) : v3(-.4f, 1, .55f)); glClearColor(a.brume.x, a.brume.y, a.brume.z, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); return a;
 }
 static float ombreForce(void) { return .45f - .13f * nuitForce(); }
@@ -39,16 +39,17 @@ static void journeeMaillages(void) {
 }
 /* ce qu'on voit par les fenêtres : le ciel, les collines, le soleil ou la lune, les étoiles */
 static void vitresDessiner(int ou) {
-    float n = nuitForce(), h = P.heure / 60.f; V3 ciel = lumiere(5), col = vlerp(HX("#6fa85a"), HX("#1c2c3a"), n); int jour = h > 6 && h < 20.5f; float u = jour ? (h - 6) / 14.5f : fmodf(h + 3.5f, 24) / 9.5f; V3 as = jour ? vlerp(HX("#ff9a5a"), HX("#fff2b8"), doux(0, .45f, sinf(u * PI))) : HX("#f4f0dc");
+    float n = nuitForce(), h = P.heure / 60.f; V3 ciel = orage() ? vlerp(HX("#3a4258"), HX("#f0f4ff"), clampf(SV.eclair * 3, 0, 1)) : lumiere(5), col = vlerp(HX("#6fa85a"), HX("#1c2c3a"), n); int jour = h > 6 && h < 20.5f; float u = jour ? (h - 6) / 14.5f : fmodf(h + 3.5f, 24) / 9.5f; V3 as = jour ? vlerp(HX("#ff9a5a"), HX("#fff2b8"), doux(0, .45f, sinf(u * PI))) : HX("#f4f0dc");
     for (int i = 0; i < NVIT[ou]; i++) { M4 M = VIT[ou][i].M; float l = VIT[ou][i].l, H1 = VIT[ou][i].h; dessiner(&M_CIEL, m4mul(M, m4echelle(v3(l, H1, 1))), ciel.x, ciel.y, ciel.z, 1); dessiner(&M_COLLINES, m4mul(M, m4echelle(v3(l, H1, 1))), col.x, col.y, col.z, 1);
         float r = jour ? .1f : .085f; dessiner(&M_ASTRE, m4mul(M, m4mul(m4trans(v3(-l * .8f + l * 1.6f * u, H1 * (-.25f + .95f * sinf(u * PI)), .021f)), m4echelle(v3(r, r, 1)))), as.x, as.y, as.z, 1);
-        if (n > .75f) for (int e = 0; e < 4; e++) { static const float E[4][2] = {{-.7f, .75f}, {-.25f, .4f}, {.3f, .8f}, {.75f, .35f}}; float s = .014f + .004f * sinf(TEMPS * 2 + e * 2 + i); dessiner(&M_ASTRE, m4mul(M, m4mul(m4trans(v3(E[e][0] * l, E[e][1] * H1, .022f)), m4echelle(v3(s, s, 1)))), .9f, .93f, 1, 1); } }
+        if (orage()) for (int e = 0; e < 7; e++) { float y = 1 - 2 * fmodf(TEMPS * 1.9f + e * .37f + i * .2f, 1); dessiner(&M_CIEL, m4mul(M, m4mul(m4trans(v3(l * (-.85f + e * .28f + y * .06f), H1 * y * .85f, .03f)), m4echelle(v3(.008f, .07f, 1)))), .75f, .82f, .95f, 1); }
+        if (n > .75f && !orage()) for (int e = 0; e < 4; e++) { static const float E[4][2] = {{-.7f, .75f}, {-.25f, .4f}, {.3f, .8f}, {.75f, .35f}}; float s = .014f + .004f * sinf(TEMPS * 2 + e * 2 + i); dessiner(&M_ASTRE, m4mul(M, m4mul(m4trans(v3(E[e][0] * l, E[e][1] * H1, .022f)), m4echelle(v3(s, s, 1)))), .9f, .93f, 1, 1); } }
 }
 
 /* ---- les repas hors du service ---- */
 static struct { int n, po; } REPAS;      /* depuis le lancement ; vieRecaler annonce ce qui s'est ajouté d'un coup */
 /* combien de plats de la carte on peut encore faire en tout, les ingrédients communs comptés une fois */
-static int platsRestants(void) { static int s[MAX_OBJ]; int n = 0; memcpy(s, P.reserve, sizeof s); for (int r = 0; r < NREC; r++) if (P.recette[r] && P.carte[r]) { int q = recettePossible(r, s); n += q; for (int i = 0; i < REC[r].n; i++) s[REC[r].ing[i]] -= q * REC[r].qte[i]; } return n; }
+static int platsRestants(void) { static int s[MAX_OBJ]; int n = 0; for (int i = 0; i < NOBJ; i++) s[i] = stockLibre(i); for (int r = 0; r < NREC; r++) if (P.recette[r] && P.carte[r]) { int q = recettePossible(r, s); n += q; for (int i = 0; i < REC[r].n; i++) s[REC[r].ing[i]] -= q * REC[r].qte[i]; } return n; }
 /* le plat qu'il prendrait à cette heure, selon ses goûts ; −1 : rien pour lui, ou rien de trop avant le service à venir */
 static int repasChoisir(int type) {
     if (SV.on || (P.service && platsRestants() <= RJ.gardes)) return -1; int l[MAX_REC], w[MAX_REC], n = carteListe(l), m = momentDe(P.heure), som = 0;
@@ -60,6 +61,9 @@ static int repasServir(VieS *v) {
     if (v->plat < 0 || !carteStock(v->plat)) v->plat = repasChoisir(v->type); if (v->plat < 0) return 0; Recette *r = &REC[v->plat]; for (int i = 0; i < r->n; i++) P.reserve[r->ing[i]] -= r->qte[i];
     int p = v->type == CL_CHAT ? 0 : (r->prix * RJ.repas * (100 + decorEffet(DF_REPAS)) / 100 + 50) / 100; P.po += p; REPAS.n++; REPAS.po += p; return 1;
 }
+
+/* le talent d'Octave : chaque verre servi hors du service se paie */
+static void verrePayer(VieS *v, int dire) { int p = talent("octave"); if (!p || v->ac != AC_BOIRE || v->type == CL_CHAT) return; P.po += p; if (dire) nombre(v->x, 1.8f, v->z, 0xffd447, 22, "+%d", p); }
 
 /* ---- la vie des clients ---- */
 static int vieAssis(int ac) { return ac == AC_MANGER || ac == AC_BOIRE || ac == AC_SIESTE; }
@@ -84,7 +88,7 @@ static void vieChoisir(VieS *v) {
     for (int essai = 0; essai < 6 && som > 0; essai++) { int r = djEntre(&VIE_R, 0, som - 1), i = 0; while (r >= w[i]) r -= w[i++]; if (vieAgir(v, i)) return; } vieAgir(v, AC_FLANER);
 }
 static VieS *vieNouveau(int type, int ch) { for (int i = 0; i < VIE_N; i++) if (!VIE[i].et) { VieS *v = &VIE[i]; memset(v, 0, sizeof *v); v->et = V_SALLE; v->type = type; v->ch = ch; v->x = PORTE_X; v->z = PORTE_Z; v->ang = PI / 2; return v; } return NULL; }
-static void vieArriver(VieS *v) { if (v->ac == AC_MANGER && !repasServir(v) && !vieAgir(v, AC_BOIRE)) vieAgir(v, AC_FLANER); v->x = v->gx; v->z = v->gz; v->ang = v->ga; v->la = 1; }
+static void vieArriver(VieS *v) { if (v->ac == AC_MANGER && !repasServir(v) && !vieAgir(v, AC_BOIRE)) vieAgir(v, AC_FLANER); verrePayer(v, 0); v->x = v->gx; v->z = v->gz; v->ang = v->ga; v->la = 1; }
 static VieS *vieDe(int ch) { for (int i = 0; i < VIE_N; i++) if (VIE[i].et && VIE[i].ch == ch && !VIE[i].part) return &VIE[i]; return NULL; }
 static int vieAuLit(int ch) { VieS *v = vieDe(ch); return v && v->et == V_LIT; }
 /* les gens de passage : combien à cette heure, et lesquels. Avant le premier service, personne ne connaît l'auberge */
@@ -150,7 +154,7 @@ static void vieMaj(float dt) {
     for (int i = 0; i < VIE_N; i++) { VieS *v = &VIE[i]; if (v->et == V_HAUT) { vieHaut(v, dt); continue; }
         if (v->et == V_DEHORS) { if (nuitDort()) v->t = fminf(v->t, 2 + v->ch); if ((v->t -= dt) <= 0) { v->et = V_SALLE; v->x = PORTE_X; v->z = PORTE_Z; v->an.pret = 0; if (nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); } continue; }
         if (v->et != V_SALLE) continue;
-        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_MANGER) { int p0 = REPAS.po; if (!repasServir(v)) { if (v->part) vieAgir(v, AC_SORTIR); else vieChoisir(v); } else if (!dehors()) { if (REPAS.po > p0) { nombre(v->x, 1.8f, v->z, 0xffd447, 24, "+%d", REPAS.po - p0); etincelles(v->x, 1.4f, v->z, HX("#ffd447"), 5, 1.6f); } sfx_achat(); } } if (v->la && vieAssis(v->ac)) repasCommander(v); if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
+        if (!v->la) { v->marche += dt; vieMarcher(v, dt, v->type == CL_FANTOME ? 1.2f : 2.1f); if (hypotf(v->gx - v->x, v->gz - v->z) < .08f || v->marche > 14) { v->la = 1; v->x = v->gx; v->z = v->gz; if (v->ac == AC_MANGER) { int p0 = REPAS.po; if (!repasServir(v)) { if (v->part) vieAgir(v, AC_SORTIR); else vieChoisir(v); } else if (!dehors()) { if (REPAS.po > p0) { nombre(v->x, 1.8f, v->z, 0xffd447, 24, "+%d", REPAS.po - p0); etincelles(v->x, 1.4f, v->z, HX("#ffd447"), 5, 1.6f); } sfx_achat(); } } if (v->la && vieAssis(v->ac)) { repasCommander(v); verrePayer(v, !HAUT.on); } if (v->ac == AC_SORTIR) { if (v->ch >= 0 && !v->part) { v->et = V_DEHORS; v->t = 14 + 22 * djUn(&VIE_R); v->n++; } else v->et = V_LIBRE; } if (v->ac == AC_MONTER) { v->et = V_HAUT; v->x = ESC_HAUT; v->z = -.1f; v->an.pret = 0; } } continue; }
         v->ang = angleVers(v->ang, v->ga, 1 - expf(-dt * 8)); if (v->serv || (v->t -= dt) > 0) continue; v->n++;
         if (v->part || (v->ch < 0 && (v->n >= 3 || passants() > passantsVoulus()))) vieAgir(v, AC_SORTIR); else if (v->ch >= 0 && nuitDort()) vieAgir(v, AC_MONTER); else vieChoisir(v); }
 }
