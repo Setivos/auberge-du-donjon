@@ -20,3 +20,9 @@ Limites de lecture : en haut de `source/donnees.h`. Vérifier avec `tools/test_p
 ## Les sons
 `musiques/<moment>.ogg` : `titre`, `auberge`, `service`, `gardien`, et une par biome, au nom de son `id` (un nouveau biome a besoin de la sienne). `sons/<nom>.ogg` ou `.wav` : les bruitages, dont la liste est `BRUITS` dans `source/moteur/audio.h`.
 Pour en changer un : mettre un autre fichier du même nom dans `contenu/` sur le NAS. Pour refaire ceux du jeu : `tools/sons/musiques.cx.js` et `bruits.cx.js` (la partition et les bruits, en texte), puis `tools/sons/faire.py`.
+
+**L'équipe qui progresse** (`auberge.json`) : un employé a `par_niveau` (ce que gagne `valeur` à chaque niveau, arrondi en dessous) et `talent` (`nom`, `texte`, `valeur`). Le nombre égal à `valeur` dans `effet` suit le niveau à l'écran. `reglages_equipe` : `niveau_2` à `niveau_5`, les services demandés, et `talent`, le niveau où il vient. L'effet de chaque talent est dans le jeu : changer sa valeur et son texte ensemble.
+
+**Les demandes** : un client a `quete` : `sorte` (objet ou monstre), `cible`, `nombre`, `recette` (celle qu'il donne) et `phrase` (100 lettres). Une recette avec `secrete` ne s'apprend que là ; elle doit donc être promise par un client.
+
+**Les événements** (`auberge.json`, `reglages_evenements`) : `banquet_tous_les` (services entre deux banquets, 0 : jamais), `banquet_delai` (services pour tout réunir), `banquet_renom` (demandé), `banquet_gain` (renom gagné, un tiers perdu si c'est manqué) ; `marchand_chance` (%), `marchand_recette` (prix d'une recette, en fois le prix du plat) ; `critique_chance` (% par service), `critique_gain` (renom au plus, en plus ou en moins) ; `surprise_chance` (% par service : bagarre, souris ou orage).

@@ -99,6 +99,34 @@ def verifier_service(d, ids):
         p = c.get('phrases')
         if p is not None and (not isinstance(p, dict) or any(not isinstance(p.get(k), list) or not 1 <= len(p[k]) <= 3 or any(not isinstance(t, str) or not t.strip() or len(t.encode()) > 71 for t in p[k]) for k in ('aime', 'content', 'decu'))):
             e.append(f'{n} : de une à trois phrases courtes (60 lettres) pour chaque humeur.')
+    recettes = ids('recettes.json', 'recettes')
+    for c in d.get('clients', []):      # (sans « quete » : un contenu d'avant les demandes)
+        q = c.get('quete')
+        if q is None:
+            continue
+        cible = {'objet': ('objets.json', 'objets'), 'monstre': ('monstres.json', 'monstres')}.get(q.get('sorte')) if isinstance(q, dict) else None
+        if not cible or q.get('cible') not in ids(*cible) or not entier(q.get('nombre'), 1, 99) or q.get('recette') not in recettes:
+            e.append(f"{c.get('nom', '?')} : demande à revoir (un objet ou un monstre, de 1 à 99, et une recette).")
+        elif not str(q.get('phrase') or '').strip() or len(q['phrase'].encode()) > 119:
+            e.append(f"{c.get('nom', '?')} : sa demande tient en une phrase (100 lettres).")
+    for m in d.get('employes', []):
+        if 'par_niveau' in m and not nombre(m['par_niveau'], 0, 100):
+            e.append(f"{m.get('nom', '?')} : gain par niveau de 0 à 100.")
+        t = m.get('talent')
+        if t is not None and (not isinstance(t, dict) or not str(t.get('nom') or '').strip() or len(str(t['nom']).encode()) > 31 or len(str(t.get('texte') or '').encode()) > 89 or not entier(t.get('valeur'), 0, 100)):
+            e.append(f"{m.get('nom', '?')} : talent à revoir (un nom, un texte court, une valeur de 0 à 100).")
+    r = d.get('reglages_equipe')
+    if r is not None:
+        n = [r.get(f'niveau_{k}') for k in range(2, 6)] if isinstance(r, dict) else []
+        if len(n) != 4 or not all(entier(x, 1, 999) for x in n) or n != sorted(set(n)):
+            e.append('Équipe : les services demandés pour les niveaux 2 à 5 vont en montant, de 1 à 999.')
+        elif not entier(r.get('talent'), 1, 5):
+            e.append('Équipe : le talent vient du niveau 1 à 5.')
+    r = d.get('reglages_evenements')
+    if r is not None:
+        for k, a, b in (('banquet_tous_les', 0, 99), ('banquet_delai', 1, 20), ('banquet_renom', 0, 1e5), ('banquet_gain', 0, 1000), ('marchand_chance', 0, 100), ('marchand_recette', 1, 100), ('critique_chance', 0, 100), ('critique_gain', 0, 100), ('surprise_chance', 0, 100)):
+            if not isinstance(r, dict) or not entier(r.get(k), a, b):
+                e.append(f'Événements : « {k} » doit être un entier de {a} à {b:g}.')
     r = d.get('reglages_service')
     if r is not None:
         for k, b in (('envie_gout', 1000), ('envie_moment', 1000), ('plat_du_jour_demande', 100), ('plat_du_jour_prix', 100), ('pourboire_aime', 100), ('pourboire_geste', 100), ('brule_apres', 120), ('fidele_retour', 100), ('fidele_patience', 200)):
@@ -216,6 +244,8 @@ def verifier(nom, d):
         e += verifier_service(d, ids)
     if nom == 'recettes.json':
         objets = ids('objets.json', 'objets')
+        promises = {(c.get('quete') or {}).get('recette'): c.get('nom') for c in lire(os.path.join(CONTENU, 'auberge.json'), {}).get('clients', [])}
+        e += [f'« {i} » est encore promise par : {promises[i]}.' for i in promises if i and i not in {r.get('id') for r in d.get('recettes', [])}]
         for r in d.get('recettes', []):
             g = r.get('ingredients')
             if not isinstance(g, dict) or not 1 <= len(g) <= 5 or any(k not in objets or not nombre(v, 1, 99) for k, v in g.items()):
@@ -224,12 +254,15 @@ def verifier(nom, d):
                 e.append(f"{r.get('nom')} : prix à revoir.")
             if gouts_faux(r):
                 e.append(f"{r.get('nom')} : au moins un goût, parmi ceux qui existent.")
+            if not isinstance(r.get('secrete', False), bool):
+                e.append(f"{r.get('nom')} : « secrete » vaut true ou false.")
             if r.get('geste', 'saisir') not in ('saisir', 'remuer', 'assaisonner'):
                 e.append(f"{r.get('nom')} : geste inconnu.")
     if nom == 'objets.json':
         utilises = {l['objet'] for t in lire(os.path.join(CONTENU, 'butin.json'), {}).get('tables', {}).values() for l in t['lignes'] if 'objet' in l}
         utilises |= {k for r in lire(os.path.join(CONTENU, 'recettes.json'), {}).get('recettes', []) for k in r['ingredients']}
-        e += [f'« {i} » sert encore dans un butin ou une recette.' for i in sorted(utilises - {x.get('id') for x in d.get('objets', [])})]
+        utilises |= {c['quete'].get('cible') for c in lire(os.path.join(CONTENU, 'auberge.json'), {}).get('clients', []) if (c.get('quete') or {}).get('sorte') == 'objet'}
+        e += [f'« {i} » sert encore dans un butin, une recette ou une demande.' for i in sorted(utilises - {x.get('id') for x in d.get('objets', [])})]
     return e[:12]
 
 

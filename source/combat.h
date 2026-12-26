@@ -163,7 +163,7 @@ static int ramasser(Sol *s) {
     Objet *o = &OBJ[s->obj]; if (!strcmp(o->id, "potion")) { P.tisanes += s->qte; message(0x7be06a, "Tisane de soin x%d", s->qte); sfx_item(); return 1; }
     if (!strcmp(o->genre, "special")) {       /* une page de recette, une fiole de teinture : elles servent tout de suite */
         int l[MAX_REC], n = 0; if (strstr(o->id, "teinture")) { for (int i = 0; i < NTEI; i++) if (!P.teinte[i] && strncmp(TEI[i].obt, "gardien", 7) && strncmp(TEI[i].obt, "donjon", 6)) l[n++] = i; if (n) { int t = l[rand() % n]; P.teinte[t] = 1; message(0xff9ecb, "Nouvelle teinte : %s !", TEI[t].nom); sfx_succes(); return 1; } }
-        else if (strstr(o->id, "recette")) { for (int i = 0; i < NREC; i++) if (!P.recette[i]) l[n++] = i; if (n) { int r = l[rand() % n]; P.recette[r] = P.carte[r] = 1; message(0xffd447, "Recette retrouvée : %s !", REC[r].nom); sfx_succes(); return 1; } }
+        else if (strstr(o->id, "recette")) { for (int i = 0; i < NREC; i++) if (!P.recette[i] && !REC[i].secrete) l[n++] = i; if (n) { int r = l[rand() % n]; P.recette[r] = P.carte[r] = 1; message(0xffd447, "Recette retrouvée : %s !", REC[r].nom); sfx_succes(); return 1; } }
         orGagner(o->prix); message(0xffd447, "%s : vendu %d or", o->nom, o->prix); sfx_achat(); return 1; }
     if (!P.sac[s->obj] && sacCases() >= S.sac) return 0; P.sac[s->obj] += s->qte; BUTIN_N++; message(o->rarete >= RA_RARE ? 0x4aa3ff : 0xffffff, "%s x%d", o->nom, s->qte); if (o->rarete >= RA_RARE) sfx_quete(); else sfx_item(); return 1;
 }

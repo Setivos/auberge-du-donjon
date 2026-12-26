@@ -28,6 +28,7 @@
 #include "service.h"         /* les clients, leurs goûts, la cuisine */
 #include "chambres.h"
 #include "journee.h"         /* l'heure, la lumière, la vie des clients */
+#include "nouveautes.h"      /* le banquet, les commandes, le marchand ambulant, les surprises */
 #include "menus.h"
 #include "partage.h"         /* la partie partagée par le NAS */
 #include "galerie.h"
@@ -69,7 +70,7 @@ static void imageJeu(float dt) {
 }
 int main(int argc, char **argv) {
     (void)argc; (void)argv; platInit(); const char *test = getenv("AUBERGE_TEST"); AUTOTEST = test && *test; int partage = AUTOTEST && !strcmp(test, "partage"); { const char *j = getenv("AUBERGE_JOUR"); if (j) JOUR_FORCE = atoi(j); }
-    if (AUTOTEST && !partage) { srand(42); char p[600]; snprintf(p, sizeof p, "%spartie.json", DATA_DIR); remove(p); } else srand((unsigned)time(NULL));
+    if (AUTOTEST) HASARDS = !strcmp(test, "economie"); if (AUTOTEST && !partage) { srand(42); char p[600]; snprintf(p, sizeof p, "%spartie.json", DATA_DIR); remove(p); } else srand((unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight"); SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0"); SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0"); SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
 #ifdef __ANDROID__
     TACTILE = 1; UI_GRAND = 1;
@@ -78,7 +79,7 @@ int main(int argc, char **argv) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1; manettesLancer(); renduInit(); texturesInit(); ombresInit(); texteInit(); audioInit(); nasSynchro(AUTOTEST ? NULL : nasEcran);
     if (!donneesCharger()) { SDL_Log("NAS : contenu illisible, on reprend celui du jeu"); CONTENU_NAS = 0; if (!donneesCharger()) return 1; }
-    objetsMaillages(); objetsAuberge(); journeeMaillages(); gensMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
+    objetsMaillages(); objetsAuberge(); journeeMaillages(); nouveautesMaillages(); gensMaillages(); monde3DInit(); partageLancer(); PARTIE_LA = partieCharger(); if (!PARTIE_LA) partieNouvelle(); jourDonjon(); ventsDuJour(P.jour ? P.jour : jourDonjon()); herosRefaire(); aubergeEntrer(); ETAT = E_TITRE; musique("titre");
     Uint64 avant = SDL_GetPerformanceCounter();
     while (!IN.quitter && !FINI) {
         entreesDebut(); SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e); entreesTenues(); Uint64 m = SDL_GetPerformanceCounter(); float dt = (float)(m - avant) / SDL_GetPerformanceFrequency(); avant = m; if (dt > .05f) dt = .05f; if (AUTOTEST) dt = 1 / 30.f; TEMPS += dt; memset(&STATS, 0, sizeof STATS);
