@@ -71,6 +71,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Test `titre`.
 - Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
 
+## Fait (changer d'arme au donjon)
+- **Changer d'arme sans ouvrir le menu** : L et R à la manette, R au clavier (ou Page préc. / Page suiv.), le bouton « Arme » au doigt. L'arme en main s'affiche sous la vie ; la toucher ouvre la liste, et on touche celle que l'on veut.
+- La **ceinture** montre une arme par sorte (famille et façon de frapper) : la dernière portée, sinon la plus forte. Rien à régler ; le menu « Équipement » garde toutes les armes.
+- Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
+- `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
+
 ## Pas encore fait
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.

@@ -2,7 +2,7 @@
 #pragma once
 #include <time.h>
 #define MAX_INV 160
-typedef struct { Equip e; int plus, neuf; } InvE;
+typedef struct { Equip e; int plus, neuf, prise; } InvE;      /* prise : la dernière arme portée de sa sorte, celle que la ceinture propose (armes.h) */
 static struct {
     int po, niveau, xp, pv, tisanes, renom, etoiles, plat, platQ;     /* plat : la recette mangée avant la descente (−1 : rien) */
     int reserve[MAX_OBJ], sac[MAX_OBJ];                               /* sac : ce qu'on a ramassé pendant la descente */
@@ -74,7 +74,11 @@ static float st(const char *k) { for (int i = 0; i < NSTA; i++) if (!strcmp(STA[
 static InvE *porteE(int em) { return P.porte[em] >= 0 && P.porte[em] < P.ninv ? &P.inv[P.porte[em]] : NULL; }
 static float puissance(const InvE *i) { return RAR[i->e.rarete].puis * (1 + .06f * i->plus); }
 static int panoplieN(int k) { int n = 0; for (int m = 0; m < 3; m++) for (int e = 0; e < EM_N; e++) if (porteE(e) && porteE(e)->e.piece == PAN[k].p[m]) n++; return n; }
+/* deux armes de même sorte : même famille et même façon de frapper */
+static int armeMemeSorte(const InvE *a, const InvE *b) { const Piece *p = &PIE[a->e.piece], *q = &PIE[b->e.piece]; return p->em == EM_ARME && q->em == EM_ARME && p->fam == q->fam && p->coup == q->coup; }
+static void armeNoter(void) { InvE *a = porteE(EM_ARME); if (!a || a->prise) return; for (int i = 0; i < P.ninv; i++) if (armeMemeSorte(&P.inv[i], a)) P.inv[i].prise = 0; a->prise = 1; }
 static void statsCalculer(void) {
+    armeNoter();
     NSTA = 0; float a = 6 + P.niveau, d = 0; S.fam = FM_COUTEAU; S.coup = CO_TRANCHANT;
     for (int e = 0; e < EM_N; e++) { InvE *i = porteE(e); if (!i) continue; const Piece *p = &PIE[i->e.piece]; a += p->atq * puissance(i); d += p->def * puissance(i);
         staPlus(p->pouvoir, p->val); for (int k = 0; k < 4; k++) if (i->e.aff[k] >= 0) staPlus(AFF[i->e.aff[k]].effet, i->e.val[k]); if (e == EM_ARME) { S.fam = p->fam < 0 ? 0 : p->fam; S.coup = p->coup; } }
@@ -90,7 +94,7 @@ static void statsCalculer(void) {
 }
 static int xpPour(int n) { return 40 + n * n * 14; }
 static int sacCases(void) { int n = 0; for (int i = 0; i < NOBJ; i++) n += P.sac[i] > 0; return n; }
-static int invAjouter(Equip e) { if (e.piece < 0) return -1; if (P.ninv >= MAX_INV) return -1; InvE i = {e, 0, 1}; P.inv[P.ninv] = i; return P.ninv++; }
+static int invAjouter(Equip e) { if (e.piece < 0) return -1; if (P.ninv >= MAX_INV) return -1; InvE i = {e, 0, 1, 0}; P.inv[P.ninv] = i; return P.ninv++; }
 static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
 static int prixEquip(const InvE *i) { return (int)((8 + PIE[i->e.piece].niv * 4) * (1 + i->e.rarete * 1.1f) * (1 + .2f * i->plus)); }
 static int prixVente(const InvE *i) { return (int)fmaxf(1, prixEquip(i) * RG.mVente * (1 + employe("baptiste") / 100.f)); }
@@ -134,7 +138,7 @@ static void sauvegarder(void) {
         cJSON *k = cJSON_CreateObject(); if (P.potObj[i] > 0) { cJSON_AddStringToObject(k, "objet", OBJ[P.potObj[i] - 1].id); cJSON_AddNumberToObject(k, "pousse", P.potPousse[i]); cJSON_AddNumberToObject(k, "eau", P.potEau[i]); } cJSON_AddItemToArray(a, k); }
     cJSON_AddNumberToObject(j, "recoltes", P.recoltes);
     a = cJSON_AddArrayToObject(j, "menage"); for (int k = 0; k < 2; k++) cJSON_AddItemToArray(a, cJSON_CreateNumber(P.menage[k]));
-    a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf");
+    a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf"); if (v->prise) cJSON_AddTrueToObject(o, "prise");
         q = cJSON_AddObjectToObject(o, "affixes"); for (int k = 0; k < 4; k++) if (v->e.aff[k] >= 0) cJSON_AddNumberToObject(q, AFF[v->e.aff[k]].id, v->e.val[k]); q = cJSON_AddArrayToObject(o, "teintes"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(TEI[v->e.teinte[k]].id));
         for (int e = 0; e < EM_N; e++) if (P.porte[e] == i) cJSON_AddTrueToObject(o, "porte"); cJSON_AddItemToArray(a, o); }
     a = cJSON_AddObjectToObject(j, "banquet"); cJSON_AddNumberToObject(a, "reste", P.banqN); cJSON_AddNumberToObject(a, "attente", P.banqAttente); if (P.banqN) { cJSON *q = cJSON_AddArrayToObject(a, "plats"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(REC[P.banq[k]].id)); }
@@ -170,7 +174,7 @@ static int partieCharger(void) {
     for (int i = 0; i < NEMP; i++) P.eqXp[i] = (int)jnum(cJSON_GetObjectItem(j, "metier"), EMP[i].id, 0);
     a = cJSON_GetObjectItem(j, "ambulant"); P.colJour = (int)jnum(a, "visite", 0); P.colVu = (int)jnum(a, "vendu", 0); P.colRec = recetteDe(jstr(a, "recette", ""));
     a = cJSON_GetObjectItem(j, "menage"); for (int k = 0; k < 2; k++) { o = cJSON_GetArrayItem(a, k); P.menage[k] = o ? o->valueint : 0; }
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipement")) { int p = pieceDe(jstr(o, "id", "")); if (p < 0 || P.ninv >= MAX_INV) continue; InvE v; memset(&v, 0, sizeof v); v.e.piece = p; v.e.rarete = rareteDe(jstr(o, "rarete", "")); v.plus = (int)jnum(o, "plus", 0); v.neuf = cJSON_IsTrue(cJSON_GetObjectItem(o, "neuf")); int k = 0; for (int m = 0; m < 4; m++) v.e.aff[m] = -1;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipement")) { int p = pieceDe(jstr(o, "id", "")); if (p < 0 || P.ninv >= MAX_INV) continue; InvE v; memset(&v, 0, sizeof v); v.e.piece = p; v.e.rarete = rareteDe(jstr(o, "rarete", "")); v.plus = (int)jnum(o, "plus", 0); v.neuf = cJSON_IsTrue(cJSON_GetObjectItem(o, "neuf")); v.prise = cJSON_IsTrue(cJSON_GetObjectItem(o, "prise")); int k = 0; for (int m = 0; m < 4; m++) v.e.aff[m] = -1;
         cJSON *q; cJSON_ArrayForEach(q, cJSON_GetObjectItem(o, "affixes")) { int af = affixeDe(q->string); if (af >= 0 && k < 4) { v.e.aff[k] = af; v.e.val[k++] = q->valueint; } } for (int m = 0; m < 3; m++) { int te = teinteDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(o, "teintes"), m))); v.e.teinte[m] = te >= 0 ? te : PIE[p].teinte[m]; }
         if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte"))) P.porte[PIE[p].em] = P.ninv; P.inv[P.ninv++] = v; }
     cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira"); cJSON_DeleteItemFromObject(j, "habitue");      /* (les seules clés connues qui peuvent manquer) */

@@ -120,7 +120,7 @@ static void entreesEvenement(SDL_Event *e) {
         case SDLK_AC_BACK: IN.b = 1; break;
         case SDLK_c: IN.recentrer = 1; break;
         case SDLK_e: IN.y = 1; break;
-        case SDLK_r: IN.zoom = 1; break;
+        case SDLK_r: IN.zoom = IN.rb = 1; break;      /* (R : l'arme suivante dans le donjon, la page suivante dans un menu) */
         case SDLK_g: IN.geste = 1; break;
         case SDLK_F3: IN.mesures = 1; break;
         }
