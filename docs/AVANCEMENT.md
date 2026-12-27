@@ -41,7 +41,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Fait (lot 7)
 - **Les repas hors du service** se servent vraiment : le plat (selon les goûts et l'heure) sort du garde-manger, son prix entre dans la bourse, et l'étiquette du client dit ce qu'il mange. Sans plat pour lui, il fait autre chose. Retirer un plat de la carte le met à l'abri.
-- Tant que la salle n'a pas servi, **dix plats restent gardés** pour le service. Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
+- Tant que la salle n'a pas servi, **des plats restent gardés** pour le service (dix à l'origine, vingt depuis le lot 11). Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
 - **L'équipe travaille aussi hors du service** : Mirabelle cuisine les commandes une à une (pas quand elle boude), Octave remplit les chopes, Gaspard apporte ; sans lui, c'est Mirabelle. Le client paie en s'asseyant et attend son plat. Sans équipe, il est servi tout de suite. Cela n'ajoute pas d'or.
 - Mesuré sur 12 parties de trois soirées : 10,4 achats contre 10,8, donc pas d'or facile. Test `journee`.
 
@@ -72,6 +72,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
 
 ## Fait (lot 11)
+- **La fin du service** : dès que plus personne ne peut entrer (garde-manger vide, ou porte fermée 12 secondes avant la fin) et que la salle est vide, le bilan s'affiche. Avant, il fallait attendre la fin du chronomètre. Une souris en cuisine finit d'abord sa course.
+- Quand il n'y a plus de quoi faire un plat, le jeu le dit (« ce sont les derniers clients »), en haut de l'écran et dans le bilan.
+- **Vingt plats gardés** pour le service au lieu de dix (`plats_gardes`) : les repas hors du service vidaient le garde-manger jusqu'à dix plats, et la salle s'arrêtait vers neuf clients. Un NAS garde sa propre valeur : la changer dans l'admin (Auberge, Le jour et la nuit).
+- Test `fermeture`.
+
+## Fait (lot 12)
 - **Choisir l'étage** : page « Donjon », bouton « Choisir l'étage » (Y) dès que l'étage 2 est fini. Une grille par monde, à la croix ou au doigt ; tous les étages déjà finis sont ouverts, sans rien acheter. Une ligne rouge prévient quand la première descente du jour ne comptera pas pour le défi.
 - **Le monte-plats** ouvre en plus l'étage le plus profond atteint, même pas fini : qui l'a déjà acheté garde tout ce qu'il pouvait faire. Son texte change dans `auberge.json` ; un NAS d'avant garde l'ancien texte, le jeu marche pareil.
 - Mesuré sur 6 parties de sept soirées avec un robot qui part toujours le plus bas possible : 7 à 10 achats, contre 17 à 22 en partant de l'étage 1. Sauter des étages coûte des ingrédients et des niveaux, donc pas d'or facile. Pas mesuré : un joueur qui refait le même gardien pour sa pièce rare.
