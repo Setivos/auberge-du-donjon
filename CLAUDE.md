@@ -33,6 +33,7 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/decor.h`, `potager.h` | Tables, sièges, tapis, murs, lumières et plantes à choisir, les ambiances et leurs bonus ; le jardin et ses cultures |
 | `source/allies.h`, `fetes.h` | Le monstre invité au donjon ; Noël, Halloween, l'été |
 | `source/armes.h` | Changer d'arme au donjon : la ceinture, la liste, le bouton au doigt |
+| `source/allure.h` | Le corps du joueur 2 : les choix et leurs identifiants |
 | `source/duo.h` | Jouer à deux : `H`, `IN`, `S`, `P.pv`… sont ceux du joueur `QUI`, `incarner(q)` les échange ; `CHAQUE_HEROS` fait un tour par joueur, sans `break` ni `return` |
 | `source/titre.h` | La page de titre (l'auberge et le donjon en coupe), le logo, l'image de l'icône |
 | `source/classement.h` | Le défi du jour et ce qu'il échange avec le NAS |

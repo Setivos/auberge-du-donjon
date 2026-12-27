@@ -1,6 +1,6 @@
 /* duo.h — jouer à deux sur la même console, chacun sa manette (ou un Joy-Con chacun) : rejoindre, quitter, et ce que l'un change pour l'autre.
-   Le deuxième joueur est l'invité de la partie : même bourse, même sac, même équipement. Il a sa vie, son arme de la ceinture, son allure et ses mains ;
-   rien de tout cela n'est enregistré.
+   Le deuxième joueur est l'invité de la partie : même bourse, même sac, même armoire. Il a sa vie et ses mains, et choisit son corps (allure.h) et ce qu'il
+   porte ; tant qu'il n'a rien choisi à un emplacement, il porte la même chose que le premier. Ces choix sont gardés dans la partie.
    Le principe : tout le jeu parle d'un seul héros (H, IN, S, P.pv, l'arme portée…). incarner(1) met ceux du deuxième joueur à cette place, incarner(0) remet
    ceux du premier. Hors des quelques endroits qui s'occupent de chacun (CHAQUE_HEROS, monde.h), c'est toujours le premier. */
 #pragma once
@@ -10,12 +10,17 @@ static struct { int on, etape, clavier, absent, att; SDL_GameController *m1; flo
 #define ECHANGER(type, a, b) do { type t_ = a; a = b; b = t_; } while (0)
 static void incarner(int q) {
     if (!A_DEUX || q == QUI) return; QUI = q; entreesEchanger(); ECHANGER(struct Heros, H, H2); ECHANGER(struct Stats, S, S2); ECHANGER(struct Sta *, STA, STA2); ECHANGER(int, NSTA, NSTA2);
-    ECHANGER(int, P.pv, PV2); ECHANGER(int, P.porte[EM_ARME], ARME2); ECHANGER(struct Arm, ARM, ARM2); ECHANGER(int, PRES_O, PRES_O2); ECHANGER(int, PRES_E, PRES_E2);
+    ECHANGER(int, P.pv, PV2); for (int e = 0; e < EM_N; e++) ECHANGER(int, P.porte[e], PORTE_2[e]); ECHANGER(struct Arm, ARM, ARM2); ECHANGER(int, PRES_O, PRES_O2); ECHANGER(int, PRES_E, PRES_E2);
     ECHANGER(int, SV.nporte, NPORTE2); for (int i = 0; i < 4; i++) ECHANGER(int, SV.porte[i], PORTE2[i]);
 }
 /* son arme en arrivant : la plus forte d'une autre sorte que celle du premier, sinon la même */
 static int duoArme(void) {
     int l[MAX_INV], n = ceinture(l), b = P.porte[EM_ARME], v = -1; for (int i = 0; i < n; i++) if (l[i] != P.porte[EM_ARME] && (v < 0 || armeForce(&P.inv[l[i]]) > armeForce(&P.inv[v]))) v = l[i]; return v >= 0 ? v : b;
+}
+/* ce qu'il porte : une pièce partie de l'armoire est remplacée ; là où il n'a rien choisi, la même que le premier */
+static void duoSuivre(void) {
+    for (int e = 0; e < EM_N; e++) { int k = PORTE_2[e], la = k >= 0 && k < P.ninv && PIE[P.inv[k].e.piece].em == e; if (e == EM_ARME) { if (!la) { ARME2 = duoArme(); STATS_VIEUX = TENUE_VIEUX = 1; } continue; }
+        if (k >= 0 && !la) SUIT2 |= 1 << e; if (SUIT2 >> e & 1 && k != P.porte[e]) { PORTE_2[e] = P.porte[e]; STATS_VIEUX = TENUE_VIEUX = 1; } }
 }
 /* dans la salle, debout à côté du premier, là où rien ne gêne */
 static void duoPlacer(void) {
@@ -24,15 +29,15 @@ static void duoPlacer(void) {
 }
 static void duoCommencer(SDL_GameController *m1, SDL_GameController *m2, int clavier) {
     DUO.on = DUO.absent = 0; DUO.tire = 0; J2_CHERCHE = 0; MANETTE = m1; MANETTE2 = m2; J1_CLAVIER = clavier; A_DEUX = 1; QUI = 0; memset(&IN2, 0, sizeof IN2); memset(gachettes2, 0, sizeof gachettes2); NPORTE2 = 0; ARM2 = (struct Arm){-1, 0, 0};
-    duoPlacer(); ARME2 = duoArme(); incarner(1); statsCalculer(); P.pv = (int)S.pvMax; herosRefaire(); incarner(0); STATS_VIEUX = TENUE_VIEUX = 0;
-    etincelles(H2.x, .9f, H2.z, HX("#4aa3ff"), 24, 3); sfx_quete(); message(0x9fd4ff, "Le joueur 2 est là, en bleu ! Il cuisine, sert et descend avec vous.");
+    duoPlacer(); duoSuivre(); incarner(1); statsCalculer(); P.pv = (int)S.pvMax; herosRefaire(); incarner(0); STATS_VIEUX = TENUE_VIEUX = 0;
+    etincelles(H2.x, .9f, H2.z, HX("#4aa3ff"), 24, 3); sfx_quete(); message(0x9fd4ff, "Le joueur 2 est là, en bleu ! Avec + ou X, il choisit son corps et sa tenue.");
 }
 static void duoQuitter(void) {
     DUO.on = 0; J2_CHERCHE = 0; if (!A_DEUX) return; incarner(0);
     if (ETAT == E_DESCENTE) {      /* en plein étage : les monstres reprennent leur vie d'un seul joueur, et le premier se relève si l'autre tenait encore */
         if (H.mort > 0 && H2.mort <= 0) { H.mort = 0; H.invul = 2; P.pv = (int)fmaxf(1, S.pvMax * RG.duoVie / 100); }
         for (int i = 0; i < NBET; i++) { BET[i].pv /= RG.duoPv; BET[i].pvm /= RG.duoPv; BET[i].cible = BET[i].qui = 0; } for (int i = 0; i < NTIR; i++) TIR[i].qui = 0; for (int i = 0; i < NZON; i++) ZON[i].qui = 0; }
-    etincelles(H2.x, .9f, H2.z, HX("#4aa3ff"), 16, 3); A_DEUX = 0; MANETTE2 = NULL; J1_CLAVIER = 0; NPORTE2 = 0; ARME2 = -1; message(0x9fd4ff, "Le joueur 2 a quitté la partie.");
+    etincelles(H2.x, .9f, H2.z, HX("#4aa3ff"), 16, 3); A_DEUX = 0; MANETTE2 = NULL; J1_CLAVIER = 0; NPORTE2 = 0; if (MN.qui) MN.on = 0; MN.qui = MN.par = 0; message(0x9fd4ff, "Le joueur 2 a quitté la partie.");
 }
 /* l'écran où chacun prend sa manette ; sur Switch, la console propose d'abord d'associer deux manettes */
 static void duoOuvrir(void) {
@@ -55,16 +60,43 @@ static void duoDessiner(void) {
 /* la page « Joueurs » du menu */
 static void duoPage(float x, float y, float w) {
     texte(A_DEUX ? "Le joueur 2 est avec vous" : "À deux sur cette console", x, y, X_(22), C4(0x3a78c2, 1));
-    texteBloc(A_DEUX ? "Il partage votre bourse, votre sac et votre équipement. Il choisit son arme avec L et R. Les menus et le choix des plats restent au joueur 1. Il peut aussi s'arrêter seul, avec + ou X." : "Chacun sa manette, ou un Joy-Con chacun. Un ami vous rejoint dans cette partie : il cuisine, sert et descend au donjon avec vous. Les monstres sont plus solides, mais on peut se relever l'un l'autre.", x, y + X_(32), w, X_(18), C4(0x7a6248, 1));
+    texteBloc(A_DEUX ? "Il partage votre bourse, votre sac et votre armoire, mais il a son corps et sa tenue. Il les change ici, ou avec + ou X sur sa manette ; au donjon, L et R changent son arme." : "Chacun sa manette, ou un Joy-Con chacun. Un ami vous rejoint dans cette partie : il cuisine, sert et descend au donjon avec vous. Les monstres sont plus solides, mais on peut se relever l'un l'autre.", x, y + X_(32), w, X_(18), C4(0x7a6248, 1));
 }
 /* à chaque image, avant le reste */
 static void duoMaj(void) {
-    if (!A_DEUX) return; incarner(0); if (ARME2 < 0 || ARME2 >= P.ninv || PIE[P.inv[ARME2].e.piece].em != EM_ARME) { ARME2 = duoArme(); STATS_VIEUX = TENUE_VIEUX = 1; }
+    if (!A_DEUX) return; incarner(0); duoSuivre();
     if (STATS_VIEUX || TENUE_VIEUX) { int t = TENUE_VIEUX; incarner(1); statsCalculer(); if (t) herosRefaire(); incarner(0); STATS_VIEUX = TENUE_VIEUX = 0; }
     int libre = !MN.on && !Q.on && !BILAN.on && !SV.fini, perdue = !MANETTE2 ? 2 : !MANETTE && !J1_CLAVIER ? 1 : 0;
     if (!perdue) DUO.absent = 0;
     if (perdue && libre && !DUO.absent && !AUTOTEST) { char t[90]; DUO.absent = 1; snprintf(t, sizeof t, "La manette du joueur %d s'est débranchée", perdue); question(QU_DUO, t); option("Continuer : appuyez sur un bouton pour la reprendre"); option("Arrêter de jouer à deux"); }
-    else if (IN2.menu && libre) { incarner(1); question(QU_DUO, "Joueur 2 : une pause ?"); option("Continuer"); option("Arrêter de jouer à deux"); IN.menu = 0; incarner(0); sfx_menu(); }
+    else if (IN2.menu && libre) { incarner(1); question(QU_DUO, "Joueur 2 : une pause ?"); option("Continuer"); if (!SV.on) option("Mon équipement"); if (!SV.on && ETAT == E_AUBERGE) option("Mon corps et mon allure"); option("Arrêter de jouer à deux"); IN.menu = 0; incarner(0); sfx_menu(); }
+}
+/* ses pages du menu : les mêmes que celles du premier (menus.h), à sa place ; les deux manettes et le doigt y répondent */
+static void duoHabiller(int page, int par) { MN.on = 1; MN.page = page; MN.qui = 1; MN.par = par; MN.sel = MN.haut = MN.etages = 0; MN.defil = 0; }
+static void duoRepondre(int c) { if (c == Q.n - 1) duoQuitter(); else if (c > 0) duoHabiller(c == 1 ? PG_EQUIP : PG_ALLURE, 1); }
+static void duoMenu(void) {
+    if (!A_DEUX || !MN.qui) { menuDessiner(); return; }
+    incarner(1); IN.a |= IN2.a; IN.b |= IN2.b; IN.y |= IN2.y; IN.menu |= IN2.menu; IN.lb |= IN2.lb; IN.rb |= IN2.rb; IN.haut |= IN2.haut; IN.bas |= IN2.bas; IN.gauche |= IN2.gauche; IN.droite |= IN2.droite; IN.tap = IN2.tap; IN.tx = IN2.tx; IN.ty = IN2.ty; IN.glisse = IN2.glisse;
+    menuDessiner(); incarner(0);
+}
+/* la page « Joueurs », à deux : 1, c'est fait ; 2, changer de joueur */
+static int duoChoix(float cx, float cw, float bas, int valide, int act2) {
+    static const char *T[4] = {"Équipement du joueur 2", "Corps du joueur 2", "Changer de joueur", "Arrêter à deux (Y)"}; float bw = cw / 2 - X_(6); int c = -1; if (MN.sel > 3) MN.sel = 0;
+    if (!Q.on) { if (IN.bas) { MN.sel = (MN.sel + 1) % 4; sfx_move(); } if (IN.haut) { MN.sel = (MN.sel + 3) % 4; sfx_move(); } }
+    for (int i = 0; i < 4; i++) if (bouton(T[i], cx + (i & 1) * (bw + X_(12)), bas + X_(4) - (i < 2 ? X_(62) : 0), bw, X_(52), i < 2 ? 0x3a78c2 : i == 2 ? 0x3f8a3a : 0x9a6a1c, i == MN.sel) && !Q.on) c = i;
+    if (valide) c = MN.sel; if (act2) c = 3; if (c < 0) return 0; IN.a = IN.y = IN.tap = 0; if (c == 2) return 2;
+    if (c == 3) { MN.on = 0; sauvegarder(); duoQuitter(); } else { duoHabiller(c ? PG_ALLURE : PG_EQUIP, 0); sfx_ok(); } return 1;
+}
+/* la page « Allure » : une ligne par choix, gauche et droite (ou les flèches, au doigt) */
+static void duoAllure(float cx, float cy, float cw, float bas) {
+    if (MN.sel >= AL_N) MN.sel = 0; int d = 0, l = MN.sel; if (!Q.on) { if (IN.bas) { l = (l + 1) % AL_N; sfx_move(); } if (IN.haut) { l = (l + AL_N - 1) % AL_N; sfx_move(); } if (IN.gauche) d = -1; if (IN.droite || IN.a) d = 1; } MN.sel = l;
+    float lh = (bas + X_(20) - cy) / AL_N; for (int k = 0; k < AL_N; k++) {
+        float y = cy + k * lh, h = lh - X_(6), f = fminf(h - X_(8), X_(44)), xg = cx + cw * .3f, xd = cx + cw - f - X_(8), fy = y + (h - f) / 2, m = (xg + f + xd) / 2; int v = ALLURE2[k], n = allureN(k); rectR(cx, y, cw, h, X_(10), C4(k == l ? 0xf3cf87 : 0xf6e6c6, 1)); texte(AL_NOM[k], cx + X_(14), y + h / 2 - X_(13), X_(20), C4(ENCRE, 1));
+        if (zone(cx, y, cw, h)) { MN.sel = l = k; d = 0; } if (bouton("<", xg, fy, f, f, 0x7a4f2c, 0)) d = -1; if (bouton(">", xd, fy, f, f, 0x7a4f2c, 0)) d = 1;
+        if (AL_COULEUR(k)) { float p = fminf((xd - xg - f - X_(12)) / n, X_(40)), x0 = m - p * (n - 1) / 2, r = fminf(p, h) * .36f; for (int i = 0; i < n; i++) { if (i == v) disque(x0 + i * p, y + h / 2, r + X_(5), C4(0x3a78c2, 1)); disque(x0 + i * p, y + h / 2, r + X_(1.5f), C4(0x7a4f2c, 1)); disque(x0 + i * p, y + h / 2, r, C4(AL[k][i].v, 1)); if (zone(x0 + i * p - p / 2, y, p, h)) d = i - v; } }
+        else texteC(AL[k][v].nom, m, y + h / 2 - X_(13), X_(20), C4(ENCRE, 1)); }
+    if (d) { int n = allureN(l); ALLURE2[l] = ((ALLURE2[l] + d) % n + n) % n; herosRefaire(); sfx_move(); }
+    aide("Haut/bas : choisir · Gauche/droite : changer · B : terminé", cx, bas + X_(32));
 }
 /* une question ouverte par le deuxième joueur : c'est lui qui répond (le doigt, sur l'écran, marche toujours) ; le bilan se ferme par l'un ou l'autre */
 static void duoReponse(void) {

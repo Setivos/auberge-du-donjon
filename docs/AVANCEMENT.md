@@ -105,12 +105,19 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Fait (lot 16)
 - **Jouer à deux sur la même console** : page « Joueurs » du menu, « Jouer à deux » (Y). Chacun appuie sur A de sa manette ; sur la Switch, le jeu ouvre d'abord l'écran des manettes de la console (deux manettes, ou un Joy-Con chacun). Sur PC et téléphone, le premier peut garder le clavier ou le doigt. On arrête au même endroit, ou avec + (X) sur la deuxième manette.
-- **Au donjon** : même écran, une vie et une arme chacun ; l'équipement porté, le sac, l'or et les tisanes sont communs. Un joueur à terre se relève quand l'autre reste à côté de lui ; la descente ne s'arrête que si les deux tombent. Celui qui traîne trop loin est ramené. Les monstres ont plus de vie (`duo_monstres_pv`).
+- **Au donjon** : même écran, une vie et une arme chacun ; le sac, l'or, l'armoire et les tisanes sont communs (tenue du joueur 2 : lot 17). Un joueur à terre se relève quand l'autre reste à côté de lui ; la descente ne s'arrête que si les deux tombent. Celui qui traîne trop loin est ramené. Les monstres ont plus de vie (`duo_monstres_pv`).
 - **À l'auberge** : deux cuisiniers, chacun ses mains, dans la même salle.
-- La partie est celle du premier joueur ; le deuxième (en bleu, couette brune) n'a rien à créer. Seul, rien ne change : mêmes graines, mêmes descentes qu'avant.
+- La partie est celle du premier joueur ; le deuxième n'a rien à créer. Seul, rien ne change : mêmes graines, mêmes descentes qu'avant.
 - Une descente à deux ne compte pas pour le défi du jour.
 - Équilibre : six graines, trois descentes chacune, 8,7 étages en moyenne pour un robot seul, 8,8 pour deux (`AUBERGE_DUO=1` avec le test `equilibre`).
 - `source/duo.h`, test `duo` (deux manettes simulées). Les variables du héros sont toujours celles du joueur `QUI` ; `incarner` les échange avec celles de l'autre.
+
+## Fait (lot 17)
+- **Le joueur 2 choisit son corps** : taille, carrure, peau, coiffure, cheveux, yeux et barbe, page « Allure ». Et **son équipement** : il porte ce qu'il veut de l'armoire commune, avec ses propres statistiques, et peut teindre ce qu'il porte.
+- Il ouvre ses pages avec + ou X sur sa manette ; le premier peut aussi l'habiller depuis la page « Joueurs ». Les deux manettes et le doigt répondent. Au donjon, il peut changer d'équipement, pas de corps.
+- Là où il n'a rien choisi, il porte la même pièce que le premier, en bleu, et le suit quand il en change ; une pièce à lui garde ses teintes. Les deux peuvent porter la même pièce. Vendre et améliorer restent au premier, et une pièce portée par l'un ou l'autre ne se vend pas.
+- Tout est gardé dans la partie (`joueur2`, et `porte2` sur les pièces) ; sans joueur 2, la partie ne contient rien de plus. Une console restée à une version plus ancienne garde le corps, mais oublie la tenue.
+- `source/allure.h` (les choix), `source/duo.h` (les pages), test `duo`.
 
 ## Pas encore fait
 - **À deux** : pas essayé sur une vraie Switch, ni avec un Joy-Con chacun ; images par seconde non mesurées. L'or d'un service à deux n'est pas rééquilibré.
