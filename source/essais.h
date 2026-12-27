@@ -178,7 +178,25 @@ static int essaiDuo(void) {
     if (k < 701) return 0; SDL_Log("service à deux : %d servis, %d partis, en %.0f s", SV.servis, SV.partis, SV.t); verifier(DUO_SERVI == 3 && SV.servis > 3, "les deux servent en salle"); duoQuitter(); verifier(!A_DEUX && SV.on, "seul de nouveau, le service continue"); return 1;
 #undef APPUI
 }
+/* une manette qui se débranche pendant un appui : la console oublie de dire que le bouton est relâché (manette.h) */
+static int essaiManettes(void) {
+    static int k, n; static float x; static Uint32 t0; k++; SANS_DESSIN = 1; P.pv = (int)S.pvMax; PV2 = (int)S2.pvMax;
+    if (k == 1) { P.tuto = 6; NAS.adresse[0] = 0; SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1"); for (int j = 0; j < 2; j++) FAUX[j] = SDL_JoystickOpen(SDL_JoystickAttachVirtual(SDL_JOYSTICK_TYPE_GAMECONTROLLER, SDL_CONTROLLER_AXIS_MAX, SDL_CONTROLLER_BUTTON_MAX, 0)); verifier(FAUX[0] && FAUX[1], "deux manettes de test"); ETAT = E_AUBERGE; aubergeEntrer(); }
+    SDL_GameController *g0 = FAUX[0] ? manetteDe(SDL_JoystickInstanceID(FAUX[0])) : NULL, *g1 = FAUX[1] ? manetteDe(SDL_JoystickInstanceID(FAUX[1])) : NULL; int seule1 = 1 << SDL_JoystickInstanceID(FAUX[1]);
+    if (k == 5) { duoCommencer(g0, g1, 0); descendreMaintenant(1); NBET = 0; memset(D.c, DC_SOL, sizeof D.c); H.x = 30; H2.x = 32; H.z = H2.z = 40; D.no = 0; D.sx = D.sy = 1; }
+    if (k == 8) { fauxBouton(1, SDL_CONTROLLER_BUTTON_A, 1); SDL_JoystickSetVirtualAxis(FAUX[1], SDL_CONTROLLER_AXIS_LEFTX, 20000); } if (k == 40) verifier(H2.combo > 1 && H2.x > 32.2f && H.coup < 0, "A tenu : le joueur 2 frappe sans s'arrêter, et lui seul");
+    if (k == 41) ESSAI_ABSENTE = seule1;      /* débranchée, A enfoncé et stick penché : SDL n'en saura rien */
+    if (k == 75) { x = H2.x; n = 0; } if (k > 75 && k <= 110) n += H2.coup >= 0; if (k == 110) { verifier(!n && H2.x == x, "débranchée pendant l'appui, elle ne frappe ni ne marche toute seule"); t0 = SDL_GetTicks(); }
+    if (k == 111 && MANETTE2 && SDL_GetTicks() - t0 < 4000) { k--; SDL_Delay(5); return 0; }
+    if (k == 111) verifier(!MANETTE2 && MANETTE == g0 && A_DEUX, "au bout d'un moment, sa place se reprend");
+    if (k == 112) { ESSAI_ABSENTE = 0; SDL_JoystickSetVirtualAxis(FAUX[1], SDL_CONTROLLER_AXIS_LEFTX, 0); } if (k == 116) { verifier(H2.coup < 0 && !manetteTient(g1, SDL_CONTROLLER_BUTTON_A), "revenue, le vieil appui ne compte toujours pas"); fauxBouton(1, SDL_CONTROLLER_BUTTON_A, 0); }
+    if (k == 120) fauxBouton(1, SDL_CONTROLLER_BUTTON_A, 1); if (k == 124) verifier(MANETTE2 == g1 && H2.coup >= 0 && H.coup < 0, "un appui la rend au joueur 2, et A frappe de nouveau"); if (k == 126) fauxBouton(1, SDL_CONTROLLER_BUTTON_A, 0);
+    if (k == 130) { duoQuitter(); fauxBouton(0, SDL_CONTROLLER_BUTTON_A, 1); } if (k == 134) { verifier(MANETTE == g0 && btTenu(BT_A), "seul, A tenu compte"); ESSAI_ABSENTE = 1 << SDL_JoystickInstanceID(FAUX[0]); } if (k == 136) verifier(!btTenu(BT_A), "seul aussi, une manette débranchée ne tient plus rien"); if (k == 137) ESSAI_ABSENTE = 0;
+    if (k == 139) { verifier(!btTenu(BT_A), "même une fois revenue"); fauxBouton(0, SDL_CONTROLLER_BUTTON_A, 0); } if (k == 142) fauxBouton(0, SDL_CONTROLLER_BUTTON_A, 1); if (k == 145) { verifier(btTenu(BT_A), "et l'appui suivant marche"); fauxBouton(0, SDL_CONTROLLER_BUTTON_A, 0); return 1; }
+    return 0;
+}
 static int essais(const char *t) {
+    if (!strcmp(t, "manettes")) return essaiManettes();
     if (!strcmp(t, "duo")) return essaiDuo();
     if (!strcmp(t, "depart")) return essaiDepart();
     if (!strcmp(t, "joueurs")) return essaiJoueurs();

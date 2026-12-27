@@ -119,6 +119,11 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Tout est gardé dans la partie (`joueur2`, et `porte2` sur les pièces) ; sans joueur 2, la partie ne contient rien de plus. Une console restée à une version plus ancienne garde le corps, mais oublie la tenue.
 - `source/allure.h` (les choix), `source/duo.h` (les pages), test `duo`.
 
+## Fait (correction du bouton A)
+- **Le bouton A qui restait enfoncé** : si une manette se débranche ou change de forme (Joy-Con détaché, remis, en veille) pendant un appui, le pilote SDL de la Switch oublie le relâchement et croit le bouton tenu pour toujours. Le héros frappait sans fin dès l'arrivée au donjon. `manette.h` demande maintenant à la console si un bouton est vraiment appuyé, et ne croit plus une manette partie (ni ses boutons, ni ses sticks).
+- **À deux**, une manette partie depuis une seconde libère sa place : le jeu le dit, et un appui sur n'importe quelle manette libre la reprend. Avant, la Switch ne l'annonçait jamais.
+- Cause lue dans le SDL de devkitPro et rejouée sur PC (test `manettes`), pas encore revue sur une vraie Switch. Après une coupure, le tout premier appui sur le bouton resté coincé peut ne pas compter.
+
 ## Pas encore fait
 - **À deux** : pas essayé sur une vraie Switch, ni avec un Joy-Con chacun ; images par seconde non mesurées. L'or d'un service à deux n'est pas rééquilibré.
 - **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.

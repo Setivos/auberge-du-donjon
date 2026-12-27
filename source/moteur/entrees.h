@@ -46,11 +46,11 @@ static int btDepuisSDL(int b) {
 }
 static int btTenu(int bt) {          /* ce bouton est-il tenu ? (ZL et ZR sont des gâchettes) */
     if (!MANETTE) return 0;
-    if (bt == BT_ZL) return SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_TRIGGERLEFT) > 16000;
-    if (bt == BT_ZR) return SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) > 16000;
+    if (bt == BT_ZL) return manetteTient(MANETTE, MANETTE_ZL);
+    if (bt == BT_ZR) return manetteTient(MANETTE, MANETTE_ZR);
     static const int SDLB[BT_N] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B, SDL_CONTROLLER_BUTTON_X, SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_LEFTSHOULDER,
         SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, -1, -1, SDL_CONTROLLER_BUTTON_START, SDL_CONTROLLER_BUTTON_BACK};
-    return bt >= 0 && bt < BT_N && SDLB[bt] >= 0 && SDL_GameControllerGetButton(MANETTE, SDLB[bt]);
+    return bt >= 0 && bt < BT_N && SDLB[bt] >= 0 && manetteTient(MANETTE, SDLB[bt]);
 }
 /* les touches choisies avant la version où les boutons de la Switch ont repris leur vrai nom (manette.h) : elles restent sur le même
    bouton de la manette, donc A et B, X et Y changent de nom ; une touche de départ reste celle de départ */
@@ -233,27 +233,29 @@ static void entreesStick(float dt, int menu) {
 }
 /* les commandes tenues sur la manette, ajoutées à IN */
 static void entreesManette(void) {
-    if (MANETTE) for (int b = SDL_CONTROLLER_BUTTON_DPAD_UP; b <= SDL_CONTROLLER_BUTTON_DPAD_RIGHT; b++) if (SDL_GameControllerGetButton(MANETTE, (SDL_GameControllerButton)b)) IN.fleches = 1;
+    if (manetteEtat(MANETTE) < 0) return;      /* (débranchée : ses sticks aussi restent où ils étaient) */
+    if (MANETTE) for (int b = SDL_CONTROLLER_BUTTON_DPAD_UP; b <= SDL_CONTROLLER_BUTTON_DPAD_RIGHT; b++) if (manetteTient(MANETTE, b)) IN.fleches = 1;
     if (MANETTE) {
         for (int k = 0; k < 2; k++) if (!btTenu(k ? BT_ZR : BT_ZL)) gachettes[k] = 0;      /* (relâchée sans qu'on l'ait vu : le prochain appui compte) */
         float sx, sy; int seul = manetteStick(MANETTE, &sx, &sy);
         if (fabsf(sx) > 0.2f || fabsf(sy) > 0.2f) { IN.mx += sx; IN.my += sy; }
         if (sx * sx + sy * sy > 0.96f * 0.96f) IN.courir = 1;      /* stick poussé à fond */
         if (btTenu(touches[ACT_COURIR])) IN.courir = 1;
-        if (!seul && SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_LEFT)) IN.mx -= 1;
-        if (!seul && SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_RIGHT)) IN.mx += 1;
-        if (!seul && SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_UP)) IN.my -= 1;
-        if (!seul && SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_DOWN)) IN.my += 1;
+        if (!seul && manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_LEFT)) IN.mx -= 1;
+        if (!seul && manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_RIGHT)) IN.mx += 1;
+        if (!seul && manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_UP)) IN.my -= 1;
+        if (!seul && manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_DOWN)) IN.my += 1;
         float rx = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_RIGHTX) / 32767.f;
         if (!seul && fabsf(rx) > 0.2f) IN.cam += rx;
         float ry = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_RIGHTY) / 32767.f;
         if (!seul && fabsf(ry) > 0.3f) IN.zoomTenu += ry;                   /* stick droit vers le haut : plus près ; vers le bas : plus loin */
-        if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_LEFTSHOULDER)) IN.cam -= 1;
-        if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)) IN.cam += 1;
+        if (manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_LEFTSHOULDER)) IN.cam -= 1;
+        if (manetteTient(MANETTE, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)) IN.cam += 1;
     }
 }
 /* après les événements : les commandes « tenues » */
 static void entreesTenues(void) {
+    manettesVerifier();
     if (A_DEUX) { entreesEchanger(); IN.mx = IN.my = IN.cam = 0; IN.courir = 0; IN.zoomTenu = 0; entreesManette(); float l = sqrtf(IN.mx * IN.mx + IN.my * IN.my); if (l > 1) { IN.mx /= l; IN.my /= l; } entreesEchanger(); }
     IN.mx = IN.my = IN.cam = 0; IN.courir = 0; IN.zoomTenu = 0;
     const Uint8 *k = SDL_GetKeyboardState(NULL);
