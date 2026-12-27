@@ -70,8 +70,10 @@ static int LISON_OBJ = -1;
 /* ---- les statistiques : tout ce que donnent l'équipement, les affixes, les panoplies et le plat, additionné par nom d'effet ---- */
 static struct Sta { char k[24]; float v; } STAS[2][90], *STA = STAS[0], *STA2 = STAS[1]; static int NSTA, NSTA2;      /* les « 2 » : ceux de l'autre joueur, à deux (duo.h) */
 static struct Stats { float atq, def, pvMax, crit, vite, marche, vol, roulade; int fam, coup, sac; } S, S2;
-static int PV2, ARME2 = -1, STATS_VIEUX, TENUE_VIEUX;      /* la vie et l'arme du joueur 2 ne sont pas dans la partie ; …_VIEUX : l'équipement a changé, à refaire pour lui aussi */
+static int PV2, PORTE_2[EM_N] = {-1, -1, -1, -1, -1}, SUIT2 = -1, STATS_VIEUX, TENUE_VIEUX;      /* PORTE_2 : ce que porte le joueur 2 ; SUIT2 : un bit par emplacement où il met la même chose que le premier (jamais l'arme) ; …_VIEUX : l'équipement a changé, à refaire pour lui aussi */
+#define ARME2 PORTE_2[EM_ARME]
 static void incarner(int q);
+static void joueur2Neuf(void) { for (int e = 0; e < EM_N; e++) PORTE_2[e] = -1; SUIT2 = -1; allureOrigine(); }
 static void staPlus(const char *k, float v) { for (int i = 0; i < NSTA; i++) if (!strcmp(STA[i].k, k)) { STA[i].v += v; return; } if (NSTA < 90) { COPIE(STA[NSTA].k, k); STA[NSTA++].v = v; } }
 static float st(const char *k) { for (int i = 0; i < NSTA; i++) if (!strcmp(STA[i].k, k)) return STA[i].v; return 0; }
 static InvE *porteE(int em) { return P.porte[em] >= 0 && P.porte[em] < P.ninv ? &P.inv[P.porte[em]] : NULL; }
@@ -98,7 +100,7 @@ static void statsCalculer(void) {
 static int xpPour(int n) { return 40 + n * n * 14; }
 static int sacCases(void) { int n = 0; for (int i = 0; i < NOBJ; i++) n += P.sac[i] > 0; return n; }
 static int invAjouter(Equip e) { if (e.piece < 0) return -1; if (P.ninv >= MAX_INV) return -1; InvE i = {e, 0, 1, 0}; P.inv[P.ninv] = i; return P.ninv++; }
-static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } if (ARME2 == k) ARME2 = -1; else if (ARME2 > k) ARME2--; for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
+static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } for (int e = 0; e < EM_N; e++) if (PORTE_2[e] == k) { PORTE_2[e] = -1; SUIT2 |= 1 << e; } else if (PORTE_2[e] > k) PORTE_2[e]--; for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
 static int prixEquip(const InvE *i) { return (int)((8 + PIE[i->e.piece].niv * 4) * (1 + i->e.rarete * 1.1f) * (1 + .2f * i->plus)); }
 static int prixVente(const InvE *i) { return (int)fmaxf(1, prixEquip(i) * RG.mVente * (1 + employe("baptiste") / 100.f)); }
 static int prixPlus(const InvE *i) { return (int)(fmaxf(.1f, 1 - employe("baptiste") / 100.f) * (20 + PIE[i->e.piece].niv * 9) * (1 + i->plus * .7f) * (1 + i->e.rarete * .4f)); }
@@ -106,7 +108,7 @@ static int teinteGagner(const char *obt) { int n = 0; for (int i = 0; i < NTEI; 
 static int recettePossible(int r, const int *stock) { int n = 99; for (int k = 0; k < REC[r].n; k++) { int q = stock[REC[r].ing[k]] / REC[r].qte[k]; if (q < n) n = q; } return n; }
 
 static void partieNouvelle(void) {
-    cJSON_Delete(AUTRES); AUTRES = NULL;
+    cJSON_Delete(AUTRES); AUTRES = NULL; joueur2Neuf();
     memset(&P, 0, sizeof P); P.niveau = 1; P.po = 60; P.tisanes = 3; P.plat = P.platMira = P.habitue = P.colRec = -1; P.service = 1; for (int s = 0; s < DE_N; s++) P.decorMis[s] = -1; P.amiInvite = -1; P.heure = RJ.lever * 60; MATINAUX.n = 0; P.id = AUTOTEST ? 4242 : (unsigned)time(NULL) ^ (unsigned)SDL_GetPerformanceCounter(); for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
     static const char *D[] = {"couteau-d-office", "toque-de-commis", "tablier-de-commis", "sabots-de-cuisine", "rouleau-a-patisserie"};
     for (int k = 0; k < 5; k++) { int p = pieceDe(D[k]); if (p < 0) continue; Equip e; memset(&e, 0, sizeof e); e.piece = p; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[p].teinte[m]; int i = invAjouter(e); P.inv[i].neuf = 0; if (k < 4) P.porte[PIE[p].em] = i; }
@@ -153,7 +155,9 @@ static void partieEcrire(void) {
     a = cJSON_AddArrayToObject(j, "menage"); for (int k = 0; k < 2; k++) cJSON_AddItemToArray(a, cJSON_CreateNumber(P.menage[k]));
     a = cJSON_AddArrayToObject(j, "equipement"); for (int i = 0; i < P.ninv; i++) { InvE *v = &P.inv[i]; cJSON *o = cJSON_CreateObject(), *q; cJSON_AddStringToObject(o, "id", PIE[v->e.piece].id); cJSON_AddStringToObject(o, "rarete", RAR[v->e.rarete].id); cJSON_AddNumberToObject(o, "plus", v->plus); if (v->neuf) cJSON_AddTrueToObject(o, "neuf"); if (v->prise) cJSON_AddTrueToObject(o, "prise");
         q = cJSON_AddObjectToObject(o, "affixes"); for (int k = 0; k < 4; k++) if (v->e.aff[k] >= 0) cJSON_AddNumberToObject(q, AFF[v->e.aff[k]].id, v->e.val[k]); q = cJSON_AddArrayToObject(o, "teintes"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(TEI[v->e.teinte[k]].id));
-        for (int e = 0; e < EM_N; e++) if (P.porte[e] == i) cJSON_AddTrueToObject(o, "porte"); cJSON_AddItemToArray(a, o); }
+        for (int e = 0; e < EM_N; e++) { if (P.porte[e] == i) cJSON_AddTrueToObject(o, "porte"); if (PORTE_2[e] == i && (e == EM_ARME || !(SUIT2 >> e & 1))) cJSON_AddTrueToObject(o, "porte2"); } cJSON_AddItemToArray(a, o); }
+    { int nu = 0; for (int e = 1; e < EM_N; e++) nu |= PORTE_2[e] < 0 && !(SUIT2 >> e & 1); if (nu || allureChoisie()) {      /* le joueur 2 : son corps, et là où il a choisi de ne rien mettre */
+        a = cJSON_AddObjectToObject(j, "joueur2"); cJSON *q = cJSON_AddObjectToObject(a, "allure"); for (int k = 0; k < AL_N; k++) cJSON_AddStringToObject(q, AL_ID[k], AL[k][ALLURE2[k]].id); q = cJSON_AddArrayToObject(a, "sans"); for (int e = 1; e < EM_N; e++) if (PORTE_2[e] < 0 && !(SUIT2 >> e & 1)) cJSON_AddItemToArray(q, cJSON_CreateString(EM_ID[e])); } }
     a = cJSON_AddObjectToObject(j, "banquet"); cJSON_AddNumberToObject(a, "reste", P.banqN); cJSON_AddNumberToObject(a, "attente", P.banqAttente); if (P.banqN) { cJSON *q = cJSON_AddArrayToObject(a, "plats"); for (int k = 0; k < 3; k++) cJSON_AddItemToArray(q, cJSON_CreateString(REC[P.banq[k]].id)); }
     a = cJSON_AddObjectToObject(j, "demandes"); for (int i = 0; i < 12; i++) if (P.quete[i]) { cJSON *o = cJSON_AddObjectToObject(a, CLIENT_ID[i]); cJSON_AddNumberToObject(o, "etat", P.quete[i]); cJSON_AddNumberToObject(o, "avant", P.queteB[i]); }
     a = cJSON_AddObjectToObject(j, "metier"); for (int i = 0; i < NEMP; i++) if (P.eqXp[i]) cJSON_AddNumberToObject(a, EMP[i].id, P.eqXp[i]); { cJSON *x; cJSON_ArrayForEach(x, cJSON_GetObjectItem(AUTRES, "metier")) if (!connu("equipe", x->string)) cJSON_AddItemToObject(a, x->string, cJSON_Duplicate(x, 1)); }
@@ -165,6 +169,7 @@ static void partieEcrire(void) {
 static void sauvegarder(void) { int q = QUI; incarner(0); partieEcrire(); incarner(q); }      /* (toujours la vie et l'arme du premier) */
 static int partieCharger(void) {
     cJSON *j = partieLire(JOUEUR), *a, *o; if (!j) return 0;
+    joueur2Neuf(); a = cJSON_GetObjectItem(j, "joueur2"); for (int k = 0; k < AL_N; k++) { int v = allureDe(k, jstr(cJSON_GetObjectItem(a, "allure"), AL_ID[k], "")); if (v >= 0) ALLURE2[k] = v; } cJSON_ArrayForEach(o, cJSON_GetObjectItem(a, "sans")) for (int e = 1; e < EM_N; e++) if (o->valuestring && !strcmp(EM_ID[e], o->valuestring)) SUIT2 &= ~(1 << e);
     memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); P.habitue = recetteDe(jstr(j, "habitue", "")); for (int i = 0; i < 12; i++) { o = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "clients"), CLIENT_ID[i]); P.cliServis[i] = (int)jnum(o, "servis", 0); P.cliCoeurs[i] = (int)jnum(o, "coeurs", 0); } for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
 #define N(k, d) P.k = (int)jnum(j, #k, d)
     N(po, 0); N(niveau, 1); N(xp, 0); N(pv, 100); N(tisanes, 3); N(renom, 0); N(pitie, 0); N(jour, 0); N(descentes, 0); N(record, 0); N(recordJour, 0); N(services, 0); N(service, 1); N(tuto, 0); N(boude, 0); N(heure, RJ.lever * 60); P.heure = ((P.heure % 1440) + 1440) % 1440; MATINAUX.n = 0;
@@ -190,8 +195,8 @@ static int partieCharger(void) {
     a = cJSON_GetObjectItem(j, "menage"); for (int k = 0; k < 2; k++) { o = cJSON_GetArrayItem(a, k); P.menage[k] = o ? o->valueint : 0; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipement")) { int p = pieceDe(jstr(o, "id", "")); if (p < 0 || P.ninv >= MAX_INV) continue; InvE v; memset(&v, 0, sizeof v); v.e.piece = p; v.e.rarete = rareteDe(jstr(o, "rarete", "")); v.plus = (int)jnum(o, "plus", 0); v.neuf = cJSON_IsTrue(cJSON_GetObjectItem(o, "neuf")); v.prise = cJSON_IsTrue(cJSON_GetObjectItem(o, "prise")); int k = 0; for (int m = 0; m < 4; m++) v.e.aff[m] = -1;
         cJSON *q; cJSON_ArrayForEach(q, cJSON_GetObjectItem(o, "affixes")) { int af = affixeDe(q->string); if (af >= 0 && k < 4) { v.e.aff[k] = af; v.e.val[k++] = q->valueint; } } for (int m = 0; m < 3; m++) { int te = teinteDe(cJSON_GetStringValue(cJSON_GetArrayItem(cJSON_GetObjectItem(o, "teintes"), m))); v.e.teinte[m] = te >= 0 ? te : PIE[p].teinte[m]; }
-        if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte"))) P.porte[PIE[p].em] = P.ninv; P.inv[P.ninv++] = v; }
-    cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira"); cJSON_DeleteItemFromObject(j, "habitue");      /* (les seules clés connues qui peuvent manquer) */
+        if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte"))) P.porte[PIE[p].em] = P.ninv; if (cJSON_IsTrue(cJSON_GetObjectItem(o, "porte2"))) { PORTE_2[PIE[p].em] = P.ninv; SUIT2 &= ~(1 << PIE[p].em); } P.inv[P.ninv++] = v; }
+    cJSON_Delete(AUTRES); AUTRES = j; cJSON_DeleteItemFromObject(j, "plat"); cJSON_DeleteItemFromObject(j, "platMira"); cJSON_DeleteItemFromObject(j, "habitue"); cJSON_DeleteItemFromObject(j, "joueur2");      /* (les seules clés connues qui peuvent manquer) */
     teinteGagner("départ"); statsCalculer(); if (P.pv < 1) P.pv = (int)S.pvMax; return 1;
 }
 /* un nouveau jour : le donjon se renouvelle, le potager donne, la vie revient */
