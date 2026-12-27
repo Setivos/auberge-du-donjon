@@ -24,7 +24,7 @@ static void joueursLancer(void) {
 static void continuer(void) { ETAT = E_AUBERGE; if (jourVerifier()) { nouveauJourDire(); matinDire(); sauvegarder(); } aubergeEntrer(); }
 /* finir ce que le joueur d'avant avait en cours avec le NAS, avant de changer de partie : sa réponse ne doit pas arriver chez le suivant */
 static void joueurDetacher(void) {
-    defiFinir(); if (PARTIE_LA) defiMaj(0); free(DEFI.reponse); DEFI.reponse = NULL; DEFI.pret = 0; DEFI.recu = DEFI.rate = DEFI.total = DEFI.rang = DEFI.n = DEFI.envoi = 0; DEFI.essai = 0; DEFI.hier[0] = 0; partageFinir(); partageOublier();
+    duoQuitter(); defiFinir(); if (PARTIE_LA) defiMaj(0); free(DEFI.reponse); DEFI.reponse = NULL; DEFI.pret = 0; DEFI.recu = DEFI.rate = DEFI.total = DEFI.rang = DEFI.n = DEFI.envoi = 0; DEFI.essai = 0; DEFI.hier[0] = 0; partageFinir(); partageOublier();
     NOUVELLE = 0; MATIN_N = MATIN_OR = 0; LISON_OBJ = -1; PLAT_JOUR = -1; DEPART = 0; ARM.veut = -1; memset(MSG, 0, sizeof MSG);
 }
 /* passer à la partie de ce joueur (déjà enregistrée ou non) */

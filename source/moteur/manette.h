@@ -4,9 +4,13 @@
 #pragma once
 
 #define MAX_MANETTES 8
-static SDL_GameController *MANETTE, *MANETTE2;          /* celle du joueur 1 ; celle du joueur 2 (minijeux.h, multi.h) */
+static SDL_GameController *MANETTE, *MANETTE2;          /* celle du joueur 1 ; celle du joueur 2 (duo.h) */
 static SDL_GameController *MANETTES[MAX_MANETTES];      /* toutes celles qui sont branchées, ouvertes une seule fois ici */
-static int A_DEUX;           /* on joue à deux sur la console (main.c) : chacun garde sa manette */
+static int A_DEUX;           /* 1 : on joue à deux sur la console (duo.h) : chacun garde sa manette */
+static int QUI;              /* à deux : le joueur dont on s'occupe en ce moment (0 ou 1), voir incarner() dans duo.h */
+static int J1_CLAVIER;       /* à deux : le joueur 1 est au clavier ou au doigt, aucune manette n'est à lui */
+static int J2_CHERCHE;       /* l'écran « Jouer à deux » attend un appui : une manette touchée ne devient celle de personne */
+static SDL_GameController *APPUI_DE;     /* la manette qui a appuyé sur A à cette image */
 
 /* ---------------------------------------------------------------- le nom des boutons
    Le SDL de la Switch (devkitPro, 2.28.5) range les boutons d'après leur place sur une manette Xbox : son « A » est le bouton B de la
@@ -29,13 +33,13 @@ static void manetteArrivee(int i) {
 #ifdef __SWITCH__
     static int nommees; if (!nommees) nommees = manetteNommer(i) >= 0;      /* (les 8 ont le même nom) */
 #endif
-    for (int k = 0; k < MAX_MANETTES; k++) if (!MANETTES[k]) { MANETTES[k] = SDL_GameControllerOpen(i); if (!MANETTE) MANETTE = MANETTES[k]; return; }
+    for (int k = 0; k < MAX_MANETTES; k++) if (!MANETTES[k]) { MANETTES[k] = SDL_GameControllerOpen(i); if (!MANETTE && !A_DEUX && !J2_CHERCHE) MANETTE = MANETTES[k]; return; }
 }
 static void manettePartie(SDL_JoystickID id) {
     SDL_GameController *g = manetteDe(id); if (!g) return;
     for (int i = 0; i < MAX_MANETTES; i++) if (MANETTES[i] == g) MANETTES[i] = NULL;
     if (MANETTE2 == g) MANETTE2 = NULL;
-    if (MANETTE == g) { MANETTE = NULL; for (int i = 0; i < MAX_MANETTES && !MANETTE; i++) if (MANETTES[i] != MANETTE2) MANETTE = MANETTES[i]; }
+    if (MANETTE == g) { MANETTE = NULL; if (!A_DEUX) for (int i = 0; i < MAX_MANETTES && !MANETTE; i++) if (MANETTES[i] != MANETTE2) MANETTE = MANETTES[i]; }
     SDL_GameControllerClose(g);
 }
 static void manettesFermer(void) { for (int i = 0; i < MAX_MANETTES; i++) if (MANETTES[i]) { SDL_GameControllerClose(MANETTES[i]); MANETTES[i] = NULL; } MANETTE = MANETTE2 = NULL; }
@@ -43,15 +47,32 @@ static void manettesFermer(void) { for (int i = 0; i < MAX_MANETTES; i++) if (MA
 static void manette2Chercher(void) { for (int i = 0; i < MAX_MANETTES && !MANETTE2; i++) if (MANETTES[i] && MANETTES[i] != MANETTE) MANETTE2 = MANETTES[i]; }
 /* un événement de cette manette compte-t-il pour le joueur 1 ? « vrai » : un vrai geste (un bouton, un stick bien poussé), pas un stick qui
    tremble. Seul, la dernière manette touchée est la bonne (la Switch en annonce toujours 8, branchées ou non : une manette Pro
-   reconnue comme joueur 2 ne faisait rien du tout). À deux, celle du joueur 2 ne touche plus aux menus ni au héros du joueur 1. */
+   reconnue comme joueur 2 ne faisait rien du tout). À deux, chacun garde la sienne ; une manette touchée remplace celle qui s'est débranchée. */
 static int manetteJoueur1(SDL_JoystickID id, int vrai) {
     SDL_GameController *g = manetteDe(id);
     if (!g) return 0;
     if (g == MANETTE) return 1;
     if (!vrai) return 0;
-    if (A_DEUX) { MANETTE2 = g; return 0; }
+    if (J2_CHERCHE) return 0;
+    if (A_DEUX) { if (g == MANETTE2) return 0; if (!MANETTE && !J1_CLAVIER) { MANETTE = g; return 1; } if (!MANETTE2) MANETTE2 = g; return 0; }
     if (g == MANETTE2) MANETTE2 = MANETTE;
     MANETTE = g; return 1;
+}
+
+/* le stick gauche (x vers la droite, y vers le bas, de -1 à 1). Un Joy-Con seul se tient couché : son stick est lu directement et tourné,
+   sans compter sur le pilote de SDL. */
+static int manetteStick(SDL_GameController *g, float *x, float *y) {      /* renvoie 1 pour un Joy-Con seul */
+    *x = *y = 0; if (!g) return 0;
+#ifdef __SWITCH__
+    static PadState etat[MAX_MANETTES]; static int prets[MAX_MANETTES]; int i = (int)manetteId(g);      /* (le pilote numérote les manettes dans l'ordre des joueurs) */
+    if (i >= 0 && i < MAX_MANETTES) {
+        if (!prets[i]) { if (i) padInitialize(&etat[i], (HidNpadIdType)(HidNpadIdType_No1 + i)); else padInitialize(&etat[i], HidNpadIdType_No1, HidNpadIdType_Handheld); prets[i] = 1; }
+        padUpdate(&etat[i]); u32 st = padGetStyleSet(&etat[i]); int gauche = (st & HidNpadStyleTag_NpadJoyLeft) != 0, droite = (st & HidNpadStyleTag_NpadJoyRight) != 0;
+        if ((gauche || droite) && !(st & (HidNpadStyleTag_NpadFullKey | HidNpadStyleTag_NpadHandheld | HidNpadStyleTag_NpadJoyDual))) {
+            HidAnalogStickState s = padGetStickPos(&etat[i], gauche ? 0 : 1); float a = s.x / 32767.f, b = s.y / 32767.f; if (gauche) { *x = -b; *y = -a; } else { *x = b; *y = a; } return 1; }
+    }
+#endif
+    *x = SDL_GameControllerGetAxis(g, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f; *y = SDL_GameControllerGetAxis(g, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f; return 0;
 }
 
 /* ---------------------------------------------------------------- les appuis brefs

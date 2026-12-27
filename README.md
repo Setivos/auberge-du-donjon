@@ -6,6 +6,7 @@ On tient l'auberge le jour, on descend chercher les ingrédients la nuit. Jeu 3D
 - **43 monstres** (37 + 6 gardiens), 13 façons de se battre, chacun sa table de butin. **La façon de vaincre change l'ingrédient.**
 - **56 pièces d'équipement**, 6 familles d'armes, 5 raretés, 24 affixes, 5 panoplies, et **27 teintes sur 3 zones** par pièce, visibles en 3D sur le héros.
 - **L'auberge** : 49 recettes, 12 sortes de clients, un service à mener en temps réel, 15 agrandissements, 10 employés à embaucher, un potager, une salle à décorer et trois fêtes de saison.
+- **À deux sur la même console** : une manette ou un Joy-Con chacun, au donjon comme au service.
 - **Le défi du jour** : la première descente, classée entre toutes les consoles reliées au même NAS.
 - **La page d'admin** : les tables de butin (avec un simulateur), les monstres, recettes, prix et réglages, sans recompiler.
 

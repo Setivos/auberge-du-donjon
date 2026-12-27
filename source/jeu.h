@@ -68,8 +68,10 @@ static int panoplieMax(void) { int n = employe("fanette"); return n ? (n < 2 ? 2
 static int LISON_OBJ = -1;
 
 /* ---- les statistiques : tout ce que donnent l'équipement, les affixes, les panoplies et le plat, additionné par nom d'effet ---- */
-static struct { char k[24]; float v; } STA[90]; static int NSTA;
-static struct { float atq, def, pvMax, crit, vite, marche, vol, roulade; int fam, coup, sac; } S;
+static struct Sta { char k[24]; float v; } STAS[2][90], *STA = STAS[0], *STA2 = STAS[1]; static int NSTA, NSTA2;      /* les « 2 » : ceux de l'autre joueur, à deux (duo.h) */
+static struct Stats { float atq, def, pvMax, crit, vite, marche, vol, roulade; int fam, coup, sac; } S, S2;
+static int PV2, ARME2 = -1, STATS_VIEUX, TENUE_VIEUX;      /* la vie et l'arme du joueur 2 ne sont pas dans la partie ; …_VIEUX : l'équipement a changé, à refaire pour lui aussi */
+static void incarner(int q);
 static void staPlus(const char *k, float v) { for (int i = 0; i < NSTA; i++) if (!strcmp(STA[i].k, k)) { STA[i].v += v; return; } if (NSTA < 90) { COPIE(STA[NSTA].k, k); STA[NSTA++].v = v; } }
 static float st(const char *k) { for (int i = 0; i < NSTA; i++) if (!strcmp(STA[i].k, k)) return STA[i].v; return 0; }
 static InvE *porteE(int em) { return P.porte[em] >= 0 && P.porte[em] < P.ninv ? &P.inv[P.porte[em]] : NULL; }
@@ -79,7 +81,7 @@ static int panoplieN(int k) { int n = 0; for (int m = 0; m < 3; m++) for (int e 
 static int armeMemeSorte(const InvE *a, const InvE *b) { const Piece *p = &PIE[a->e.piece], *q = &PIE[b->e.piece]; return p->em == EM_ARME && q->em == EM_ARME && p->fam == q->fam && p->coup == q->coup; }
 static void armeNoter(void) { InvE *a = porteE(EM_ARME); if (!a || a->prise) return; for (int i = 0; i < P.ninv; i++) if (armeMemeSorte(&P.inv[i], a)) P.inv[i].prise = 0; a->prise = 1; }
 static void statsCalculer(void) {
-    armeNoter();
+    STATS_VIEUX = 1; if (!QUI) armeNoter();
     NSTA = 0; float a = 6 + P.niveau, d = 0; S.fam = FM_COUTEAU; S.coup = CO_TRANCHANT;
     for (int e = 0; e < EM_N; e++) { InvE *i = porteE(e); if (!i) continue; const Piece *p = &PIE[i->e.piece]; a += p->atq * puissance(i); d += p->def * puissance(i);
         staPlus(p->pouvoir, p->val); for (int k = 0; k < 4; k++) if (i->e.aff[k] >= 0) staPlus(AFF[i->e.aff[k]].effet, i->e.val[k]); if (e == EM_ARME) { S.fam = p->fam < 0 ? 0 : p->fam; S.coup = p->coup; } }
@@ -96,7 +98,7 @@ static void statsCalculer(void) {
 static int xpPour(int n) { return 40 + n * n * 14; }
 static int sacCases(void) { int n = 0; for (int i = 0; i < NOBJ; i++) n += P.sac[i] > 0; return n; }
 static int invAjouter(Equip e) { if (e.piece < 0) return -1; if (P.ninv >= MAX_INV) return -1; InvE i = {e, 0, 1, 0}; P.inv[P.ninv] = i; return P.ninv++; }
-static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
+static void invRetirer(int k) { for (int e = 0; e < EM_N; e++) { if (P.porte[e] == k) P.porte[e] = -1; else if (P.porte[e] > k) P.porte[e]--; } if (ARME2 == k) ARME2 = -1; else if (ARME2 > k) ARME2--; for (int i = k; i < P.ninv - 1; i++) P.inv[i] = P.inv[i + 1]; P.ninv--; }
 static int prixEquip(const InvE *i) { return (int)((8 + PIE[i->e.piece].niv * 4) * (1 + i->e.rarete * 1.1f) * (1 + .2f * i->plus)); }
 static int prixVente(const InvE *i) { return (int)fmaxf(1, prixEquip(i) * RG.mVente * (1 + employe("baptiste") / 100.f)); }
 static int prixPlus(const InvE *i) { return (int)(fmaxf(.1f, 1 - employe("baptiste") / 100.f) * (20 + PIE[i->e.piece].niv * 9) * (1 + i->plus * .7f) * (1 + i->e.rarete * .4f)); }
@@ -126,7 +128,7 @@ static cJSON *partieLire(int joueur) {
     if (t && *t) { SDL_Log("%s est illisible, gardé à part", f); ecrireDonnee(fichierDe(joueur, "partie-abimee"), t); } free(t); snprintf(n, sizeof n, "%s.tmp", f); t = lireDonnee(n); j = t ? cJSON_Parse(t) : NULL; free(t); return j;
 }
 /* la sauvegarde garde les identifiants, jamais les numéros : le contenu peut changer dans l'admin sans casser les parties */
-static void sauvegarder(void) {
+static void partieEcrire(void) {
     cJSON *j = cJSON_CreateObject(), *a; 
 #define N(k) cJSON_AddNumberToObject(j, #k, P.k)
     N(po); N(niveau); N(xp); N(pv); N(tisanes); N(renom); N(pitie); N(jour); N(descentes); N(record); N(recordJour); N(services); N(service); N(tuto); N(boude); N(heure);
@@ -160,6 +162,7 @@ static void sauvegarder(void) {
     if (AUTRES) for (cJSON *x = AUTRES->child; x; x = x->next) if (!cJSON_GetObjectItem(j, x->string)) cJSON_AddItemToObject(j, x->string, cJSON_Duplicate(x, 1));
     char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee(fichier("partie"), t)) SDL_Log("sauvegarde impossible"); partageNoter(t); free(t); } cJSON_Delete(j);
 }
+static void sauvegarder(void) { int q = QUI; incarner(0); partieEcrire(); incarner(q); }      /* (toujours la vie et l'arme du premier) */
 static int partieCharger(void) {
     cJSON *j = partieLire(JOUEUR), *a, *o; if (!j) return 0;
     memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); P.habitue = recetteDe(jstr(j, "habitue", "")); for (int i = 0; i < 12; i++) { o = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "clients"), CLIENT_ID[i]); P.cliServis[i] = (int)jnum(o, "servis", 0); P.cliCoeurs[i] = (int)jnum(o, "coeurs", 0); } for (int e = 0; e < EM_N; e++) P.porte[e] = -1;

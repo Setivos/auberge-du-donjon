@@ -33,13 +33,14 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/decor.h`, `potager.h` | Tables, sièges, tapis, murs, lumières et plantes à choisir, les ambiances et leurs bonus ; le jardin et ses cultures |
 | `source/allies.h`, `fetes.h` | Le monstre invité au donjon ; Noël, Halloween, l'été |
 | `source/armes.h` | Changer d'arme au donjon : la ceinture, la liste, le bouton au doigt |
+| `source/duo.h` | Jouer à deux : `H`, `IN`, `S`, `P.pv`… sont ceux du joueur `QUI`, `incarner(q)` les échange ; `CHAQUE_HEROS` fait un tour par joueur, sans `break` ni `return` |
 | `source/titre.h` | La page de titre (l'auberge et le donjon en coupe), le logo, l'image de l'icône |
 | `source/classement.h` | Le défi du jour et ce qu'il échange avec le NAS |
 | `source/journee.h` | L'heure de l'auberge, la lumière, ce que font les clients hors du service |
 | `source/autotest.h`, `essais.h`, `galerie.h` | Les scénarios et le robot qui joue ; `galerie` : tous les modèles en images |
 | `contenu/musiques/`, `contenu/sons/` | Les sons, en `.ogg`, au nom du moment, du biome ou du bruitage ; faits par `tools/sons/faire.py`, ne pas les retoucher à la main |
 | `serveur/` | `serveur.py` (Python seul, port 8897), `admin.html`, `docker-compose.yml` |
-| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine nouveautes decor potager epices allies fetes classement armes fermeture depart joueurs titre icone galerie gardiens tactile betes serveur tout` |
+| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine nouveautes decor potager epices allies fetes classement armes fermeture depart joueurs duo titre icone galerie gardiens tactile betes serveur tout` |
 | `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS et Release v0.1.<n> à chaque push sur `main` ; « publier » pour une Release à la main |
 
-Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_CAPTURES`.
+Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_DUO=1` (deux robots dans `equilibre`), `AUBERGE_CAPTURES`.

@@ -14,7 +14,8 @@ static void defiIdentite(void) {
 }
 /* à chaque étage et à la fin : si le jeu est fermé en pleine descente, ce qui était fait compte quand même */
 static void defiNoter(void) { if (!DEFI_ON) return; P.defiJour = P.jour; P.defiEtage = ETAGE; P.defiTues = TUES; P.defiTemps = (int)DEFI_T; P.defiEnvoye = 0; }
-static void defiEtage(int premier) { if (premier) { DEFI_ON = DESCENTE == 1 && ETAGE == 1; DEFI_T = 0; if (DEFI_ON) defiIdentite(); } defiNoter(); }
+static void defiEtage(int premier) { if (premier) { DEFI_ON = DESCENTE == 1 && ETAGE == 1 && !A_DEUX;      /* (à deux, ce serait plus facile : ça ne compte pas) */
+ DEFI_T = 0; if (DEFI_ON) defiIdentite(); } defiNoter(); }
 static void defiFinDescente(void) { if (!DEFI_ON) return; defiNoter(); DEFI_ON = 0; DEFI.essai = 0; message(0x9fd4ff, "Défi du jour : étage %d, %d monstres vaincus.", P.defiEtage, P.defiTues); }
 static int defiFil(void *x) {
     (void)x; SDL_LockMutex(DEFI.verrou); char *c = DEFI.corps, url[320]; DEFI.corps = NULL; SDL_UnlockMutex(DEFI.verrou); snprintf(url, sizeof url, "%s/api/classement", NAS.adresse); unsigned char *r = httpRequete(url, c, NULL, 6); free(c);

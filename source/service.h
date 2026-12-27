@@ -32,7 +32,7 @@ static int veut(const ClientS *c, int r) { int n = 0; for (int i = 0; i < c->nco
 
 static int serviceOuvrir(void) {
     int n = 0; for (int r = 0; r < NREC; r++) n += carteStock(r); if (!P.service) { message(0xffa0a0, "La salle a déjà servi ce soir : redescendez d'abord au donjon."); return 0; } if (!n && !banquetPret()) { message(0xffa0a0, P.banqN ? "Rien à servir : le reste est gardé pour le banquet du roi." : "Rien à servir : il faut des ingrédients pour un plat de la carte."); return 0; }
-    menageFinir(); memset(&SV, 0, sizeof SV); SV.on = 1; SV.duree = 95; SV.prochain = 1; for (int i = 0; i < 4; i++) SV.four[i].rec = -1; SV.gasp.rec = -1; SV.gasp.x = -2.1f; SV.gasp.z = -2.7f; P.service = 0; NPART = 0;
+    menageFinir(); memset(&SV, 0, sizeof SV); NPORTE2 = 0; SV.on = 1; SV.duree = 95; SV.prochain = 1; for (int i = 0; i < 4; i++) SV.four[i].rec = -1; SV.gasp.rec = -1; SV.gasp.x = -2.1f; SV.gasp.z = -2.7f; P.service = 0; NPART = 0;
     SV.jour = PLAT_JOUR >= 0 && carteStock(PLAT_JOUR) ? PLAT_JOUR : -1; PLAT_JOUR = -1; if (!NMOM && P.heure < 11 * 60) { P.heure = 12 * 60; FONDU = 1; } SV.moment = momentDe(P.heure);
     AUB_TABLES = nbTables(); hasardsTirer(); if (banquetPret()) banquetInstaller();
     vieService(); musique("service"); sfx_cloche(); if (SV.moment >= 0) message(0xffd447, "%s : la salle est ouverte !", MOM[SV.moment].nom); else message(0xffd447, "La salle est ouverte !"); if (P.boude && employe("mirabelle")) message(0xffa0a0, "On a changé la recette de Mirabelle : ce soir, elle boude."); return 1;
@@ -94,7 +94,7 @@ static void clientServi(ClientS *c, int r, int q) {
 /* ---- la cuisine et l'équipe ---- */
 static int platsMax(void) { int n = employe("bougon"); return n ? (n < 2 ? 2 : n > 4 ? 4 : n) : 2; }
 /* combien de clients attendent encore cette recette sans qu'elle soit sur le feu ni en main */
-static int commandeAttend(int r) { int n = 0; for (int q = 0; q < 20; q++) if (SV.c[q].et == 1 || SV.c[q].et == 2) n += veut(&SV.c[q], r); for (int q = 0; q < nbFours(); q++) n -= SV.four[q].rec == r && !brule(q); for (int q = 0; q < SV.nporte; q++) n -= (SV.porte[q] & 255) == r; return n - (SV.gasp.rec == r); }
+static int commandeAttend(int r) { int n = 0; for (int q = 0; q < 20; q++) if (SV.c[q].et == 1 || SV.c[q].et == 2) n += veut(&SV.c[q], r); for (int q = 0; q < nbFours(); q++) n -= SV.four[q].rec == r && !brule(q); for (int q = 0; q < SV.nporte; q++) n -= (SV.porte[q] & 255) == r; for (int q = 0; A_DEUX && q < NPORTE2; q++) n -= (PORTE2[q] & 255) == r; return n - (SV.gasp.rec == r); }
 static void cuire(int four, int r) { SV.four[four].rec = r; SV.four[four].t = 0; SV.four[four].g = SV.four[four].soin = 0; SV.four[four].d = 2.4f + REC[r].etoiles * .7f; sfx_feu(); }
 static void porteRetirer(int p) { for (int q = p; q < SV.nporte - 1; q++) SV.porte[q] = SV.porte[q + 1]; SV.nporte--; }
 /* Gaspard : il prend un plat prêt que le chef a laissé passer (« Parfait » reste au joueur), et l'apporte au client le plus pressé */
@@ -120,6 +120,12 @@ static void fourneauAgir(void) {
     /* les mains pleines d'un plat que plus personne n'attend : on le jette */
     if (SV.nporte >= platsMax()) for (int p = 0; p < SV.nporte; p++) { int n = 0; for (int k = 0; k < 20; k++) if (SV.c[k].et == 1 || SV.c[k].et == 2) n += veut(&SV.c[k], SV.porte[p] & 255); if (!n) { porteRetirer(p); nombre(H.x, 2, H.z, 0xd8c4a0, 20, "Plus personne n'en veut"); sfx_back(); return; } }
 }
+/* A pendant le service : donner le plat à qui l'attend, sinon s'occuper du fourneau */
+static int bagarrePres(void); static int bagarreCalmer(void);      /* nouveautes.h */
+static void chefAgir(void) {
+    int servi = 0; for (int k = 0; k < 20 && !servi; k++) { ClientS *c = &SV.c[k]; if (c->et != 2 || hypotf(c->x + .4f - H.x, c->z - H.z) > 1.75f) continue; for (int p = 0; p < SV.nporte; p++) if (veut(c, SV.porte[p] & 255)) { int q = SV.porte[p]; porteRetirer(p); clientServi(c, q & 255, q >> 8); servi = 1; break; } }
+    if (!servi && auFourneau()) fourneauAgir();
+}
 static void serviceMaj(float dt, int action) {
     if (surpriseMaj(dt, action)) action = 0;
     SV.t += dt; SV.prochain -= dt; if (!porteFermee() && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f + (FETE >= 0 ? FET[FETE].affluence / 100.f : 0)) * (orage() ? .4f : 1); }
@@ -129,10 +135,8 @@ static void serviceMaj(float dt, int action) {
         else if (c->et == 3) { c->mange -= dt; if (c->mange <= 0) c->et = 4; } if (c->et) attente = 1; }
     for (int i = 0; i < nbFours(); i++) if (SV.four[i].rec >= 0) { int b0 = brule(i); float av = SV.four[i].t; SV.four[i].t += dt; if (av < SV.four[i].d && SV.four[i].t >= SV.four[i].d) sfx_pret(); if (!b0 && brule(i)) { SV.brules++; nombre(-6.7f + i * 1.25f, 2, -3.9f, 0xff6a5a, 26, "Brûlé !"); sfx_casse(); } if (brule(i) && hasard() < dt * 9) etincelles(-6.7f + i * 1.25f, 1.3f, -4.1f, HX("#5a5460"), 1, .7f); }
     equipeMaj(dt);
-    if (action) {
-        int servi = 0; for (int k = 0; k < 20 && !servi; k++) { ClientS *c = &SV.c[k]; if (c->et != 2 || hypotf(c->x + .4f - H.x, c->z - H.z) > 1.75f) continue; for (int p = 0; p < SV.nporte; p++) if (veut(c, SV.porte[p] & 255)) { int q = SV.porte[p]; porteRetirer(p); clientServi(c, q & 255, q >> 8); servi = 1; break; } }
-        if (!servi && auFourneau()) fourneauAgir();
-    }
+    if (action) chefAgir();
+    if (A_DEUX) { incarner(1); if (IN.a && !(bagarrePres() && bagarreCalmer())) chefAgir(); incarner(0); }
     /* plus de quoi faire un plat : on le dit une fois. Dès que plus personne ne peut entrer et que la salle est vide, le service se termine, sans attendre le chronomètre (une souris en cuisine finit d'abord sa course) */
     int l[MAX_REC]; if (!SV.vide && !carteListe(l)) { SV.vide = 1; if (SV.t < SV.duree - PORTE_FERME) message(0xffd7a0, "Le garde-manger est vide : ce sont les derniers clients."); }
     if ((porteFermee() && !attente && !(SV.sur == SU_SOURIS && SV.surEt == 1)) || SV.t > SV.duree + 40) { SV.on = 0; SV.fini = 1; P.services++; P.boude = 0; P.renom += SV.servis / 4; chambresNuit(); nouveautesServiceFin(); musique("auberge"); sfx_quete(); sauvegarder(); }

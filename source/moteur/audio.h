@@ -197,5 +197,5 @@ static void sfx_gardien(void) { bruit(B_GARDIEN, 1, 0); }
 static void sfx_defaite(void) { bruit(B_DEFAITE, 1, 0); }
 /* les pas du héros : un son à chaque fois que la marche (H.marche, en radians) passe un demi-tour ; sol : B_PAS_… */
 static void sfx_marche(float marche, int sol) {
-    static int pied; int p = (int)(marche / 3.14159265f); if (p == pied) return; pied = p; if (sonsPas && marche > 0) bruit(sol + (p & 1), 1, .08f);
+    static int pieds[2]; int p = (int)(marche / 3.14159265f); if (p == pieds[QUI]) return; pieds[QUI] = p; if (sonsPas && marche > 0) bruit(sol + (p & 1), 1, .08f);
 }
