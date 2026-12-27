@@ -58,7 +58,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Le potager** : une porte à gauche de la salle mène au jardin. Semer, arroser, cueillir dix cultures, qui poussent avec l'horloge de l'auberge.
 - **L'auberge à décorer** : page « Décor », quinze modèles de tables, tapis et murs, chacun avec son effet. Le marchand ambulant en vend un parfois.
 - **Le Désert des Épices** : étages 26 à 30, sept monstres, un gardien, 24 objets, six plats, trois teintes, une musique, des sables mouvants.
-- **Les monstres alliés** : le monstre timide servi trois fois devient un ami ; on l'invite depuis le bestiaire et il se bat pendant le premier étage.
+- **Les monstres alliés** : le monstre timide servi trois fois devient un ami ; on l'invite depuis le bestiaire et il se bat pendant le premier étage. Le changer en plein premier étage remplace aussitôt celui qui suit ; plus bas, le nouveau vient à la prochaine descente.
 - **Les fêtes** : Noël (15 décembre au 5 janvier), Halloween (20 octobre au 2 novembre), l'été (21 juin au 31 août). Un décor, un plat, des invités qui paient mieux, le jardin sous la neige à Noël.
 - **Le défi du jour** : page « Défi », le classement de la première descente entre les consoles reliées au même NAS. Il faut mettre à jour `serveur.py` et `admin.html` sur le NAS.
 - Combat : un gardien n'appelle plus de renforts sans fin (six au plus), un tir touche aussi le monstre collé au héros, et un monstre vidé par les épines meurt. Vu avec le robot sur 40 descentes de graines différentes (`AUBERGE_GRAINE`).
