@@ -643,7 +643,7 @@
    "id": "ascenseur",
    "nom": "Le monte-plats",
    "prix": 4200,
-   "effet": "Repartir d'après le dernier gardien battu"
+   "effet": "Repartir aussi de l'étage le plus profond atteint"
   },
   {
    "id": "chambres-2",

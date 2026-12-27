@@ -85,12 +85,18 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
 
 ## Fait (lot 13)
+- **Choisir l'étage** : page « Donjon », bouton « Choisir l'étage » (Y) dès que l'étage 2 est fini. Une grille par monde, à la croix ou au doigt ; tous les étages déjà finis sont ouverts, sans rien acheter. Une ligne rouge prévient quand la première descente du jour ne comptera pas pour le défi.
+- **Le monte-plats** ouvre en plus l'étage le plus profond atteint, même pas fini : qui l'a déjà acheté garde tout ce qu'il pouvait faire. Son texte change dans `auberge.json` ; un NAS d'avant garde l'ancien texte, le jeu marche pareil.
+- Mesuré sur 6 parties de sept soirées avec un robot qui part toujours le plus bas possible : 7 à 10 achats, contre 17 à 22 en partant de l'étage 1. Sauter des étages coûte des ingrédients et des niveaux, donc pas d'or facile. Pas mesuré : un joueur qui refait le même gardien pour sa pièce rare.
+- Test `depart`.
+
+## Fait (lot 14)
 - **Changer d'arme sans ouvrir le menu** : L et R à la manette, R au clavier (ou Page préc. / Page suiv.), le bouton « Arme » au doigt. L'arme en main s'affiche sous la vie ; la toucher ouvre la liste, et on touche celle que l'on veut.
 - La **ceinture** montre une arme par sorte (famille et façon de frapper) : la dernière portée, sinon la plus forte. Rien à régler ; le menu « Équipement » garde toutes les armes.
 - Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
 - `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
 
-## Fait (lot 14)
+## Fait (lot 15)
 - **Une partie par personne** : jusqu'à six joueurs sur la même console. « Qui joue ? » à l'écran titre montre une carte par joueur (prénom, niveau, or, étage atteint) ; « Nouveau joueur » demande un prénom et ouvre une partie neuve, sans toucher aux autres. « Gérer » change le prénom ou efface la partie, après confirmation.
 - En jeu : menu, page « Joueurs », « Changer de joueur » enregistre et revient au choix. Au lancement, « Continuer » reprend la partie du dernier joueur.
 - La partie d'avant devient celle du premier joueur (`partie.json`) ; les autres sont dans `partie-2.json` à `partie-6.json`. Chacune peut être partagée par le NAS de son côté. Rien à changer sur le NAS.
@@ -115,7 +121,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 ## Décisions
 - Le prénom d'un joueur reste sur la console (`joueurs.json`) : ni la partie, ni le NAS, ni le classement ne le reçoivent.
 - Au classement, on se présente par une enseigne composée par le jeu : rien à taper, aucun nom réel.
-- Le défi ne compte qu'une descente par jour, depuis l'étage 1 : le monte-plats fausserait la comparaison.
+- Le défi ne compte qu'une descente par jour, depuis l'étage 1 : partir de plus bas fausserait la comparaison.
 - Hors du monde d'Animone ; seul le moteur en vient.
 - Chaque push sur `main` dont les tests et les compilations réussissent crée une Release v0.1.<n>.
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.

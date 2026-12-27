@@ -11,6 +11,8 @@
 | 21–25 | Le Garde-Manger de Givre | glace | La Reine Sorbet |
 | 26–30 | Le Désert des Épices | sables mouvants | Le Sphinx Loukoum |
 
+**Choisir l'étage** : page « Donjon », « Choisir l'étage » (`departMax`, `menus.h`). Tout étage fini est ouvert : on a pris son escalier, ou vaincu le dernier gardien. Le monte-plats ajoute le plus profond atteint, même pas fini.
+
 **Le défi du jour** : la descente n° 1, si elle part de l'étage 1. On classe par étage atteint, puis monstres vaincus, puis temps (`classement.h`). Un seul résultat par jour et par joueur ; il est noté à chaque étage, donc fermer le jeu ne le perd pas.
 **Un allié** (`allies.h`) : le monstre timide servi à table est d'une espèce déjà vaincue, jamais un gardien. Servie assez souvent, elle devient amie ; invitée depuis le bestiaire, elle se bat pendant le premier étage de chaque descente.
 

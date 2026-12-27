@@ -17,6 +17,7 @@
 #   tools/test_pc.sh nouveautes   le banquet, les demandes, l'équipe qui progresse, le marchand ambulant, le critique, les surprises
 #   tools/test_pc.sh decor, potager, epices, allies, fetes, classement, armes     une nouveauté chacun (source/essais.h)
 #   tools/test_pc.sh fermeture    la fin du service : garde-manger vide, ou porte fermée et salle vide
+#   tools/test_pc.sh depart       choisir l'étage d'où partir, avec et sans monte-plats
 #   tools/test_pc.sh joueurs      une partie par personne : ajouter, changer, renommer, effacer
 #   tools/test_pc.sh galerie      tous les personnages et tous les monstres, de près, en mouvement
 #   tools/test_pc.sh titre        la page de titre, en été et sous la neige
@@ -36,7 +37,7 @@ case "$1" in
   compiler) compiler;;
   generateur) generateur;;
   serveur) compiler; python3 tools/test_serveur.py;;
-  tout) generateur; compiler; jouer base; jouer titre; jouer donjon; jouer equilibre; jouer economie; jouer employes; jouer chambres; jouer journee; jouer cuisine; jouer nouveautes; for s in decor potager epices allies fetes classement armes fermeture joueurs; do jouer $s; done; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile; jouer armes); python3 tools/test_serveur.py; echo "TOUT EST BON";;
+  tout) generateur; compiler; jouer base; jouer titre; jouer donjon; jouer equilibre; jouer economie; jouer employes; jouer chambres; jouer journee; jouer cuisine; jouer nouveautes; for s in decor potager epices allies fetes classement armes fermeture depart joueurs; do jouer $s; done; jouer gardiens; (export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile; jouer armes); python3 tools/test_serveur.py; echo "TOUT EST BON";;
   icone) compiler; export AUBERGE_ECRAN=2048x2048; jouer icone; python3 tools/icone.py "$CAP/icone.bmp";;
   tactile) compiler; export AUBERGE_TACTILE=1 AUBERGE_ECRAN=1600x720; jouer tactile;;
   *) compiler; jouer "$1";;
