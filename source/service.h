@@ -11,6 +11,7 @@ static const struct { const char *dire, *bien; int n; float duree; } GESTE[CU_N]
 
 #define PAR_GASPARD 4
 /* nouveautes.h */
+enum { SU_RIEN, SU_BAGARRE, SU_SOURIS, SU_ORAGE, SU_N };      /* les surprises d'un service */
 static int banquetPret(void), surpriseMaj(float dt, int action); static void banquetInstaller(void), banquetFini(int reussi), queteProposer(int k), hasardsTirer(void), critiqueNoter(const ClientS *c, int q, int aime), nouveautesServiceFin(void);
 /* ce que le banquet du roi met de côté ne se sert à personne d'autre */
 static int stockLibre(int o) { int n = P.reserve[o]; for (int k = 0; k < 3 && P.banqN; k++) { Recette *r = &REC[P.banq[k]]; for (int i = 0; i < r->n; i++) if (r->ing[i] == o) n -= r->qte[i]; } return n > 0 ? n : 0; }
@@ -21,6 +22,8 @@ static int fidele(int type) { return type < NCLI && CLI[type].coeurs > 0 && P.cl
 static void goutsDire(int m, char *b, size_t n) { b[0] = 0; for (int i = 0; i < NGOUT; i++) if (m >> i & 1) snprintf(b + strlen(b), n - strlen(b), "%s%s", *b ? ", " : "", GOUT_NOM[i]); }
 static int auFourneau(void) { return H.z < -2.5f && H.x < -7 + nbFours() * 1.25f + 1.2f; }
 static int bruleApres(void) { return RS.brule > 0 ? RS.brule + talent("bougon") : 0; }
+#define PORTE_FERME 12          /* secondes avant la fin où plus personne n'entre */
+static int porteFermee(void) { return SV.vide || SV.t >= SV.duree - PORTE_FERME; }
 static int brule(int i) { return SV.four[i].rec >= 0 && RS.brule > 0 && SV.four[i].t > SV.four[i].d + bruleApres(); }
 static int gesteOuvert(int i) { if (SV.four[i].rec < 0 || SV.four[i].soin) return 0; int g = REC[SV.four[i].rec].geste; float d = SV.four[i].d * FEU_DEBUT; return g >= 0 && SV.four[i].t >= d && SV.four[i].t < fminf(SV.four[i].d, d + GESTE[g].duree); }
 static int gesteFour(void) { int b = -1; for (int i = 0; i < nbFours(); i++) if (gesteOuvert(i) && (b < 0 || SV.four[i].t > SV.four[b].t)) b = i; return b; }
@@ -119,7 +122,7 @@ static void fourneauAgir(void) {
 }
 static void serviceMaj(float dt, int action) {
     if (surpriseMaj(dt, action)) action = 0;
-    SV.t += dt; SV.prochain -= dt; if (SV.t < SV.duree - 12 && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f + (FETE >= 0 ? FET[FETE].affluence / 100.f : 0)) * (orage() ? .4f : 1); }
+    SV.t += dt; SV.prochain -= dt; if (!porteFermee() && SV.prochain <= 0) { clientArrive(); SV.prochain = fmaxf(2.2f, 7.5f - AUB_TABLES * .35f - fminf(P.renom, 200) * .012f) * (.7f + hasard() * .6f) / (1 + (SV.moment >= 0 ? MOM[SV.moment].affluence / 100.f : 0) + decorEffet(DF_AFFLUENCE) / 100.f + (FETE >= 0 ? FET[FETE].affluence / 100.f : 0)) * (orage() ? .4f : 1); }
     int attente = 0; for (int k = 0; k < 20; k++) { ClientS *c = &SV.c[k]; if (!c->et) continue; float tx, tz; tablePos(c->table, &tx, &tz); tx -= .85f; c->t += dt; c->ditT -= dt;
         if (c->et == 1 || c->et == 4) { float gx = c->et == 1 ? tx : -7, gz = c->et == 1 ? tz : 4.9f, dx = gx - c->x, dz = gz - c->z, l = hypotf(dx, dz); if (l < .1f) { if (c->et == 4) c->et = 0; else { c->et = 2; c->x = tx; c->z = tz; c->ang = PI / 2; sfx_client(); if (c->deguise) { COPIE(c->dit, "Je note, je note..."); c->ditT = 4; } } } else { float v = fminf(l, 3.2f * dt); c->x += dx / l * v; c->z += dz / l * v; c->ang = atan2f(dx, dz); } }
         else if (c->et == 2) { c->pat -= dt; if (c->pat < c->patM * .3f && !c->presse) { c->presse = 1; COPIE(c->dit, "C'est long..."); c->ditT = 2.2f; } if (c->pat <= 0) { c->et = 4; if (c->banquet) banquetFini(0); SV.partis++; if (P.renom > 0) P.renom--; nombre(c->x, 1.8f, c->z, 0xff6a5a, 24, "Trop long !"); clientDire(c, HU_DECU); sfx_fache(); } }
@@ -130,5 +133,7 @@ static void serviceMaj(float dt, int action) {
         int servi = 0; for (int k = 0; k < 20 && !servi; k++) { ClientS *c = &SV.c[k]; if (c->et != 2 || hypotf(c->x + .4f - H.x, c->z - H.z) > 1.75f) continue; for (int p = 0; p < SV.nporte; p++) if (veut(c, SV.porte[p] & 255)) { int q = SV.porte[p]; porteRetirer(p); clientServi(c, q & 255, q >> 8); servi = 1; break; } }
         if (!servi && auFourneau()) fourneauAgir();
     }
-    if ((SV.t > SV.duree && !attente) || SV.t > SV.duree + 40) { SV.on = 0; SV.fini = 1; P.services++; P.boude = 0; P.renom += SV.servis / 4; chambresNuit(); nouveautesServiceFin(); musique("auberge"); sfx_quete(); sauvegarder(); }
+    /* plus de quoi faire un plat : on le dit une fois. Dès que plus personne ne peut entrer et que la salle est vide, le service se termine, sans attendre le chronomètre (une souris en cuisine finit d'abord sa course) */
+    int l[MAX_REC]; if (!SV.vide && !carteListe(l)) { SV.vide = 1; if (SV.t < SV.duree - PORTE_FERME) message(0xffd7a0, "Le garde-manger est vide : ce sont les derniers clients."); }
+    if ((porteFermee() && !attente && !(SV.sur == SU_SOURIS && SV.surEt == 1)) || SV.t > SV.duree + 40) { SV.on = 0; SV.fini = 1; P.services++; P.boude = 0; P.renom += SV.servis / 4; chambresNuit(); nouveautesServiceFin(); musique("auberge"); sfx_quete(); sauvegarder(); }
 }
