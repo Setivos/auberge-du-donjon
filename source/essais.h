@@ -1,5 +1,17 @@
 /* essais.h — les scénarios de la décoration, du potager, du dernier biome, des monstres alliés, des fêtes et du défi du jour (autotest.h les appelle) */
 #pragma once
+/* la fermeture : garde-manger vide ou porte fermée, le service finit dès que la salle est vide, sans attendre le chronomètre */
+static int essaiFermeture(void) {
+    static int k, tour; k++; SANS_DESSIN = SV.on && !AT_CAP[0];
+    if (k == 1) { P.tuto = 6; ETAT = E_AUBERGE; aubergeEntrer(); for (int i = 0; i < NREC; i++) P.recette[i] = P.carte[i] = i == recetteDe("raclette"); }
+    if (!SV.on && !SV.fini) {
+        Recette *q = &REC[recetteDe("raclette")]; memset(P.reserve, 0, sizeof P.reserve); for (int i = 0; i < q->n; i++) P.reserve[q->ing[i]] = q->qte[i] * (tour ? 99 : 3); P.service = 1; P.heure = 12 * 60; verifier(serviceOuvrir() && !porteFermee(), tour ? "la salle ouvre, garde-manger plein" : "la salle ouvre avec trois plats"); return 0; }
+    if (SV.on) { int n = 0; for (int i = 0; i < 20; i++) n += SV.c[i].et != 0; if (SV.vide && n && AT_I % 2 == 0) { static int v; if (!v++) { capture("88-derniers-clients"); SANS_DESSIN = 0; } } robotServir(); if (SV.t > SV.duree + 41) { verifier(0, "le service se termine"); return 1; } return 0; }
+    static int vu; if (vu++ == 0) { SDL_Log("fermeture : %d servis en %.0f s sur %.0f", SV.servis, SV.t, SV.duree);
+        if (!tour) { capture("89-bilan-vide"); verifier(SV.vide && SV.servis + SV.partis <= 3 && SV.servis > 0, "trois plats, pas plus de clients"); verifier(SV.t < SV.duree - 20, "garde-manger vide : le service finit sans attendre le chronomètre"); }
+        else { verifier(!SV.vide && SV.servis > 5, "garde-manger plein : les clients se suivent"); verifier(SV.t >= SV.duree - PORTE_FERME, "et la salle reste ouverte jusqu'à la fermeture de la porte"); } return 0; }
+    if (vu < 4) return 0; vu = 0; SV.fini = 0; return tour++ > 0;
+}
 static int essaiDecor(void) {      /* acheter, poser, l'effet exact, la sauvegarde, et une image de chaque modèle */
     static int k; k++; int n0 = -1; if (k == 1) {
         P.tuto = 6; ETAT = E_AUBERGE; P.po = 0; P.renom = 0; verifier(NDEC >= 15, "le décor est dans le contenu"); int t = -1; for (int i = 0; i < NDEC; i++) if (DEC[i].effet == DF_PATIENCE && DEC[i].sorte == DE_TABLE) t = i; verifier(!decorChoisir(t) && P.decorMis[DE_TABLE] < 0, "sans or, pas de nouvelles tables"); P.po = 100000;
@@ -53,6 +65,7 @@ static int essaiClassement(void) {      /* seule la première descente du jour, 
 static int essais(const char *t) {
     if (!strcmp(t, "classement")) return essaiClassement();
     if (!strcmp(t, "fetes")) return essaiFetes();
+    if (!strcmp(t, "fermeture")) return essaiFermeture();
     if (!strcmp(t, "allies")) return essaiAllies();
     if (!strcmp(t, "epices")) return essaiEpices();
     if (!strcmp(t, "potager")) return essaiPotager();

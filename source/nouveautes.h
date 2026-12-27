@@ -55,7 +55,6 @@ static void critiqueNoter(const ClientS *c, int q, int aime) { SV.critNote = 1 +
 static void critiqueFin(void) { if (SV.crit < 2) return; SV.crit = 3; int d = critiqueRenom(SV.critNote); P.renom = P.renom + d > 0 ? P.renom + d : 0; }      /* (le bilan le dit) */
 
 /* ---- les surprises d'un service ---- */
-enum { SU_RIEN, SU_BAGARRE, SU_SOURIS, SU_ORAGE, SU_N };
 static void hasardsTirer(void) { SV.crit = SV.sur = SV.surEt = 0; if (!HASARDS) return; if (P.renom >= 10 && rand() % 100 < RE.critique) SV.crit = 1; if (P.services && rand() % 100 < RE.surprise) { SV.sur = 1 + rand() % (SU_N - 1); SV.surT = 18 + rand() % 40; } }
 static void sourisViser(void) { static const float L[7][2] = {{-6, -2.2f}, {5, -2.2f}, {0, -1.9f}, {-6, 3.4f}, {4.4f, 3.2f}, {-3, -2.3f}, {3, -1.9f}}; int i = rand() % 7; SV.surGx = L[i][0]; SV.surGz = L[i][1]; }
 static void surpriseFinir(void) { SV.surEt = 2; SV.surK[0] = SV.surK[1] = -1; }
