@@ -1,11 +1,13 @@
 /* menus.h — tout ce qui s'affiche par-dessus le monde : barre de vie, carte de l'étage, boutons au doigt, pages du menu, questions */
 #pragma once
-enum { PG_EQUIP, PG_TEINTE, PG_SAC, PG_CUISINE, PG_CLIENTS, PG_BETES, PG_TRAVAUX, PG_DECOR, PG_EQUIPE, PG_EPICERIE, PG_DONJON, PG_DEFI, PG_COMMANDES, PG_N };
-static const char *PG_NOM[PG_N] = {"Équipement", "Teintures", "Réserve", "Cuisine", "Clients", "Bestiaire", "Travaux", "Décor", "Équipe", "Épicerie", "Donjon", "Défi", "Commandes"};
+enum { PG_EQUIP, PG_TEINTE, PG_SAC, PG_CUISINE, PG_CLIENTS, PG_BETES, PG_TRAVAUX, PG_DECOR, PG_EQUIPE, PG_EPICERIE, PG_DONJON, PG_DEFI, PG_COMMANDES, PG_JOUEURS, PG_N };
+static const char *PG_NOM[PG_N] = {"Équipement", "Teintures", "Réserve", "Cuisine", "Clients", "Bestiaire", "Travaux", "Décor", "Équipe", "Épicerie", "Donjon", "Défi", "Commandes", "Joueurs"};
 enum { E_TITRE, E_AUBERGE, E_DESCENTE }; static int ETAT;
+static int PARTIE_LA;      /* une partie est enregistrée pour ce joueur */
 static struct { int on, page, sel, haut, em, zone; float defil; } MN;
 static struct { int on, sel, n, quoi; char titre[120]; char op[6][90]; } Q;       /* une question : quoi dit qui l'a posée */
-enum { QU_ESCALIER = 1, QU_MARCHAND, QU_MARMITE, QU_FIN, QU_REMONTER, QU_NOUVELLE, QU_CHAMBRE, QU_PARTAGE, QU_CODE, QU_CONFLIT, QU_ATTENDRE, QU_ARDOISE, QU_COLPORTEUR };
+enum { QU_ESCALIER = 1, QU_MARCHAND, QU_MARMITE, QU_FIN, QU_REMONTER, QU_NOUVELLE, QU_CHAMBRE, QU_PARTAGE, QU_CODE, QU_CONFLIT, QU_ATTENDRE, QU_ARDOISE, QU_COLPORTEUR, QU_JOUEUR, QU_EFFACER };
+static void joueurRepondre(int q, int c); static void joueursOuvrir(void); static const char *joueurNom(int j);      /* joueurs.h */
 static void partageRepondre(int q, int c); static void partageQuitter(int dire);      /* partage.h */
 static struct { int on, mort, or0, obj, perdus, tues, etage; char rec[3][48]; int nrec; } BILAN;
 static int MARCH_OBJ[3], MARCH_PRIX[5]; static Equip MARCH_E; static int MARCH_ETAGE, MARCH_JOUR, MARCH_DESC, MARCH_VU[5], MARMITE_FAITE;
@@ -117,6 +119,9 @@ static void menuDessiner(void) {
         float lh = fminf(X_(30), (bas - cy - X_(ici && DEFI.hier[0] ? 34 : 8)) / DEFI_LIGNES); for (int i = 0; ici && i < DEFI.n; i++) { float t = lh * .6f; int moi = DEFI.l[i].moi; rectR(cx, cy, cw, lh - X_(3), X_(8), C4(moi ? 0xf4cf7c : 0xf6e6c6, 1)); snprintf(b, sizeof b, "%d", i + 1); texteC(b, cx + X_(20), cy + lh * .12f, t, C4(i < 3 ? 0xc8283c : 0x7a6248, 1)); texte(DEFI.l[i].nom, cx + X_(42), cy + lh * .12f, t, C4(ENCRE, 1)); snprintf(b, sizeof b, "étage %d · %d vaincus · %s", DEFI.l[i].etage, DEFI.l[i].tues, defiTemps(DEFI.l[i].temps)); texte(b, cx + cw - X_(10) - largeurTexte(b, t * .9f), cy + lh * .16f, t * .9f, C4(0x7a6248, 1)); cy += lh; }
         if (ici && DEFI.rang > DEFI.n) snprintf(b, sizeof b, "Vous êtes %de sur %d.", DEFI.rang, DEFI.total); else if (ici && DEFI.hier[0]) snprintf(b, sizeof b, "Hier : %s, étage %d", DEFI.hier, DEFI.hierEtage); else b[0] = 0; if (*b) texte(b, cx, cy + X_(6), X_(17), C4(0x5b4a8a, 1));
         float bw = cw / 2 - X_(6); if (bouton("Actualiser (A)", cx, bas + X_(4), bw, X_(52), 0x3f8a3a, 1) || valide) { defiDemander(); sfx_ok(); } if (bouton("Autre enseigne (Y)", cx + bw + X_(12), bas + X_(4), bw, X_(52), 0x9a6a1c, 0) || act2) enseigneChanger();
+    } else if (MN.page == PG_JOUEURS) {
+        snprintf(b, sizeof b, "C'est la partie de %s", joueurNom(JOUEUR)); texte(b, cx, cy, X_(24), C4(ENCRE, 1)); cy += X_(40); texteBloc("Chaque personne qui joue ici a sa propre partie : son auberge, son or, son équipement. Rien ne se mélange. Votre partie est enregistrée avant de laisser la place.", cx, cy, cw, X_(18), C4(0x7a6248, 1));
+        if (bouton("Changer de joueur (A)", cx, bas + X_(4), cw, X_(52), 0x3f8a3a, 1) || valide) { sfx_ok(); MN.on = 0; sauvegarder(); PARTIE_LA = 1; ETAT = E_TITRE; musique("titre"); joueursOuvrir(); IN.a = IN.tap = 0; return; }
     } else if (MN.page == PG_DONJON) {
         int j = P.jour; snprintf(b, sizeof b, "Donjon du %d/%02d/%d", j % 100, j / 100 % 100, j / 10000); texte(b, cx, cy, X_(26), C4(ENCRE, 1)); cy += X_(38); cy += X_(21) * texteBloc("Il se reconstruit chaque matin à 5 h. La première descente du jour est la même pour tout le monde ; les suivantes sont des échos, rien que pour vous, un peu plus coriaces.", cx, cy, cw, X_(17), C4(0x7a6248, 1)) + X_(14); texte("Les vents du jour", cx, cy, X_(21), C4(0x8a4a1c, 1)); cy += X_(30); for (int i = 0; i < NVENTS; i++) { rectR(cx, cy, cw, X_(52), X_(10), C4(0xf6e6c6, 1)); texte(VEN[VENTS[i]].nom, cx + X_(14), cy + X_(3), X_(20), C4(0x5b4a8a, 1)); texte(VEN[VENTS[i]].effet, cx + X_(14), cy + X_(27), X_(16), C4(ENCRE, 1)); cy += X_(58); }
         snprintf(b, sizeof b, "Descentes aujourd'hui : %d · Record du jour : étage %d · Record : étage %d", P.descentes, P.recordJour, P.record); aide(b, cx, cy + X_(4)); cy += X_(34); if (P.plat >= 0) { snprintf(b, sizeof b, "Dans l'estomac : %s", REC[P.plat].nom); texte(b, cx, cy, X_(18), C4(0x3f8a3a, 1)); } else texte("Rien dans l'estomac : un plat mangé avant (Cuisine) donne un bonus.", cx, cy, X_(17), C4(0xb83a2a, 1)); int asc = travaux("ascenseur") ? ((P.record - 1) / 5) * 5 + 1 : 1; float bw = asc > 1 ? cw / 2 - X_(6) : cw;
@@ -167,7 +172,8 @@ static void repondre(int c) {
     if (q == QU_MARCHAND) { if (c < 3 && !MARCH_VU[c] && payer(MARCH_PRIX[c] * 3)) { P.sac[MARCH_OBJ[c]] += 3; MARCH_VU[c] = 1; } if (c == 3 && !MARCH_VU[3] && payer(MARCH_PRIX[3])) { invAjouter(MARCH_E); MARCH_VU[3] = 1; } if (c == 4) { int t = strstr(Q.op[4], "Teinture") != NULL; if (payer(t ? 120 : 30)) { if (t) { for (int i = 0; i < NTEI; i++) if (!P.teinte[i] && !strcmp(TEI[i].obt, "marchand")) { P.teinte[i] = 1; break; } } else P.tisanes++; } } }
     if (q == QU_MARMITE && c < Q.n - 1) { int k = -1; for (int r = 0; r < NREC; r++) if (P.recette[r] && recettePossible(r, P.sac) > 0 && ++k == c) { for (int i = 0; i < REC[r].n; i++) P.sac[REC[r].ing[i]] -= REC[r].qte[i]; P.plat = r; statsCalculer(); soigner(S.pvMax * .5f); MARMITE_FAITE = 1; sfx_heal(); message(0x9cf08a, "%s : mangé sur le pouce !", REC[r].nom); break; } }
     if (q == QU_PARTAGE || q == QU_CODE || q == QU_CONFLIT) partageRepondre(q, c);
-    if (q == QU_NOUVELLE && c == 1) { partageQuitter(0); partieNouvelle(); jourVerifier(); ETAT = E_AUBERGE; aubergeEntrer(); herosRefaire(); sauvegarder(); }
+    if (q == QU_JOUEUR || q == QU_EFFACER || (q == QU_NOUVELLE && c == 2)) joueurRepondre(q, c);
+    if (q == QU_NOUVELLE && c == 1) { partageQuitter(0); partieNouvelle(); jourVerifier(); ETAT = E_AUBERGE; aubergeEntrer(); herosRefaire(); sauvegarder(); PARTIE_LA = 1; }
 }
 static void questionDessiner(void) {
     float w = X_(620), h = X_(76 + 54 * Q.n), x = (ECR_L - w) / 2, y = (ECR_H - h) / 2; if (IN.haut) Q.sel = (Q.sel + Q.n - 1) % Q.n, sfx_move(); if (IN.bas) Q.sel = (Q.sel + 1) % Q.n, sfx_move(); rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f)); parchemin(x, y, w, h); float ta = X_(22); while (largeurTexte(Q.titre, ta) > w - X_(40)) ta *= .95f; texteC(Q.titre, ECR_L / 2.f, y + X_(20), ta, C4(ENCRE, 1)); int r = -1; for (int i = 0; i < Q.n; i++) if (bouton(Q.op[i], x + X_(24), y + X_(60 + 54 * i), w - X_(48), X_(44), i == Q.sel ? 0xc8283c : 0xb98452, i == Q.sel)) r = i; if (IN.a) r = Q.sel; if (IN.b && Q.quoi != QU_CONFLIT) { Q.on = 0; sfx_back(); return; } if (r >= 0) { sfx_ok(); repondre(r); } }
