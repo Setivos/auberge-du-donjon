@@ -50,6 +50,11 @@ static int autotestMaj(const char *t) {
         if (k == 12) { char b[400] = "chambres"; for (int i = 0; i < NCHA; i++) if (chambreOuverte(i)) snprintf(b + strlen(b), sizeof b - strlen(b), " %s:%d:%d:%d:%d:%d", CHA[i].id, P.chOuv[i], P.chEtat[i], P.chQui[i], P.chFait[i], P.chSoin[i]); SDL_Log("%s, menage %d %d, colette %d", b, P.menage[0], P.menage[1], employe("colette")); }
         if (k == 12) { partageFinir(); SDL_Log("po %d, version %d, modifie %d, conflit %d", P.po, PAR.version, PAR.modifie, PAR.conflit); cJSON *x = AUTRES ? cJSON_GetObjectItem(AUTRES, "futur") : NULL; SDL_Log("futur %d", x ? x->valueint : 0); return 1; } return 0;
     }
+    if (!strcmp(t, "titre")) {       /* la page de titre : l'été, puis sous la neige de Noël, avec tous ses boutons */
+        ETAT = E_TITRE; static int garde; if (AT_I == 1) { garde = FETE; FETE = -1; PARTIE_LA = 0; } if (AT_I == 90) capture("01-titre"); if (AT_I == 92) { for (int i = 0; i < NFET; i++) if (FET[i].decor == FD_SAPIN) FETE = i; PARTIE_LA = 1; COPIE(NAS.adresse, "http://essai"); } if (AT_I == 320) capture("01-titre-neige"); if (AT_I < 323) return 0;
+        verifier(TEX_LOGO != 0, "le logo est dessiné"); verifier(NBLT > 0 && M_TSALLE[0].vbo && M_TSALLE[1].vbo, "l'auberge et le donjon sont là"); FETE = garde; NAS.adresse[0] = 0; return 1;
+    }
+    if (!strcmp(t, "icone")) { ICONE = 1; if (AT_I == 40) capture("icone"); return AT_I > 42; }      /* l'image d'où tools/icone.py tire les icônes */
     if (AT_I == 5) { ETAT = E_TITRE; capture("01-titre"); }
     if (AT_I == 8) { Q.quoi = QU_NOUVELLE; Q.n = 2; repondre(1); verifier(P.ninv == 5 && P.porte[EM_ARME] >= 0, "une nouvelle partie commence équipée"); if (strcmp(t, "base")) P.tuto = 6; else sonsVerifier(); } if (AT_I == 20) capture("02-auberge"); if (AT_I < 25) return 0;
     if (!strcmp(t, "base")) {
