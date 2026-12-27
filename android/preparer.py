@@ -99,4 +99,15 @@ shutil.copy(os.path.join(ICI, 'debug.keystore'), os.path.join(app, 'debug.keysto
 ico = Image.open(os.path.join(RACINE, 'icon.png')).convert('RGBA')
 for nom, t in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)):
     ico.resize((t, t), Image.LANCZOS).save(os.path.join(app, 'src', 'main', 'res', 'mipmap-' + nom, 'ic_launcher.png'))
+# à partir d'Android 8, le téléphone découpe lui-même la forme : l'image entière en fond, rien devant
+large, res = Image.open(os.path.join(RACINE, 'icon-large.png')).convert('RGB'), os.path.join(app, 'src', 'main', 'res')
+for nom, t in (('mdpi', 108), ('hdpi', 162), ('xhdpi', 216), ('xxhdpi', 324), ('xxxhdpi', 432)):
+    large.resize((t, t), Image.LANCZOS).save(os.path.join(res, 'mipmap-' + nom, 'ic_launcher_fond.png'))
+os.makedirs(os.path.join(res, 'mipmap-anydpi-v26'), exist_ok=True)
+open(os.path.join(res, 'mipmap-anydpi-v26', 'ic_launcher.xml'), 'w').write('''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_fond" />
+    <foreground android:drawable="@android:color/transparent" />
+</adaptive-icon>
+''')
 print('projet Android prêt dans', out)

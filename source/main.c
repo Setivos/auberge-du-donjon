@@ -36,6 +36,7 @@
 #include "classement.h"      /* le défi du jour */
 #include "menus.h"
 #include "partage.h"         /* la partie partagée par le NAS */
+#include "titre.h"           /* la page de titre et l'image de l'icône */
 #include "galerie.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -47,8 +48,9 @@ static void nasEcran(int i, int n) {
 }
 static int FINI;
 static void titreDessiner(void) {
-    static int sel; const char *T[4]; int A[4], n = 0; if (PARTIE_LA) T[n] = "Continuer", A[n++] = 0; T[n] = "Nouvelle partie"; A[n++] = 1; if (NAS.adresse[0]) T[n] = "Partie partagée", A[n++] = 3; T[n] = "Quitter"; A[n++] = 2; if (sel >= n) sel = 0; if (!Q.on && !SAISIE.on) { if (IN.haut) sel = (sel + n - 1) % n, sfx_move(); if (IN.bas) sel = (sel + 1) % n, sfx_move(); } for (int i = 0; i < 24; i++) rect(0, ECR_H * i / 24.f, ECR_L, ECR_H / 24.f + 1, C4(0x1c1018, .62f - i * .012f));
-    texteC("L'Auberge", ECR_L / 2.f + X_(4), X_(94), X_(92), C4(0x000000, .5f)); texteC("L'Auberge", ECR_L / 2.f, X_(88), X_(92), C4(0xffd98a, 1)); texteC("du Donjon", ECR_L / 2.f + X_(3), X_(191), X_(64), C4(0x000000, .5f)); texteC("du Donjon", ECR_L / 2.f, X_(187), X_(64), C4(0xfff4dc, 1)); texteC("On sert à midi ce qu'on a vaincu à minuit.", ECR_L / 2.f, X_(276), X_(23), C4(0xffb98a, 1)); int c = -1; for (int i = 0; i < n; i++) if (bouton(T[i], ECR_L / 2.f - X_(170), X_((n > 3 ? 330 : 350) + i * (n > 3 ? 64 : 70)), X_(340), X_(54), i == sel ? 0xc8283c : 0x7a4f2c, i == sel) && !Q.on && !SAISIE.on) c = i; if (IN.a && !Q.on && !SAISIE.on) c = sel; char b[120]; snprintf(b, sizeof b, "Contenu : %s · version 0.1.%d", NAS.etat == NAS_A_JOUR ? "à jour avec le NAS" : NAS.etat == NAS_HORS_LIGNE ? "copie gardée (NAS injoignable)" : NAS.etat == NAS_INCOMPLET ? "NAS, téléchargement incomplet" : "celui du jeu", AUBERGE_BUILD); texteC(b, ECR_L / 2.f, ECR_H - X_(34), X_(16), C4(0xcdb8a0, 1));
+    static int sel; const char *T[4]; int A[4], n = 0; if (PARTIE_LA) T[n] = "Continuer", A[n++] = 0; T[n] = "Nouvelle partie"; A[n++] = 1; if (NAS.adresse[0]) T[n] = "Partie partagée", A[n++] = 3; T[n] = "Quitter"; A[n++] = 2; if (sel >= n) sel = 0; if (!Q.on && !SAISIE.on) { if (IN.haut) sel = (sel + n - 1) % n, sfx_move(); if (IN.bas) sel = (sel + 1) % n, sfx_move(); }
+    /* à gauche : le logo, la devise, les boutons, posés depuis le bas ; à droite, la scène (titre.h) */
+    float hu = ECR_H / ECH, cx = X_(hu < 650 ? 290 : 325), pas = n > 3 ? 62 : 68, y0 = fminf(hu * .56f, hu - 50 - n * pas), hl = fminf(290, y0 - 52); logoDessiner(cx, X_(hu < 650 ? 6 : 34), hl); { const char *d = "On sert à midi ce qu'on a vaincu à minuit."; float w = largeurTexte(d, X_(20)), y = X_(y0 - 44); rectR(cx - w / 2 - X_(16), y - X_(3), w + X_(32), X_(31), X_(15), C4(0x1c1024, .62f)); texteC(d, cx, y, X_(20), C4(0xffe2b8, 1)); } int c = -1; for (int i = 0; i < n; i++) if (titreBouton(T[i], cx - X_(170), X_(y0 + i * pas), X_(340), X_(52), i == sel) && !Q.on && !SAISIE.on) c = i; if (IN.a && !Q.on && !SAISIE.on) c = sel; char b[120]; snprintf(b, sizeof b, "Contenu : %s · version 0.1.%d", NAS.etat == NAS_A_JOUR ? "à jour avec le NAS" : NAS.etat == NAS_HORS_LIGNE ? "copie gardée (NAS injoignable)" : NAS.etat == NAS_INCOMPLET ? "NAS, téléchargement incomplet" : "celui du jeu", AUBERGE_BUILD); { float w = largeurTexte(b, X_(15)); rectR(cx - w / 2 - X_(12), ECR_H - X_(34), w + X_(24), X_(24), X_(12), C4(0x1c1024, .55f)); } texteC(b, cx, ECR_H - X_(32), X_(15), C4(0xe8d4bc, 1));
     if (c >= 0) { c = A[c]; sfx_ok(); if (c == 3) partageQuestion(); IN.a = IN.tap = 0; if (c == 0) { ETAT = E_AUBERGE; if (jourVerifier()) { nouveauJourDire(); matinDire(); sauvegarder(); } aubergeEntrer(); } if (c == 1) { if (PARTIE_LA) { question(QU_NOUVELLE, PAR.jeton[0] ? "Tout recommencer ici ? La partie partagée reste sur le NAS." : "Tout recommencer ? La partie actuelle sera effacée."); option("Non, la garder"); option("Oui, recommencer"); } else { Q.quoi = QU_NOUVELLE; Q.n = 2; repondre(1); } } if (c == 2) FINI = 1; }
 }
 static void tutoDessiner(void) {
@@ -59,8 +61,8 @@ static void imageJeu(float dt) {
     if (P.tuto < 6 && ETAT == E_AUBERGE && !MN.on && !Q.on && !BILAN.on) { H.vit = 0; }
     int libre = !MN.on && !Q.on && !BILAN.on && !SV.fini, a = IN.a, menu = IN.menu; DGA.att = DGT.att && !DGA.att; if (TACTILE && libre) { a = DGA.att || IN.a; if (DGT.roule) IN.b = 1; if (DGT.tis && !DGA.tis) IN.y = 1; if (DGT.menu && !DGA.menu) menu = 1; }
     partageMaj(); defiMaj(ETAT == E_AUBERGE); if (IN.mx * IN.mx + IN.my * IN.my > 1) { float l = hypotf(IN.mx, IN.my); IN.mx /= l; IN.my /= l; }
-    if (GAL_PAGE >= 0) { galerieDessiner(); return; }
-    if (ETAT == E_TITRE) { H.x = 0; H.z = 1; journeeMaj(dt, 0); aubergeMaj(dt, 0, 0); aubergeDessiner(0); }
+    if (GAL_PAGE >= 0) { galerieDessiner(); return; } if (ICONE) { iconeDessiner(); return; }
+    if (ETAT == E_TITRE) { H.x = 0; H.z = 1; journeeMaj(dt, 0); titreScene(); }
     else if (ETAT == E_AUBERGE) {
         int tuto = P.tuto < 6 && libre && !SV.on; if (LIEU_ICI >= 100 && libre && !tuto && !SV.on) { lieuOuvrir(LIEU_ICI - 100); IN.a = IN.tap = 0; a = 0; } else if (libre && !tuto && !SV.on) { if (menu) { menuOuvrir(PG_EQUIP); IN.menu = 0; } else if (IN.y) { attendreDemander(); IN.y = 0; } else if (a && LIEU_ICI >= 0) { lieuOuvrir(LIEU_ICI); IN.a = 0; IN.tap = 0; a = 0; } }
         if (!BILAN.on && !SV.fini) journeeMaj(dt, libre && !MN.on && !Q.on && !tuto); PERSO_LOIN = 1; if (HAUT.on) { chambresMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else chambresDessiner(); } else if (JAR.on) { potagerMaj(dt, libre && !MN.on); if (MN.on) aubergeDessiner(1); else potagerDessiner(); } else { aubergeMaj(dt, libre && !MN.on && !tuto, a && SV.on); aubergeDessiner(MN.on); } PERSO_LOIN = 0;
@@ -70,7 +72,7 @@ static void imageJeu(float dt) {
     }
     if (MN.on && MN.page == PG_BETES && BETE_VUE) { glEnable(GL_SCISSOR_TEST); glScissor(0, 0, (int)(ECR_L * .4f), ECR_H); glClearColor(.23f, .17f, .2f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); Ambiance am = ambianceBiome(0); am.brumeProche = 40; am.brumeLoin = 60; am.ciel = v3(1, .95f, .88f); LAMPE_R = 0; LAMPE_NOIR = 0; V3 o = v3(1.02f, .5f, 0), cam = v3(1.02f, 1.1f, 3.6f); M4 pr = m4persp(.78f, ECR_L / (float)ECR_H, .1f, 60); scene3D(m4regard(cam, o, v3(0, 1, 0)), pr, cam, &am); float e = .95f / fmaxf(.75f, BETE_E) * BETE_E; e = fminf(e, 1.0f); dessinerOmbre(v3(0, 0, 0), .5f); { static SoupleA va; static const Souple *vu; if (vu != BETE_VUE) { vu = BETE_VUE; va.pret = 0; } float c = fmodf(TEMPS, 5); soupleDessiner(BETE_VUE, &va, c > 3.2f && c < 3.8f, c > 3.8f && c < 4.1f, 0, 0, 0, 0, 0, sinf(TEMPS * .5f) * .9f, e, 1, 1, 1); } glDisable(GL_SCISSOR_TEST); }
     if (SANS_DESSIN && !MN.on && !Q.on && !BILAN.on) return;
-    debut2D(); if (ETAT == E_TITRE) titreDessiner(); else if (ETAT == E_DESCENTE) hudDescente(); else if (!MN.on) hudAuberge(); doigtsDessiner(ETAT == E_DESCENTE);
+    debut2D(); if (ETAT == E_TITRE) titreDessiner(); else if (ETAT == E_DESCENTE) hudDescente(); else if (!MN.on) hudAuberge(); if (ETAT != E_TITRE) doigtsDessiner(ETAT == E_DESCENTE);
     if (MN.on) menuDessiner(); if (BILAN.on || SV.fini) bilanDessiner(); else if (Q.on) { int quoi = Q.quoi, sel = Q.sel; int v = IN.a || IN.tap; questionDessiner(); (void)sel; if (v && quoi == QU_REMONTER && !Q.on && Q.sel == 2 && ETAT == E_DESCENTE) { menuOuvrir(PG_EQUIP); } } tutoDessiner(); if (SAISIE.on) saisieDessiner(); messagesDessiner(); fin2D();
 }
 int main(int argc, char **argv) {

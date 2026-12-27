@@ -64,6 +64,13 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Combat : un gardien n'appelle plus de renforts sans fin (six au plus), un tir touche aussi le monstre collé au héros, et un monstre vidé par les épines meurt. Vu avec le robot sur 40 descentes de graines différentes (`AUBERGE_GRAINE`).
 - Tout se règle dans l'admin ; un NAS d'avant ce lot est complété par le jeu. Tests `decor`, `potager`, `epices`, `allies`, `fetes`, `classement`.
 
+## Fait (lot 10)
+- **La page de titre** a sa scène à elle : l'auberge au crépuscule, et dans la terre coupée dessous, la champignonnière et l'antre du dragon. Le chef salue, le chat regarde, la cheminée fume ; sous la neige pendant la fête de Noël. Les boutons sont à gauche, les commandes au doigt ne s'affichent plus par-dessus.
+- **Le logo** est dessiné par le jeu à partir de la police (or, bord brun, ombre), net à toutes les tailles.
+- **L'icône** : le chef devant la lune, couteau et louche croisés, un bolet. Faite avec les modèles du jeu par `tools/test_pc.sh icone` ; à refaire si le héros change. Sur Android 8 et plus, icône adaptative (`icon-large.png`), découpée par le téléphone.
+- Test `titre`.
+- Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
+
 ## Pas encore fait
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.

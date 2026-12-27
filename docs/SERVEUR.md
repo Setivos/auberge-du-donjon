@@ -10,7 +10,7 @@ Les consoles prennent les changements **au lancement**. NAS éteint : elles joue
 ## La partie partagée
 Première console : écran titre → « Partie partagée » → partager ; un code à six chiffres s'affiche (dix minutes, une seule fois). Autre console : même menu, taper le code. L'admin → « Parties » donne aussi un code, par exemple si la première console est perdue.
 Les parties sont dans `donnees/parties/` (60 au plus) ; une copie par jour est gardée sept jours dans `donnees/parties/avant/`. Le NAS ne garde que l'empreinte des jetons des consoles.
-Il faut le `serveur.py` et l'`admin.html` de cette version : remplacer les deux fichiers sur le NAS, sans toucher à `contenu/` ni à `donnees/`, puis relancer le projet.
+Il faut le `serveur.py` et l'`admin.html` de cette version : remplacer les deux fichiers sur le NAS, sans toucher à `donnees/`, puis relancer le projet. Remplacer aussi `contenu/` par celui du paquet (garder l'ancien sous un autre nom), sauf si l'admin a servi à le modifier : un vieux contenu cache les nouveautés et garde l'ancien équilibre.
 
 ## Le classement du jour
 Rien à régler : chaque console envoie le résultat de sa première descente, sans inscription. L'admin → « Parties » montre les sept derniers jours. Les résultats sont dans `donnees/classements/` (100 par jour, 30 jours). Un joueur n'y est qu'un nom d'enseigne et l'empreinte d'une clé tirée au hasard. Il faut le `serveur.py` et l'`admin.html` de cette version ; avec les anciens, le jeu garde le résultat et dit que le classement ne répond pas.
