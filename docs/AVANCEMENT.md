@@ -84,6 +84,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **La malle à décors**, contre le mur de gauche, ouvre cette page : avant, elle ne se trouvait que dans le menu.
 - Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
 
+## Fait (lot 13)
+- **Choisir l'étage** : page « Donjon », bouton « Choisir l'étage » (Y) dès que l'étage 2 est fini. Une grille par monde, à la croix ou au doigt ; tous les étages déjà finis sont ouverts, sans rien acheter. Une ligne rouge prévient quand la première descente du jour ne comptera pas pour le défi.
+- **Le monte-plats** ouvre en plus l'étage le plus profond atteint, même pas fini : qui l'a déjà acheté garde tout ce qu'il pouvait faire. Son texte change dans `auberge.json` ; un NAS d'avant garde l'ancien texte, le jeu marche pareil.
+- Mesuré sur 6 parties de sept soirées avec un robot qui part toujours le plus bas possible : 7 à 10 achats, contre 17 à 22 en partant de l'étage 1. Sauter des étages coûte des ingrédients et des niveaux, donc pas d'or facile. Pas mesuré : un joueur qui refait le même gardien pour sa pièce rare.
+- Test `depart`.
+
 ## Pas encore fait
 - **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
@@ -101,7 +107,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Décisions
 - Au classement, on se présente par une enseigne composée par le jeu : rien à taper, aucun nom réel.
-- Le défi ne compte qu'une descente par jour, depuis l'étage 1 : le monte-plats fausserait la comparaison.
+- Le défi ne compte qu'une descente par jour, depuis l'étage 1 : partir de plus bas fausserait la comparaison.
 - Hors du monde d'Animone ; seul le moteur en vient.
 - Chaque push sur `main` dont les tests et les compilations réussissent crée une Release v0.1.<n>.
 - Combat en temps réel et court. Le butin ne se trie pas : une case par sorte d'ingrédient.
