@@ -1,4 +1,5 @@
 {
+ "version": 1,
  "clients": [
   {
    "id": "habitue",
@@ -847,7 +848,8 @@
     "#b07a46",
     "#d8404a",
     "#f4e8cf"
-   ]
+   ],
+   "ambiance": ""
   },
   {
    "id": "tables-nappe",
@@ -863,7 +865,8 @@
     "#4a7ac0",
     "#e8b84a"
    ],
-   "motif": "vichy"
+   "motif": "vichy",
+   "ambiance": "campagne"
   },
   {
    "id": "tables-tonneau",
@@ -878,7 +881,25 @@
     "#a8683a",
     "#c88a4a",
     "#d0a062"
-   ]
+   ],
+   "ambiance": "taverne"
+  },
+  {
+   "id": "tables-barre",
+   "nom": "Barres de navire",
+   "sorte": "table",
+   "forme": "barre",
+   "prix": 800,
+   "renom": 35,
+   "effet": "repas",
+   "valeur": 6,
+   "couleurs": [
+    "#a8683a",
+    "#2f7a9a",
+    "#e8b84a"
+   ],
+   "ambiance": "marine",
+   "depuis": 1
   },
   {
    "id": "tables-champignon",
@@ -893,7 +914,25 @@
     "#d8483c",
     "#fff4e0",
     "#f0e2c4"
-   ]
+   ],
+   "ambiance": "foret"
+  },
+  {
+   "id": "tables-lune",
+   "nom": "Tables de la lune",
+   "sorte": "table",
+   "forme": "lune",
+   "prix": 2400,
+   "renom": 95,
+   "effet": "nuit",
+   "valeur": 8,
+   "couleurs": [
+    "#3a3668",
+    "#ffe08a",
+    "#c8a8f0"
+   ],
+   "ambiance": "minuit",
+   "depuis": 1
   },
   {
    "id": "tables-marbre",
@@ -908,7 +947,127 @@
     "#f2eef0",
     "#c86a8a",
     "#e8b84a"
-   ]
+   ],
+   "ambiance": "royale"
+  },
+  {
+   "id": "sieges-tabouret",
+   "nom": "Tabourets de bois",
+   "sorte": "siege",
+   "forme": "tabouret",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#c8283c",
+    "#d8a83a",
+    "#7a4f2e"
+   ],
+   "ambiance": "",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-chaise",
+   "nom": "Chaises paillées",
+   "sorte": "siege",
+   "forme": "chaise",
+   "prix": 250,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 3,
+   "couleurs": [
+    "#c89a5e",
+    "#f0dca0",
+    "#4a7ac0"
+   ],
+   "ambiance": "campagne",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-tonnelet",
+   "nom": "Tonnelets",
+   "sorte": "siege",
+   "forme": "tonnelet",
+   "prix": 400,
+   "renom": 10,
+   "effet": "affluence",
+   "valeur": 4,
+   "couleurs": [
+    "#a8683a",
+    "#c8483c",
+    "#5a5762"
+   ],
+   "ambiance": "taverne",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-capitaine",
+   "nom": "Chaises du capitaine",
+   "sorte": "siege",
+   "forme": "chaise",
+   "prix": 700,
+   "renom": 35,
+   "effet": "patience",
+   "valeur": 5,
+   "couleurs": [
+    "#f0ece0",
+    "#2f7a9a",
+    "#ff8a5a"
+   ],
+   "ambiance": "marine",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-champignon",
+   "nom": "Petits bolets",
+   "sorte": "siege",
+   "forme": "champignon",
+   "prix": 1000,
+   "renom": 50,
+   "effet": "repas",
+   "valeur": 5,
+   "couleurs": [
+    "#c86a3c",
+    "#fff4e0",
+    "#f0e2c4"
+   ],
+   "ambiance": "foret",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-pouf",
+   "nom": "Poufs de lune",
+   "sorte": "siege",
+   "forme": "pouf",
+   "prix": 1800,
+   "renom": 80,
+   "effet": "nuit",
+   "valeur": 6,
+   "couleurs": [
+    "#5a4a9a",
+    "#c8a8f0",
+    "#ffe08a"
+   ],
+   "ambiance": "minuit",
+   "depuis": 1
+  },
+  {
+   "id": "sieges-fauteuil",
+   "nom": "Fauteuils dorés",
+   "sorte": "siege",
+   "forme": "fauteuil",
+   "prix": 3000,
+   "renom": 150,
+   "effet": "pourboire",
+   "valeur": 6,
+   "couleurs": [
+    "#a8284c",
+    "#e8b84a",
+    "#fff0c8"
+   ],
+   "ambiance": "royale",
+   "depuis": 1
   },
   {
    "id": "tapis-rouge",
@@ -923,7 +1082,8 @@
     "#c8485a",
     "#e8c078",
     "#c8485a"
-   ]
+   ],
+   "ambiance": ""
   },
   {
    "id": "tapis-prairie",
@@ -938,7 +1098,25 @@
     "#5a9a58",
     "#f0e2a0",
     "#ffd447"
-   ]
+   ],
+   "ambiance": "campagne"
+  },
+  {
+   "id": "tapis-peau",
+   "nom": "Grande peau de bête",
+   "sorte": "tapis",
+   "forme": "peau",
+   "prix": 500,
+   "renom": 15,
+   "effet": "affluence",
+   "valeur": 5,
+   "couleurs": [
+    "#8a5a38",
+    "#c89a64",
+    "#5a3824"
+   ],
+   "ambiance": "taverne",
+   "depuis": 1
   },
   {
    "id": "tapis-marin",
@@ -953,7 +1131,25 @@
     "#2f7a9a",
     "#e8f0e8",
     "#ff8a5a"
-   ]
+   ],
+   "ambiance": "marine"
+  },
+  {
+   "id": "tapis-mousse",
+   "nom": "Sentier de mousse",
+   "sorte": "tapis",
+   "forme": "mousse",
+   "prix": 1200,
+   "renom": 55,
+   "effet": "repas",
+   "valeur": 6,
+   "couleurs": [
+    "#5f9a4a",
+    "#fff0f4",
+    "#b8a894"
+   ],
+   "ambiance": "foret",
+   "depuis": 1
   },
   {
    "id": "tapis-etoiles",
@@ -968,7 +1164,8 @@
     "#34305e",
     "#c8a8f0",
     "#ffe08a"
-   ]
+   ],
+   "ambiance": "minuit"
   },
   {
    "id": "tapis-royal",
@@ -983,7 +1180,8 @@
     "#8a1c3c",
     "#e8b84a",
     "#fff0c8"
-   ]
+   ],
+   "ambiance": "royale"
   },
   {
    "id": "murs-creme",
@@ -998,7 +1196,8 @@
     "#f2e2c0",
     "#7a4f2e",
     "#a89c90"
-   ]
+   ],
+   "ambiance": ""
   },
   {
    "id": "murs-fleurs",
@@ -1014,7 +1213,8 @@
     "#b07a46",
     "#d86a7a"
    ],
-   "motif": "fleurs"
+   "motif": "fleurs",
+   "ambiance": "campagne"
   },
   {
    "id": "murs-rayures",
@@ -1030,7 +1230,26 @@
     "#5a8a9a",
     "#c8483c"
    ],
-   "motif": "rayures"
+   "motif": "rayures",
+   "ambiance": "taverne"
+  },
+  {
+   "id": "murs-bateau",
+   "nom": "Bordage de bateau",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 850,
+   "renom": 40,
+   "effet": "patience",
+   "valeur": 6,
+   "couleurs": [
+    "#a8d0dc",
+    "#e8e0cc",
+    "#2f7a9a"
+   ],
+   "motif": "planches",
+   "ambiance": "marine",
+   "depuis": 1
   },
   {
    "id": "murs-foret",
@@ -1046,7 +1265,8 @@
     "#6a4a32",
     "#e8d890"
    ],
-   "motif": "mousse"
+   "motif": "mousse",
+   "ambiance": "foret"
   },
   {
    "id": "murs-nuit",
@@ -1062,7 +1282,320 @@
     "#3c2c4a",
     "#f0c85a"
    ],
-   "motif": "fleurs"
+   "motif": "fleurs",
+   "ambiance": "minuit"
+  },
+  {
+   "id": "murs-royaux",
+   "nom": "Tentures royales",
+   "sorte": "mur",
+   "forme": "papier",
+   "prix": 4200,
+   "renom": 165,
+   "effet": "pourboire",
+   "valeur": 10,
+   "couleurs": [
+    "#9a2c48",
+    "#7a4a2a",
+    "#e8b84a"
+   ],
+   "motif": "tapis",
+   "ambiance": "royale",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-bougie",
+   "nom": "Bougies et lanternes",
+   "sorte": "lumiere",
+   "forme": "bougie",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#e8b84a",
+    "#fff4da",
+    "#5a5762"
+   ],
+   "ambiance": "",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-lampion",
+   "nom": "Lampions de papier",
+   "sorte": "lumiere",
+   "forme": "lampion",
+   "prix": 220,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 3,
+   "couleurs": [
+    "#ffb45a",
+    "#ff8a7a",
+    "#7a4f2e"
+   ],
+   "ambiance": "campagne",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-lampe",
+   "nom": "Lampes à huile",
+   "sorte": "lumiere",
+   "forme": "lampe",
+   "prix": 380,
+   "renom": 10,
+   "effet": "affluence",
+   "valeur": 4,
+   "couleurs": [
+    "#b87038",
+    "#ffc060",
+    "#6a4028"
+   ],
+   "ambiance": "taverne",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-fanal",
+   "nom": "Fanaux du port",
+   "sorte": "lumiere",
+   "forme": "lampe",
+   "prix": 650,
+   "renom": 35,
+   "effet": "affluence",
+   "valeur": 4,
+   "couleurs": [
+    "#2f7a9a",
+    "#a8f0f0",
+    "#e8e0cc"
+   ],
+   "ambiance": "marine",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-lucioles",
+   "nom": "Bocaux à lucioles",
+   "sorte": "lumiere",
+   "forme": "bocal",
+   "prix": 900,
+   "renom": 50,
+   "effet": "nuit",
+   "valeur": 5,
+   "couleurs": [
+    "#9a6a40",
+    "#b8e8a0",
+    "#e8ff70"
+   ],
+   "ambiance": "foret",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-cristal",
+   "nom": "Cristaux d'étoile",
+   "sorte": "lumiere",
+   "forme": "cristal",
+   "prix": 1700,
+   "renom": 85,
+   "effet": "butin",
+   "valeur": 4,
+   "couleurs": [
+    "#a890ff",
+    "#70d0ff",
+    "#4a4060"
+   ],
+   "ambiance": "minuit",
+   "depuis": 1
+  },
+  {
+   "id": "lumieres-chandelier",
+   "nom": "Chandeliers d'or",
+   "sorte": "lumiere",
+   "forme": "chandelier",
+   "prix": 2800,
+   "renom": 155,
+   "effet": "pourboire",
+   "valeur": 5,
+   "couleurs": [
+    "#e8b84a",
+    "#fff4da",
+    "#c8283c"
+   ],
+   "ambiance": "royale",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-pots",
+   "nom": "Pots de fleurs",
+   "sorte": "plante",
+   "forme": "pot",
+   "prix": 0,
+   "renom": 0,
+   "effet": "",
+   "valeur": 0,
+   "couleurs": [
+    "#74b454",
+    "#ff8fb0",
+    "#c8744a"
+   ],
+   "ambiance": "",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-tournesol",
+   "nom": "Tournesols",
+   "sorte": "plante",
+   "forme": "tournesol",
+   "prix": 200,
+   "renom": 0,
+   "effet": "patience",
+   "valeur": 3,
+   "couleurs": [
+    "#ffc832",
+    "#7a4a28",
+    "#c8744a"
+   ],
+   "ambiance": "campagne",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-baquet",
+   "nom": "Orangers en baquet",
+   "sorte": "plante",
+   "forme": "arbuste",
+   "prix": 350,
+   "renom": 10,
+   "effet": "affluence",
+   "valeur": 4,
+   "couleurs": [
+    "#5a9a48",
+    "#ff9a3a",
+    "#a8683a"
+   ],
+   "ambiance": "taverne",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-corail",
+   "nom": "Coraux en jarre",
+   "sorte": "plante",
+   "forme": "corail",
+   "prix": 600,
+   "renom": 35,
+   "effet": "repas",
+   "valeur": 5,
+   "couleurs": [
+    "#ff7a6a",
+    "#ffc08a",
+    "#3a8aa8"
+   ],
+   "ambiance": "marine",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-luisantes",
+   "nom": "Champignons luisants",
+   "sorte": "plante",
+   "forme": "champignon",
+   "prix": 850,
+   "renom": 45,
+   "effet": "butin",
+   "valeur": 3,
+   "couleurs": [
+    "#58c8a8",
+    "#d8fff0",
+    "#6a5040"
+   ],
+   "ambiance": "foret",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-lune",
+   "nom": "Fleurs de lune",
+   "sorte": "plante",
+   "forme": "lune",
+   "prix": 1500,
+   "renom": 80,
+   "effet": "nuit",
+   "valeur": 5,
+   "couleurs": [
+    "#c8b0ff",
+    "#fff4c0",
+    "#4a4470"
+   ],
+   "ambiance": "minuit",
+   "depuis": 1
+  },
+  {
+   "id": "plantes-rosier",
+   "nom": "Rosiers taillés",
+   "sorte": "plante",
+   "forme": "arbuste",
+   "prix": 2600,
+   "renom": 145,
+   "effet": "pourboire",
+   "valeur": 5,
+   "couleurs": [
+    "#3f7a42",
+    "#d8304c",
+    "#e8b84a"
+   ],
+   "ambiance": "royale",
+   "depuis": 1
+  }
+ ],
+ "ambiances": [
+  {
+   "id": "campagne",
+   "nom": "Campagne fleurie",
+   "couleur": "#5a9a58",
+   "effet3": "patience",
+   "valeur3": 8,
+   "effet6": "vie",
+   "valeur6": 8
+  },
+  {
+   "id": "taverne",
+   "nom": "Vieille taverne",
+   "couleur": "#a8683a",
+   "effet3": "affluence",
+   "valeur3": 8,
+   "effet6": "attaque",
+   "valeur6": 8
+  },
+  {
+   "id": "marine",
+   "nom": "Grand large",
+   "couleur": "#2f7a9a",
+   "effet3": "repas",
+   "valeur3": 12,
+   "effet6": "defense",
+   "valeur6": 10
+  },
+  {
+   "id": "foret",
+   "nom": "Clairière enchantée",
+   "couleur": "#6a9a3a",
+   "effet3": "repas",
+   "valeur3": 14,
+   "effet6": "butin",
+   "valeur6": 10
+  },
+  {
+   "id": "minuit",
+   "nom": "Nuit étoilée",
+   "couleur": "#5a4a9a",
+   "effet3": "nuit",
+   "valeur3": 15,
+   "effet6": "critique",
+   "valeur6": 6
+  },
+  {
+   "id": "royale",
+   "nom": "Palais du roi",
+   "couleur": "#b8860b",
+   "effet3": "pourboire",
+   "valeur3": 12,
+   "effet6": "or",
+   "valeur6": 15
   }
  ],
  "potager": {

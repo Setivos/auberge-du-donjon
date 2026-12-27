@@ -78,12 +78,20 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Test `fermeture`.
 
 ## Fait (lot 12)
+- **Meubler l'auberge** : 42 modèles au lieu de 15, en six sortes (tables, sièges, tapis, murs, lumières, plantes), chacun avec sa forme en 3D et son effet.
+- **Six ambiances** (campagne, taverne, grand large, clairière, nuit étoilée, palais) : trois modèles de la même posés ensemble donnent un bonus dans la salle, les six un bonus au donjon (vie, attaque, défense, critique, butin rare ou or). Mélanger garde les effets de chaque modèle.
+- La page « Décor » a un onglet par sorte et un onglet « Ambiances » : ce qu'on a, ce qui est posé, tout ce que la salle donne en ce moment, et un bouton pour poser d'un coup ce qu'on possède d'une ambiance.
+- **La malle à décors**, contre le mur de gauche, ouvre cette page : avant, elle ne se trouvait que dans le menu.
+- Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
+
+## Fait (lot 13)
 - **Choisir l'étage** : page « Donjon », bouton « Choisir l'étage » (Y) dès que l'étage 2 est fini. Une grille par monde, à la croix ou au doigt ; tous les étages déjà finis sont ouverts, sans rien acheter. Une ligne rouge prévient quand la première descente du jour ne comptera pas pour le défi.
 - **Le monte-plats** ouvre en plus l'étage le plus profond atteint, même pas fini : qui l'a déjà acheté garde tout ce qu'il pouvait faire. Son texte change dans `auberge.json` ; un NAS d'avant garde l'ancien texte, le jeu marche pareil.
 - Mesuré sur 6 parties de sept soirées avec un robot qui part toujours le plus bas possible : 7 à 10 achats, contre 17 à 22 en partant de l'étage 1. Sauter des étages coûte des ingrédients et des niveaux, donc pas d'or facile. Pas mesuré : un joueur qui refait le même gardien pour sa pièce rare.
 - Test `depart`.
 
 ## Pas encore fait
+- **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
