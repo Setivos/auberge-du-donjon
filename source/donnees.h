@@ -83,7 +83,8 @@ static struct { float mVente, mXp, mOr, mPv, mAtq, mPvE, mAtqE, defMoitie, faibl
 
 static cJSON *lireJSON(const char *nom) { char *t = lireContenu(nom, NULL); cJSON *j = t ? cJSON_Parse(t) : NULL; if (!j) SDL_Log("contenu illisible : %s", nom); free(t); return j; }
 static const char *jstr(const cJSON *o, const char *k, const char *def) { const char *s = cJSON_GetStringValue(cJSON_GetObjectItem((cJSON *)o, k)); return s ? s : def; }
-static float jnum(const cJSON *o, const char *k, float def) { cJSON *v = cJSON_GetObjectItem((cJSON *)o, k); return cJSON_IsNumber(v) ? (float)v->valuedouble : def; }
+/* en double : un jour (20261227) ne tient pas dans un float, qui n'a que les nombres pairs à cette taille */
+static double jnum(const cJSON *o, const char *k, double def) { cJSON *v = cJSON_GetObjectItem((cJSON *)o, k); return cJSON_IsNumber(v) ? v->valuedouble : def; }
 static int dansListe(const char *s, const char **l, int n, int def) { for (int i = 0; s && i < n; i++) if (!strcmp(s, l[i])) return i; return def; }
 #define COPIE(d, s) snprintf(d, sizeof(d), "%s", s)
 static int objetDe(const char *id) { for (int i = 0; id && i < NOBJ; i++) if (!strcmp(OBJ[i].id, id)) return i; return -1; }

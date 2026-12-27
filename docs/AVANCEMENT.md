@@ -69,6 +69,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Le logo** est dessiné par le jeu à partir de la police (or, bord brun, ombre), net à toutes les tailles.
 - **L'icône** : le chef devant la lune, couteau et louche croisés, un bolet. Faite avec les modèles du jeu par `tools/test_pc.sh icone` ; à refaire si le héros change. Sur Android 8 et plus, icône adaptative (`icon-large.png`), découpée par le téléphone.
 - Test `titre`.
+- Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
 
 ## Pas encore fait
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
