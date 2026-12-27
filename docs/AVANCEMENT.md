@@ -90,6 +90,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Mesuré sur 6 parties de sept soirées avec un robot qui part toujours le plus bas possible : 7 à 10 achats, contre 17 à 22 en partant de l'étage 1. Sauter des étages coûte des ingrédients et des niveaux, donc pas d'or facile. Pas mesuré : un joueur qui refait le même gardien pour sa pièce rare.
 - Test `depart`.
 
+## Fait (lot 14)
+- **Changer d'arme sans ouvrir le menu** : L et R à la manette, R au clavier (ou Page préc. / Page suiv.), le bouton « Arme » au doigt. L'arme en main s'affiche sous la vie ; la toucher ouvre la liste, et on touche celle que l'on veut.
+- La **ceinture** montre une arme par sorte (famille et façon de frapper) : la dernière portée, sinon la plus forte. Rien à régler ; le menu « Équipement » garde toutes les armes.
+- Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
+- `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
+
 ## Pas encore fait
 - **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
