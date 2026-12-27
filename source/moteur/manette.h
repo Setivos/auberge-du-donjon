@@ -59,17 +59,58 @@ static int manetteJoueur1(SDL_JoystickID id, int vrai) {
     MANETTE = g; return 1;
 }
 
+/* ---------------------------------------------------------------- ce que la console dit vraiment
+   Le pilote SDL de la Switch oublie le relâchement d'un bouton quand la manette se débranche, ou change de forme (Joy-Con détaché, remis,
+   mis en veille), pendant l'appui : SDL le croit alors tenu pour toujours. Il n'annonce jamais non plus qu'une manette est partie. On demande
+   donc aussi à la console. */
+#define ABSENTE_MS 1000      /* à deux : une manette muette depuis tout ce temps est partie, et sa place se reprend */
+static int ESSAI_ABSENTE;    /* les essais : un bit par manette, pour jouer une manette débranchée sans que SDL le sache */
+static Uint32 COINCES[MAX_MANETTES];     /* par manette (même rang que MANETTES) : les boutons que SDL croit tenus à tort */
+#ifdef __SWITCH__
+#define STICKS ((u64)(HidNpadButton_StickLLeft | HidNpadButton_StickLUp | HidNpadButton_StickLRight | HidNpadButton_StickLDown | HidNpadButton_StickRLeft | HidNpadButton_StickRUp | HidNpadButton_StickRRight | HidNpadButton_StickRDown))      /* un stick penché n'est pas un bouton */
+static PadState *manettePad(SDL_GameController *g) {      /* (le pilote numérote les manettes dans l'ordre des joueurs) */
+    static PadState etat[MAX_MANETTES]; static int prets[MAX_MANETTES]; int i = (int)manetteId(g); if (i < 0 || i >= MAX_MANETTES) return NULL;
+    if (!prets[i]) { if (i) padInitialize(&etat[i], (HidNpadIdType)(HidNpadIdType_No1 + i)); else padInitialize(&etat[i], HidNpadIdType_No1, HidNpadIdType_Handheld); prets[i] = 1; }
+    padUpdate(&etat[i]); return &etat[i];
+}
+#endif
+/* -1 : débranchée ; 0 : là, aucun bouton appuyé ; 1 : là, un bouton appuyé (ou la console ne le dit pas : PC, Android) */
+static int manetteEtat(SDL_GameController *g) {
+    int id = (int)manetteId(g); if (id >= 0 && id < 31 && ESSAI_ABSENTE >> id & 1) return -1;
+#ifdef __SWITCH__
+    PadState *p = manettePad(g); if (p) { if (!padIsConnected(p)) return -1; return (padGetButtons(p) & ~STICKS) != 0; }
+#endif
+    return 1;
+}
+#define MANETTE_ZL SDL_CONTROLLER_BUTTON_MAX      /* les deux gâchettes, à la suite des boutons */
+#define MANETTE_ZR (SDL_CONTROLLER_BUTTON_MAX + 1)
+static int manetteCroit(SDL_GameController *g, int b) {
+    if (b >= MANETTE_ZL) return SDL_GameControllerGetAxis(g, b == MANETTE_ZL ? SDL_CONTROLLER_AXIS_TRIGGERLEFT : SDL_CONTROLLER_AXIS_TRIGGERRIGHT) > 16000;
+    return SDL_GameControllerGetButton(g, (SDL_GameControllerButton)b);
+}
+/* ce bouton est-il vraiment tenu ? */
+static int manetteTient(SDL_GameController *g, int b) {
+    if (!g || !manetteCroit(g, b)) return 0;
+    for (int i = 0; i < MAX_MANETTES; i++) if (MANETTES[i] == g && COINCES[i] >> b & 1) return 0;
+    return 1;
+}
+/* à chaque image, après les événements : un bouton que SDL croit tenu alors que rien n'est appuyé ne compte plus, jusqu'à ce que SDL le voie relâché */
+static void manettesVerifier(void) {
+    static Uint32 avant, muette[2]; Uint32 t = SDL_GetTicks(), dt = t - avant > 50 ? 50 : t - avant; avant = t;      /* (50 : la console sort de veille) */
+    for (int i = 0; i < MAX_MANETTES; i++) { if (!MANETTES[i]) { COINCES[i] = 0; continue; } int rien = manetteEtat(MANETTES[i]) <= 0;
+        for (int b = 0; b <= MANETTE_ZR; b++) { Uint32 m = (Uint32)1 << b; if (!manetteCroit(MANETTES[i], b)) COINCES[i] &= ~m; else if (rien) COINCES[i] |= m; } }
+    for (int q = 0; q < 2; q++) { SDL_GameController **g = q ? &MANETTE2 : &MANETTE; if (!A_DEUX || !*g || manetteEtat(*g) >= 0) { muette[q] = 0; continue; } if ((muette[q] += dt) > ABSENTE_MS) { *g = NULL; muette[q] = 0; } }
+}
+
 /* le stick gauche (x vers la droite, y vers le bas, de -1 à 1). Un Joy-Con seul se tient couché : son stick est lu directement et tourné,
    sans compter sur le pilote de SDL. */
 static int manetteStick(SDL_GameController *g, float *x, float *y) {      /* renvoie 1 pour un Joy-Con seul */
-    *x = *y = 0; if (!g) return 0;
+    *x = *y = 0; if (!g || manetteEtat(g) < 0) return 0;
 #ifdef __SWITCH__
-    static PadState etat[MAX_MANETTES]; static int prets[MAX_MANETTES]; int i = (int)manetteId(g);      /* (le pilote numérote les manettes dans l'ordre des joueurs) */
-    if (i >= 0 && i < MAX_MANETTES) {
-        if (!prets[i]) { if (i) padInitialize(&etat[i], (HidNpadIdType)(HidNpadIdType_No1 + i)); else padInitialize(&etat[i], HidNpadIdType_No1, HidNpadIdType_Handheld); prets[i] = 1; }
-        padUpdate(&etat[i]); u32 st = padGetStyleSet(&etat[i]); int gauche = (st & HidNpadStyleTag_NpadJoyLeft) != 0, droite = (st & HidNpadStyleTag_NpadJoyRight) != 0;
+    PadState *p = manettePad(g);
+    if (p) { u32 st = padGetStyleSet(p); int gauche = (st & HidNpadStyleTag_NpadJoyLeft) != 0, droite = (st & HidNpadStyleTag_NpadJoyRight) != 0;
         if ((gauche || droite) && !(st & (HidNpadStyleTag_NpadFullKey | HidNpadStyleTag_NpadHandheld | HidNpadStyleTag_NpadJoyDual))) {
-            HidAnalogStickState s = padGetStickPos(&etat[i], gauche ? 0 : 1); float a = s.x / 32767.f, b = s.y / 32767.f; if (gauche) { *x = -b; *y = -a; } else { *x = b; *y = a; } return 1; }
+            HidAnalogStickState s = padGetStickPos(p, gauche ? 0 : 1); float a = s.x / 32767.f, b = s.y / 32767.f; if (gauche) { *x = -b; *y = -a; } else { *x = b; *y = a; } return 1; }
     }
 #endif
     *x = SDL_GameControllerGetAxis(g, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f; *y = SDL_GameControllerGetAxis(g, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f; return 0;
