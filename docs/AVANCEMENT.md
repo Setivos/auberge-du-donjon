@@ -71,7 +71,15 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Test `titre`.
 - Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
 
+## Fait (lot 11)
+- **Meubler l'auberge** : 42 modèles au lieu de 15, en six sortes (tables, sièges, tapis, murs, lumières, plantes), chacun avec sa forme en 3D et son effet.
+- **Six ambiances** (campagne, taverne, grand large, clairière, nuit étoilée, palais) : trois modèles de la même posés ensemble donnent un bonus dans la salle, les six un bonus au donjon (vie, attaque, défense, critique, butin rare ou or). Mélanger garde les effets de chaque modèle.
+- La page « Décor » a un onglet par sorte et un onglet « Ambiances » : ce qu'on a, ce qui est posé, tout ce que la salle donne en ce moment, et un bouton pour poser d'un coup ce qu'on possède d'une ambiance.
+- **La malle à décors**, contre le mur de gauche, ouvre cette page : avant, elle ne se trouvait que dans le menu.
+- Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
+
 ## Pas encore fait
+- **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.

@@ -25,7 +25,9 @@ Pour en changer un : mettre un autre fichier du même nom dans `contenu/` sur le
 
 **Les demandes** : un client a `quete` : `sorte` (objet ou monstre), `cible`, `nombre`, `recette` (celle qu'il donne) et `phrase` (100 lettres). Une recette avec `secrete` ne s'apprend que là ; elle doit donc être promise par un client.
 
-**Le décor** (`auberge.json`, `decor`) : quinze modèles au départ, chacun d'une `sorte` (tables, tapis ou murs), avec un `prix`, ce qu'il demande et un `effet` (patience, pourboire, affluence, nuit, repas) de `valeur` %.
+**Le décor** (`auberge.json`, `decor`, 64 au plus) : 42 modèles, chacun d'une `sorte` (table, siege, tapis, mur, lumiere, plante) et d'une `forme` (`FORME_ID`, `source/donnees.h`), avec un `prix`, le `renom` demandé, un `effet` de `valeur` % et une `ambiance`. Effets dans la salle : patience, pourboire, affluence, nuit, repas ; au donjon : vie, attaque, defense, critique, butin, or. Il faut un modèle gratuit par sorte.
+
+**Les ambiances** (`auberge.json`, `ambiances`, douze au plus) : `effet3` et `valeur3` dès trois modèles posés, `effet6` et `valeur6` en plus quand les six en sont. Le jeu écrit les textes d'après les valeurs.
 
 **Le potager** (`auberge.json`, `potager`) : le nombre de carrés, l'arrosage et les `cultures` (ce qu'on sème, ce qu'on récolte, en combien d'heures de l'auberge). Le temps y avance avec l'horloge, et d'une journée quand le donjon change.
 

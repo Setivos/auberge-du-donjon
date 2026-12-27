@@ -29,7 +29,7 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/modeles.h`, `monde.h`, `combat.h` | Modèles 3D, étage et caméra, monstres et coups |
 | `source/auberge.h`, `service.h`, `menus.h` | La salle ; les clients, leurs goûts et la cuisine ; tout ce qui est en 2D |
 | `source/nouveautes.h` | Le banquet du roi, les demandes des fidèles, l'équipe qui progresse, le marchand ambulant, le critique déguisé, les surprises |
-| `source/decor.h`, `potager.h` | Les tables, tapis et murs à choisir ; le jardin et ses cultures |
+| `source/decor.h`, `potager.h` | Tables, sièges, tapis, murs, lumières et plantes à choisir, les ambiances et leurs bonus ; le jardin et ses cultures |
 | `source/allies.h`, `fetes.h` | Le monstre invité au donjon ; Noël, Halloween, l'été |
 | `source/titre.h` | La page de titre (l'auberge et le donjon en coupe), le logo, l'image de l'icône |
 | `source/classement.h` | Le défi du jour et ce qu'il échange avec le NAS |

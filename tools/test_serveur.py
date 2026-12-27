@@ -48,6 +48,9 @@ try:
     for g, k, v in ((a['clients'][0], 'gouts', ['caillou']), (a['clients'][0], 'cadeau', {'sorte': 'objet', 'objet': 'nexiste-pas', 'nombre': 1}), (a['clients'][0], 'phrases', {'aime': []}), (a['moments'][1], 'debut', 3), (a['reglages_service'], 'brule_apres', -1),
                     (a['clients'][0]['quete'], 'cible', 'nexiste-pas'), (a['clients'][0]['quete'], 'recette', 'nexiste-pas'), (a['employes'][0], 'par_niveau', -1), (a['employes'][0]['talent'], 'nom', ''), (a['reglages_equipe'], 'niveau_3', 1), (a['reglages_evenements'], 'surprise_chance', 120)):
         s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'un service faux est refusé ({k} = {v})'); g[k] = s
+    for g, k, v in ((a['decor'][1], 'ambiance', 'nexiste-pas'), (a['decor'][1], 'sorte', 'plafond'), (a['ambiances'][0], 'effet6', 'magie'), (a['ambiances'][0], 'valeur3', 120), (a['ambiances'][0], 'couleur', 'vert')):
+        s = g[k]; g[k] = v; ok(req('/api/contenu/auberge.json', a)[0] == 422, f'un décor faux est refusé ({k} = {v})'); g[k] = s
+    ok(req('/api/contenu/auberge.json', a)[0] == 200, 'le décor et ses ambiances, tels quels, sont acceptés')
     r = json.loads(req('/recettes.json')[1]); r['recettes'][0]['geste'] = 'jongler'; ok(req('/api/contenu/recettes.json', r)[0] == 422, 'un geste inconnu est refusé')
     ok('butin mie-dure 70' in jouer(), 'la console joue avec le contenu du NAS')
     noms = ('auberge.json', 'recettes.json'); gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant les goûts
@@ -57,18 +60,21 @@ try:
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
     noms = [n + '.json' for n in ('auberge', 'biomes', 'monstres', 'objets', 'recettes', 'butin', 'equipement', 'donjon')]; gardes = {n: open(T + '/contenu/' + n, encoding='utf-8').read() for n in noms}      # un NAS d'avant le désert, la décoration et le potager
     for n in noms:
-        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'potager', 'reglages_allies', 'fetes', 'enseignes')]
+        d = json.loads(gardes[n]); d.pop('version', 0); [d.pop(k, 0) for k in ('decor', 'ambiances', 'potager', 'reglages_allies', 'fetes', 'enseignes')]
         for k, v in d.items():
             if isinstance(v, list): d[k] = [x for x in v if not (isinstance(x, dict) and x.get('depuis'))]
             elif k == 'tables': d[k] = {a: b for a, b in v.items() if not b.get('depuis')}
         if n == 'donjon.json': d['etages'] = 25
         json.dump(d, open(T + '/contenu/' + n, 'w', encoding='utf-8'), ensure_ascii=False)
-    ok('monde 30 étages, 43 monstres, 140 objets, 15 décors, 10 cultures, 3 fêtes, table 1' in jouer(), "un NAS d'avant le désert : le jeu y ajoute le sien")
+    ok('monde 30 étages, 43 monstres, 140 objets, 42 décors, 6 ambiances, 36 rangés, prix 350, 10 cultures, 3 fêtes, table 1' in jouer(), "un NAS d'avant le désert : le jeu y ajoute le sien")
     for n in noms: open(T + '/contenu/' + n, 'w', encoding='utf-8').write(gardes[n])
+    d = json.loads(gardes['auberge.json']); [d.pop(k) for k in ('version', 'ambiances')]; d['decor'] = [x for x in d['decor'] if not x.get('depuis')]; [x.pop('ambiance') for x in d['decor']]; d['decor'][1]['prix'] = 351; json.dump(d, open(T + '/contenu/auberge.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    ok('42 décors, 6 ambiances, 36 rangés, prix 351,' in jouer(), "un NAS d'avant les ambiances : ses quinze décors gardent leurs prix, les autres s'ajoutent")
+    open(T + '/contenu/auberge.json', 'w', encoding='utf-8').write(gardes['auberge.json'])
     jouer()      # (elle reprend le contenu complet)
     l['chance'] = 33; ok(req('/api/contenu/butin.json', b)[0] == 200, 'la table de butin modifiée est enregistrée')
     ok(req('/api/contenu/butin.json', b, **{'X-Version': 'vieux'})[0] == 409, "deux onglets ne s'écrasent pas")
-    ok(len(os.listdir(T + '/donnees/sauvegardes')) == 1, "l'ancienne version est gardée")
+    ok(len(os.listdir(T + '/donnees/sauvegardes')) == 2, "l'ancienne version de chaque fichier est gardée")
     j = jouer(); ok('butin mie-dure 33' in j, 'au lancement suivant, la console a la nouvelle chance de butin'); ok('1 fichier(s) téléchargé(s)' in j, "elle n'a téléchargé que ce fichier")
     # la partie partagée : deux consoles, puis un conflit
     j = jouer('partage', 'salon', AUBERGE_GESTE='creer'); m = re.search(r'code (\d{6})', j); ok(m, 'le salon partage sa partie et reçoit un code'); code = m[1] if m else '000000'
