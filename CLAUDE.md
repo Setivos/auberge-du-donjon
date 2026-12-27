@@ -22,6 +22,7 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/donnees.h` | Lit `contenu/`, tire l'équipement et le butin |
 | `source/nas.h` | Prend sur le NAS ce qui a changé ; sans lui, on joue avec la copie |
 | `source/partage.h` | La partie partagée par le NAS : envoi, code, conflit |
+| `source/joueurs.h` | Une partie par personne : « Qui joue ? », les prénoms ; `fichier("partie")` donne le fichier du joueur, ne jamais écrire `partie.json` en dur |
 | `source/jeu.h` | La partie, les statistiques (`st("effet")` additionne équipement, affixes, panoplies, plat), la sauvegarde |
 | `source/textures.h`, `formes.h`, `ombres.h` | Les textures dessinées par le jeu (`TX(TX_BOIS, 1)`), les formes, les ombres portées |
 | `source/personnages.h`, `gens.h`, `souples.h` | Le squelette et les mouvements ; clients et employés ; le squelette des monstres |
@@ -38,7 +39,7 @@ Jeu 3D : l'auberge le jour, le donjon la nuit. Switch (.nro), Android (.apk), PC
 | `source/autotest.h`, `essais.h`, `galerie.h` | Les scénarios et le robot qui joue ; `galerie` : tous les modèles en images |
 | `contenu/musiques/`, `contenu/sons/` | Les sons, en `.ogg`, au nom du moment, du biome ou du bruitage ; faits par `tools/sons/faire.py`, ne pas les retoucher à la main |
 | `serveur/` | `serveur.py` (Python seul, port 8897), `admin.html`, `docker-compose.yml` |
-| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine nouveautes decor potager epices allies fetes classement armes fermeture depart titre icone galerie gardiens tactile betes serveur tout` |
+| `tools/test_pc.sh` | Compile et teste : `generateur base donjon equilibre economie employes chambres journee cuisine nouveautes decor potager epices allies fetes classement armes fermeture depart joueurs titre icone galerie gardiens tactile betes serveur tout` |
 | `.github/workflows/compiler.yml` | Tests, .nro, APK, paquet du NAS et Release v0.1.<n> à chaque push sur `main` ; « publier » pour une Release à la main |
 
 Variables : `AUBERGE_JOUR=20261226` (forcer le jour), `AUBERGE_DATA`, `AUBERGE_NAS`, `AUBERGE_ECRAN=1600x720`, `AUBERGE_TACTILE=1`, `AUBERGE_CAPTURES`.

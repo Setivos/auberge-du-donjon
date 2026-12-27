@@ -96,6 +96,13 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
 - `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
 
+## Fait (lot 15)
+- **Une partie par personne** : jusqu'à six joueurs sur la même console. « Qui joue ? » à l'écran titre montre une carte par joueur (prénom, niveau, or, étage atteint) ; « Nouveau joueur » demande un prénom et ouvre une partie neuve, sans toucher aux autres. « Gérer » change le prénom ou efface la partie, après confirmation.
+- En jeu : menu, page « Joueurs », « Changer de joueur » enregistre et revient au choix. Au lancement, « Continuer » reprend la partie du dernier joueur.
+- La partie d'avant devient celle du premier joueur (`partie.json`) ; les autres sont dans `partie-2.json` à `partie-6.json`. Chacune peut être partagée par le NAS de son côté. Rien à changer sur le NAS.
+- **Sauvegarde plus sûre** : l'ancien fichier n'est remplacé qu'une fois le nouveau écrit en entier ; si le jeu est coupé juste à ce moment, il retrouve la partie. Un fichier illisible est gardé à part. Sur Android, le jeu enregistre aussi quand il passe derrière une autre application.
+- Test `joueurs`.
+
 ## Pas encore fait
 - **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
@@ -112,6 +119,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 2. Meubles à choisir pour les chambres.
 
 ## Décisions
+- Le prénom d'un joueur reste sur la console (`joueurs.json`) : ni la partie, ni le NAS, ni le classement ne le reçoivent.
 - Au classement, on se présente par une enseigne composée par le jeu : rien à taper, aucun nom réel.
 - Le défi ne compte qu'une descente par jour, depuis l'étage 1 : partir de plus bas fausserait la comparaison.
 - Hors du monde d'Animone ; seul le moteur en vient.

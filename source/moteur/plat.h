@@ -6,6 +6,7 @@
 #include <string.h>
 #include <math.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 #ifdef __SWITCH__
 #include <switch.h>
@@ -163,10 +164,12 @@ static unsigned char *httpGet(const char *url, size_t *taille, int delai) { retu
 static int ecrireDonnee(const char *nom, const char *texte) {
     char p[700], t[710]; snprintf(p, sizeof p, "%s%s", DATA_DIR, nom); snprintf(t, sizeof t, "%s.tmp", p);
     FILE *f = fopen(t, "wb"); if (!f) return 0;
-    size_t n = strlen(texte), ok = fwrite(texte, 1, n, f) == n;
-    fclose(f);
+    size_t n = strlen(texte); int ok = fwrite(texte, 1, n, f) == n && fflush(f) == 0;
+    if (ok) fsync(fileno(f));                        /* sur le disque avant de remplacer l'ancien : une coupure n'abîme pas la partie */
+    ok &= fclose(f) == 0;
     if (!ok) { remove(t); return 0; }
-    remove(p); return rename(t, p) == 0;
+    if (rename(t, p) == 0) return 1;
+    remove(p); return rename(t, p) == 0;             /* (la Switch ne renomme pas par-dessus un fichier) */
 }
 static char *lireDonnee(const char *nom) {
     char p[700]; snprintf(p, sizeof p, "%s%s", DATA_DIR, nom); return lireFichier(p, NULL);

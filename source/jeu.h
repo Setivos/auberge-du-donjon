@@ -1,4 +1,4 @@
-/* jeu.h — la partie du joueur : or, réserve, équipement, bestiaire, auberge ; ses statistiques ; la sauvegarde (partie.json) */
+/* jeu.h — la partie du joueur : or, réserve, équipement, bestiaire, auberge ; ses statistiques ; la sauvegarde (partie.json, une par joueur) */
 #pragma once
 #include <time.h>
 #define MAX_INV 160
@@ -115,6 +115,16 @@ static void partieNouvelle(void) {
 /* une console au contenu plus ancien ne connaît pas tout (une chambre, un employé, des travaux) : elle le rend tel quel dans la partie */
 static int connu(const char *cle, const char *id) { if (!strcmp(cle, "chambres")) { for (int i = 0; i < NCHA; i++) if (!strcmp(CHA[i].id, id)) return 1; } else if (!strcmp(cle, "equipe")) { for (int i = 0; i < NEMP; i++) if (!strcmp(EMP[i].id, id)) return 1; } else if (!strcmp(cle, "decor")) { for (int i = 0; i < NDEC; i++) if (!strcmp(DEC[i].id, id)) return 1; } else for (int i = 0; i < NTRA; i++) if (!strcmp(TRA[i].id, id)) return 1; return 0; }
 static void inconnusGarder(cJSON *j, const char *cle) { cJSON *x, *a = cJSON_GetObjectItem(j, cle); cJSON_ArrayForEach(x, cJSON_GetObjectItem(AUTRES, cle)) { const char *id = x->valuestring ? x->valuestring : jstr(x, "id", ""); if (*id && !connu(cle, id)) cJSON_AddItemToArray(a, cJSON_Duplicate(x, 1)); } }
+/* chaque joueur de la console a sa partie (joueurs.h) : le premier garde les noms d'origine (partie.json), les autres ont leur numéro (partie-2.json) */
+#define MAX_JOUEURS 6
+static int JOUEUR;      /* qui joue : 0 à MAX_JOUEURS − 1 */
+static const char *fichierDe(int j, const char *nom) { static SDL_atomic_t tour; static char b[8][40]; char *f = b[SDL_AtomicAdd(&tour, 1) & 7]; if (j) snprintf(f, sizeof b[0], "%s-%d.json", nom, j + 1); else snprintf(f, sizeof b[0], "%s.json", nom); return f; }
+static const char *fichier(const char *nom) { return fichierDe(JOUEUR, nom); }
+/* la partie d'un joueur ; si le jeu a été coupé au moment de remplacer le fichier, la nouvelle est encore dans le .tmp */
+static cJSON *partieLire(int joueur) {
+    const char *f = fichierDe(joueur, "partie"); char *t = lireDonnee(f), n[60]; cJSON *j = t ? cJSON_Parse(t) : NULL; if (j) { free(t); return j; }
+    if (t && *t) { SDL_Log("%s est illisible, gardé à part", f); ecrireDonnee(fichierDe(joueur, "partie-abimee"), t); } free(t); snprintf(n, sizeof n, "%s.tmp", f); t = lireDonnee(n); j = t ? cJSON_Parse(t) : NULL; free(t); return j;
+}
 /* la sauvegarde garde les identifiants, jamais les numéros : le contenu peut changer dans l'admin sans casser les parties */
 static void sauvegarder(void) {
     cJSON *j = cJSON_CreateObject(), *a; 
@@ -148,10 +158,10 @@ static void sauvegarder(void) {
     a = cJSON_AddObjectToObject(j, "ambulant"); cJSON_AddNumberToObject(a, "visite", P.colJour); cJSON_AddNumberToObject(a, "vendu", P.colVu); if (P.colRec >= 0) cJSON_AddStringToObject(a, "recette", REC[P.colRec].id);
     if (AUTRES) { inconnusGarder(j, "travaux"); inconnusGarder(j, "equipe"); inconnusGarder(j, "chambres"); inconnusGarder(j, "decor"); }
     if (AUTRES) for (cJSON *x = AUTRES->child; x; x = x->next) if (!cJSON_GetObjectItem(j, x->string)) cJSON_AddItemToObject(j, x->string, cJSON_Duplicate(x, 1));
-    char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee("partie.json", t)) SDL_Log("sauvegarde impossible"); partageNoter(t); free(t); } cJSON_Delete(j);
+    char *t = cJSON_Print(j); if (t) { if (!ecrireDonnee(fichier("partie"), t)) SDL_Log("sauvegarde impossible"); partageNoter(t); free(t); } cJSON_Delete(j);
 }
 static int partieCharger(void) {
-    char *t = lireDonnee("partie.json"); cJSON *j = t ? cJSON_Parse(t) : NULL, *a, *o; free(t); if (!j) return 0;
+    cJSON *j = partieLire(JOUEUR), *a, *o; if (!j) return 0;
     memset(&P, 0, sizeof P); P.plat = recetteDe(jstr(j, "plat", "")); P.platMira = recetteDe(jstr(j, "platMira", "")); P.habitue = recetteDe(jstr(j, "habitue", "")); for (int i = 0; i < 12; i++) { o = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "clients"), CLIENT_ID[i]); P.cliServis[i] = (int)jnum(o, "servis", 0); P.cliCoeurs[i] = (int)jnum(o, "coeurs", 0); } for (int e = 0; e < EM_N; e++) P.porte[e] = -1;
 #define N(k, d) P.k = (int)jnum(j, #k, d)
     N(po, 0); N(niveau, 1); N(xp, 0); N(pv, 100); N(tisanes, 3); N(renom, 0); N(pitie, 0); N(jour, 0); N(descentes, 0); N(record, 0); N(recordJour, 0); N(services, 0); N(service, 1); N(tuto, 0); N(boude, 0); N(heure, RJ.lever * 60); P.heure = ((P.heure % 1440) + 1440) % 1440; MATINAUX.n = 0;
