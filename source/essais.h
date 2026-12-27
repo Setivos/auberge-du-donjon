@@ -63,6 +63,25 @@ static int essaiFetes(void) {      /* les dates, le plat de saison, l'invité, e
             int po = P.po, co = P.cliCoeurs[0]; ClientS t = SV.c[2]; clientServi(&SV.c[2], pl, 0); verifier(SV.c[2].humeur == HU_AIME && P.po - po >= REC[pl].prix * (100 + FET[f].prime) / 100 && P.cliCoeurs[0] == co, "il est ravi, et paie sa prime"); SV.c[2] = t; SV.prochain = 1e9f; memset(MSG, 0, sizeof MSG); NPART = 0; H.x = 1.2f; H.z = 3.2f; } if (q == 20) { char b[40]; snprintf(b, sizeof b, "89-fete-%d", f); capture(b); } if (q == 22) { memset(&SV, 0, sizeof SV); } }
     if (k == 131) { fetesDuJour(J[0]); P.heure = 600; aubergeEntrer(); lieuOuvrir(LI_POTAGER); H.x = 0; H.z = .4f; } if (k == 175) capture("89-jardin-neige"); return k > 178;
 }
+static int essaiArme(const char *id, int rarete) { Equip e; memset(&e, 0, sizeof e); e.piece = pieceDe(id); e.rarete = rarete; for (int m = 0; m < 4; m++) e.aff[m] = -1; for (int m = 0; m < 3; m++) e.teinte[m] = PIE[e.piece].teinte[m]; return invAjouter(e); }
+static int essaiArmes(void) {      /* la ceinture, le changement entre deux coups, la sauvegarde ; au doigt : le bouton et la liste */
+    static int k, a, b, c, f; static float deg; int l[MAX_INV], n; k++; if (k > 1) { P.pv = (int)S.pvMax; if (k != 60) NBET = 0; }
+#define TOUCHER(genre, px, py) { SDL_Event e; memset(&e, 0, sizeof e); e.type = genre; e.tfinger.fingerId = 1; e.tfinger.x = (px) / ECR_L; e.tfinger.y = (py) / ECR_H; SDL_PushEvent(&e); }
+    if (k == 1) {
+        P.tuto = 6; a = P.porte[EM_ARME]; n = ceinture(l); verifier(n == 2 && l[0] == a && PIE[P.inv[l[1]].e.piece].fam == FM_ROULEAU, "au départ : le couteau et le rouleau"); b = l[1]; c = essaiArme("sashimi", 1); n = ceinture(l); verifier(n == 2 && l[0] == a, "une arme de la même sorte ne remplace pas celle qu'on porte");
+        P.porte[EM_ARME] = c; statsCalculer(); n = ceinture(l); verifier(n == 2 && l[0] == c && !P.inv[a].prise, "celle qu'on porte prend la place"); P.porte[EM_ARME] = b; statsCalculer(); n = ceinture(l); verifier(l[0] == c, "la dernière portée revient");
+        P.porte[EM_ARME] = a; statsCalculer(); P.porte[EM_ARME] = b; statsCalculer(); sauvegarder(); memset(&P, 0, sizeof P); verifier(partieCharger(), "la partie se relit"); n = ceinture(l); verifier(n == 2 && !strcmp(PIE[P.inv[l[0]].e.piece].id, "couteau-d-office") && P.porte[EM_ARME] == l[1], "la ceinture se sauvegarde, même avec une arme plus forte dans l'armoire");
+        P.porte[EM_ARME] = l[0]; a = l[0]; b = l[1]; statsCalculer(); herosRefaire(); descendreMaintenant(1); memset(MSG, 0, sizeof MSG); }
+    if (k == 5 && !TACTILE) IN.rb = 1; if (k == 6 && !TACTILE) verifier(P.porte[EM_ARME] == b && S.fam == FM_ROULEAU && S.coup == CO_CONTONDANT, "R prend le rouleau : la famille et la façon de frapper changent"); if (k == 7 && !TACTILE) IN.lb = 1;
+    if (TACTILE) { float bx = ECR_L - X_(221), by = ECR_H - X_(201); if (k == 3) TOUCHER(SDL_FINGERDOWN, bx, by); if (k == 5) TOUCHER(SDL_FINGERUP, bx, by); if (k == 9) verifier(P.porte[EM_ARME] == b, "le bouton Arme change d'arme, une fois"); if (k == 10) { TOUCHER(SDL_FINGERDOWN, X_(100), X_(128 + 4 + 42 + 19)); TOUCHER(SDL_FINGERUP, X_(100), X_(128 + 4 + 42 + 19)); } }
+    if (k == 14) { verifier(P.porte[EM_ARME] == a && S.fam == FM_COUTEAU, TACTILE ? "toucher une arme de la liste la prend" : "L revient au couteau"); H.combo = 2; H.comboT = 1; attaquer(); armeDemander(b); }
+    if (k == 15) verifier(H.coup >= 0 && P.porte[EM_ARME] == a, "le coup commencé se finit avec son arme"); if (k == 45) verifier(P.porte[EM_ARME] == b && !H.combo, "puis l'arme change, et la suite de coups repart");
+    if (k == 46) { armeDemander(a); question(QU_REMONTER, "essai"); option("Continuer"); } if (k == 48) { verifier(ARM.veut < 0 && P.porte[EM_ARME] == b, "une question annule le changement en attente"); Q.on = 0; }
+    if (k == 50) { f = essaiArme("louche-de-grand-mere", 0); c = essaiArme("enclume-sucree", 3); armeDemander(f); } if (k == 52) { verifier(P.porte[EM_ARME] == f, "la louche en main"); NTIR = 0; tirAjouter(H.x, H.z, 0, 0, 0, 1, CO_EAU, 1, v3(1, 1, 1), .1f); deg = S.atq * TIR[0].deg; armeDemander(c); } if (k == 53) { verifier(P.porte[EM_ARME] == c && NTIR && fabsf(S.atq * TIR[0].deg - deg) < .01f, "un tir déjà parti garde sa force"); NTIR = 0; }
+    if (k == 54) { static const char *T[] = {"harpon-de-cuisine", "poele-en-fonte", "crepiere-solaire", "fouet-electrique", "chalumeau-a-creme", "sceptre-sorbet", "feuille-de-boucher"}; for (int i = 0; i < 7; i++) essaiArme(T[i], i % 5); n = ceinture(l); verifier(n == 10, "dix sortes d'armes, une place chacune"); armeDemander(essaiArme("fourche-du-diable", 4)); ARM.t = 20; memset(MSG, 0, sizeof MSG); } if (k == 75) capture(TACTILE ? "97-armes-doigt" : "96-armes");
+    if (k == 76) { int m = P.porte[EM_ARME]; for (int i = 0; i < ceinture(l); i++) armeTourner(1); verifier(armeVoulue() == m, "un tour complet revient à la même arme"); ARM.t = 0; } if (k == 80) capture(TACTILE ? "99-arme-doigt" : "98-arme"); return k > 82;
+#undef TOUCHER
+}
 static int essaiClassement(void) {      /* seule la première descente du jour, depuis l'étage 1, compte ; avec AUBERGE_GESTE, on parle au NAS (tools/test_serveur.py) */
     static int k; const char *g = getenv("AUBERGE_GESTE"); k++; P.pv = 9999; if (g) {
         if (k == 1) { ETAT = E_AUBERGE; jourVerifier(); int e, u, s; if (sscanf(g, "%d,%d,%d", &e, &u, &s) == 3) { P.defiJour = P.jour; P.defiEtage = e; P.defiTues = u; P.defiTemps = s; P.defiEnvoye = 0; } aubergeEntrer(); } if (k == 2) { menuOuvrir(PG_DEFI); } if (k < 4) return 0; defiFinir(); if (k == 6) capture("88-defi-nas"); if (k < 8) return 0; SDL_Log("rang %d sur %d, envoyé %d", DEFI.rang, DEFI.total, P.defiEnvoye); sauvegarder(); return 1; }
@@ -88,6 +107,7 @@ static int essaiJoueurs(void) {      /* chacun sa partie : ajouter quelqu'un, pa
 static int essais(const char *t) {
     if (!strcmp(t, "joueurs")) return essaiJoueurs();
     if (!strcmp(t, "classement")) return essaiClassement();
+    if (!strcmp(t, "armes")) return essaiArmes();
     if (!strcmp(t, "fetes")) return essaiFetes();
     if (!strcmp(t, "fermeture")) return essaiFermeture();
     if (!strcmp(t, "allies")) return essaiAllies();

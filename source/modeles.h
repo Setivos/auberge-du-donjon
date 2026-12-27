@@ -16,6 +16,7 @@ static void armeFormes(Constr *c, const InvE *i) {
 }
 /* ---- le héros : sa tenue suit ce qu'il porte, et les trois teintes de chaque pièce ---- */
 static struct { Perso p; Mesh arme; Anim an[2]; } HM;      /* an : dans le jeu, et dans le portrait des menus */
+static void armeRefaire(void) { liberer(&HM.arme); Constr k = {0}; armeFormes(&k, porteE(EM_ARME)); if (k.n) HM.arme = envoyerVide(&k); }
 static void herosRefaire(void) {
     InvE *t = porteE(EM_TETE), *co = porteE(EM_CORPS), *pi = porteE(EM_PIEDS), *bi = porteE(EM_BIJOU); Allure a; memset(&a, 0, sizeof a); V3 c1 = teinteV(co, 0), c2 = teinteV(co, 1), c3 = teinteV(co, 2);
     a.peau = HX("#f4c8a4"); a.chev = HX("#8a4a2a"); a.oeil = HX("#4a7a3a"); a.coiffure = CO_EPIS; a.gros = 1; a.joues = 1; a.haut = co ? c2 : HX("#efe6d2"); a.bas = co ? assombrir(c2, .62f) : HX("#6a5a4a"); a.tab = c1; a.acc = c3; a.pied = pi ? teinteV(pi, 0) : HX("#8a5f3c"); a.tenue = TE_CEINTURE;
@@ -24,7 +25,7 @@ static void herosRefaire(void) {
     persoHumain(&a); Constr *c = &PX.c;
     if (pi) for (int k = 0; k < 2; k++) { float x = PX.piv[B_PIED + k].x; UNI; TUBE(teinteV(pi, 1), 14, {x, .13f, -.008f, .05f, .05f}, {x, .132f, -.008f, .074f, .076f}, {x, .162f, -.008f, .074f, .076f}, {x, .163f, -.008f, .05f, .05f}); BOULE(x, .098f, .085f, .028f, .018f, .03f, teinteV(pi, 2), 8, 5); pPoids(B_PIED + k); }
     if (bi) { UNI; TUBE(teinteV(bi, 0), 16, {0, .735f, .012f, .142f, .125f}, {0, .748f, .01f, .136f, .118f}); cSphere(c, transfo(v3(0, .7f, .158f), v3(0, 0, 0), v3(.032f, .036f, .02f)), teinteV(bi, 1), .4f, 10, 7); cSphere(c, transfo(v3(0, .738f, .14f), v3(0, 0, 0), v3(.014f, .014f, .014f)), teinteV(bi, 2), .2f, 8, 5); pPoids(B_TORSE); }
-    persoFin(&HM.p); liberer(&HM.arme); Constr k = {0}; armeFormes(&k, porteE(EM_ARME)); if (k.n) HM.arme = envoyerVide(&k);
+    persoFin(&HM.p); armeRefaire();
 }
 static int herosStyle(void) { return S.fam == FM_BROCHE ? 2 : S.fam == FM_LOUCHE ? 3 : S.fam == FM_HACHOIR || S.fam == FM_ROULEAU ? 1 : 0; }
 /* n : 0 dans le jeu, 1 dans le portrait ; mains : si non nul, reçoit la place des deux paumes (les plats qu'on porte) */

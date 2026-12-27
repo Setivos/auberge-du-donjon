@@ -85,6 +85,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
 
 ## Fait (lot 13)
+- **Changer d'arme sans ouvrir le menu** : L et R à la manette, R au clavier (ou Page préc. / Page suiv.), le bouton « Arme » au doigt. L'arme en main s'affiche sous la vie ; la toucher ouvre la liste, et on touche celle que l'on veut.
+- La **ceinture** montre une arme par sorte (famille et façon de frapper) : la dernière portée, sinon la plus forte. Rien à régler ; le menu « Équipement » garde toutes les armes.
+- Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
+- `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
+
+## Fait (lot 14)
 - **Une partie par personne** : jusqu'à six joueurs sur la même console. « Qui joue ? » à l'écran titre montre une carte par joueur (prénom, niveau, or, étage atteint) ; « Nouveau joueur » demande un prénom et ouvre une partie neuve, sans toucher aux autres. « Gérer » change le prénom ou efface la partie, après confirmation.
 - En jeu : menu, page « Joueurs », « Changer de joueur » enregistre et revient au choix. Au lancement, « Continuer » reprend la partie du dernier joueur.
 - La partie d'avant devient celle du premier joueur (`partie.json`) ; les autres sont dans `partie-2.json` à `partie-6.json`. Chacune peut être partagée par le NAS de son côté. Rien à changer sur le NAS.
