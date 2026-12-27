@@ -52,7 +52,7 @@ static void partageLancer(void) {
     if (r && cJSON_GetObjectItem(r, "inconnu")) SDL_Log("partage : le NAS ne connaît plus cette partie"); SDL_UnlockMutex(PAR.verrou); free(ici); cJSON_Delete(r);
 }
 /* remet le jeu sur la partie qui vient d'arriver dans partie.json */
-static void partageRelire(void) { MN.on = Q.on = BILAN.on = SV.on = SV.fini = 0; PARTIE_LA = partieCharger(); if (PARTIE_LA && jourVerifier()) { nouveauJourDire(); matinDire(); } ventsDuJour(P.jour); herosRefaire(); aubergeEntrer(); if (ETAT == E_DESCENTE) ETAT = E_AUBERGE; }
+static void partageRelire(void) { ARME2 = -1; MN.on = Q.on = BILAN.on = SV.on = SV.fini = 0; PARTIE_LA = partieCharger(); if (PARTIE_LA && jourVerifier()) { nouveauJourDire(); matinDire(); } ventsDuJour(P.jour); herosRefaire(); aubergeEntrer(); if (ETAT == E_DESCENTE) ETAT = E_AUBERGE; }
 static int partageCreer(void) {
     sauvegarder(); char *t = lireDonnee(fichier("partie")); cJSON *r = t ? partageDemander("creer", NULL, NULL, 0, 0, t) : NULL; free(t); const char *j = jstr(r, "jeton", ""); int ok = *j != 0; if (ok) { SDL_LockMutex(PAR.verrou); COPIE(PAR.jeton, j); PAR.version = (int)jnum(r, "version", 1); PAR.modifie = 0; partageEcrire(); SDL_UnlockMutex(PAR.verrou); } else message(0xffa0a0, "%s", r ? jstr(r, "erreur", "Le NAS a refusé.") : "Le NAS ne répond pas."); cJSON_Delete(r); return ok;
 }

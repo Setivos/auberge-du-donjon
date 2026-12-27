@@ -1,5 +1,5 @@
 {
- "_aide": "dégâts = atq x coefficient de la famille x 60 / (60 + def), x 1,5 sur une faiblesse, x 1,75 en critique. « monstres_pv » et « monstres_atq » : la difficulté, multipliée partout ; « _par_etage » : ce qui s'ajoute à chaque étage. « or » : tout l'or du donjon, multiplié ; « revente » : le prix d'une pièce d'équipement vendue, multiplié ; « experience » : celle de chaque monstre, multipliée.",
+ "_aide": "dégâts = atq x coefficient de la famille x 60 / (60 + def), x 1,5 sur une faiblesse, x 1,75 en critique. « monstres_pv » et « monstres_atq » : la difficulté, multipliée partout ; « _par_etage » : ce qui s'ajoute à chaque étage. « or » : tout l'or du donjon, multiplié ; « revente » : le prix d'une pièce d'équipement vendue, multiplié ; « experience » : celle de chaque monstre, multipliée. À deux sur la même console : « duo_monstres_pv », la vie des monstres, multipliée ; « duo_relever_secondes », le temps pour relever l'autre ; « duo_relever_vie », la vie qu'il retrouve, en %.",
  "def_moitie": 60,
  "faiblesse": 1.5,
  "critique": 1.75,
@@ -15,5 +15,8 @@
  "monstres_atq_par_etage": 0.15,
  "or": 0.2,
  "revente": 0.3,
- "experience": 0.8
+ "experience": 0.8,
+ "duo_monstres_pv": 1.6,
+ "duo_relever_secondes": 2.5,
+ "duo_relever_vie": 30
 }

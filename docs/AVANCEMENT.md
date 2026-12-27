@@ -103,7 +103,17 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Sauvegarde plus sûre** : l'ancien fichier n'est remplacé qu'une fois le nouveau écrit en entier ; si le jeu est coupé juste à ce moment, il retrouve la partie. Un fichier illisible est gardé à part. Sur Android, le jeu enregistre aussi quand il passe derrière une autre application.
 - Test `joueurs`.
 
+## Fait (lot 16)
+- **Jouer à deux sur la même console** : page « Joueurs » du menu, « Jouer à deux » (Y). Chacun appuie sur A de sa manette ; sur la Switch, le jeu ouvre d'abord l'écran des manettes de la console (deux manettes, ou un Joy-Con chacun). Sur PC et téléphone, le premier peut garder le clavier ou le doigt. On arrête au même endroit, ou avec + (X) sur la deuxième manette.
+- **Au donjon** : même écran, une vie et une arme chacun ; l'équipement porté, le sac, l'or et les tisanes sont communs. Un joueur à terre se relève quand l'autre reste à côté de lui ; la descente ne s'arrête que si les deux tombent. Celui qui traîne trop loin est ramené. Les monstres ont plus de vie (`duo_monstres_pv`).
+- **À l'auberge** : deux cuisiniers, chacun ses mains, dans la même salle.
+- La partie est celle du premier joueur ; le deuxième (en bleu, couette brune) n'a rien à créer. Seul, rien ne change : mêmes graines, mêmes descentes qu'avant.
+- Une descente à deux ne compte pas pour le défi du jour.
+- Équilibre : six graines, trois descentes chacune, 8,7 étages en moyenne pour un robot seul, 8,8 pour deux (`AUBERGE_DUO=1` avec le test `equilibre`).
+- `source/duo.h`, test `duo` (deux manettes simulées). Les variables du héros sont toujours celles du joueur `QUI` ; `incarner` les échange avec celles de l'autre.
+
 ## Pas encore fait
+- **À deux** : pas essayé sur une vraie Switch, ni avec un Joy-Con chacun ; images par seconde non mesurées. L'or d'un service à deux n'est pas rééquilibré.
 - **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.
@@ -115,7 +125,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Musiques et bruitages** vérifiés à la mesure (niveaux, notes, bouclage), pas encore écoutés par quelqu'un.
 
 ## Idées pour la suite
-1. **À deux** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
+1. **À deux, chacun son côté** : l'un descend, l'autre tient la salle, et le monte-charge envoie les ingrédients en direct.
 2. Meubles à choisir pour les chambres.
 
 ## Décisions

@@ -60,6 +60,10 @@ static void sourisViser(void) { static const float L[7][2] = {{-6, -2.2f}, {5, -
 static void surpriseFinir(void) { SV.surEt = 2; SV.surK[0] = SV.surK[1] = -1; }
 static int bagarreVoisin(int a) { int b = -1; float d = 1e9f; for (int k = 0; k < 20; k++) if (k != a && SV.c[k].et == 2 && !SV.c[k].banquet) { float l = hypotf(SV.c[k].x - SV.c[a].x, SV.c[k].z - SV.c[a].z); if (l < d) { d = l; b = k; } } return b; }
 static int bagarrePres(void) { if (SV.sur != SU_BAGARRE || SV.surEt != 1) return 0; for (int q = 0; q < 2; q++) if (hypotf(SV.c[SV.surK[q]].x - H.x, SV.c[SV.surK[q]].z - H.z) < 2) return 1; return 0; }
+static int bagarreCalmer(void) {
+    ClientS *a = &SV.c[SV.surK[0]], *b = &SV.c[SV.surK[1]]; sfx_hit(0); if (--SV.surN > 0) return 1;
+    a->pat = fminf(a->patM, a->pat + 9); b->pat = fminf(b->patM, b->pat + 9); P.renom++; nombre(H.x, 2, H.z, 0x9cf08a, 24, "On se calme !"); message(0x9cf08a, "La salle applaudit : +1 de renom."); sfx_succes(); surpriseFinir(); return 1;
+}
 /* renvoie 1 si le bouton A a servi à calmer la bagarre */
 static int surpriseMaj(float dt, int action) {
     if (!SV.sur || SV.surEt == 2) return 0;
@@ -73,11 +77,11 @@ static int surpriseMaj(float dt, int action) {
     SV.surT -= dt;
     if (SV.sur == SU_BAGARRE) {
         ClientS *a = &SV.c[SV.surK[0]], *b = &SV.c[SV.surK[1]]; if (a->et != 2 || b->et != 2) { surpriseFinir(); return 0; } a->pat -= dt; b->pat -= dt; if (hasard() < dt * 14) { ClientS *q = hasard() < .5f ? a : b; etincelles(q->x + .2f, 1.2f, q->z, HX("#efe2c8"), 3, 1.6f); }
-        if (action && bagarrePres()) { sfx_hit(0); if (--SV.surN <= 0) { a->pat = fminf(a->patM, a->pat + 9); b->pat = fminf(b->patM, b->pat + 9); P.renom++; nombre(H.x, 2, H.z, 0x9cf08a, 24, "On se calme !"); message(0x9cf08a, "La salle applaudit : +1 de renom."); sfx_succes(); surpriseFinir(); } return 1; }
+        if (action && bagarrePres()) return bagarreCalmer();
         if (SV.surT <= 0) { a->pat = fmaxf(1, a->pat - 5); b->pat = fmaxf(1, b->pat - 5); message(0xffa0a0, "Ils se sont calmés tout seuls, de mauvaise humeur."); surpriseFinir(); }
     } else if (SV.sur == SU_SOURIS) {
         float dx = SV.surGx - SV.surX, dz = SV.surGz - SV.surZ, l = hypotf(dx, dz), p = 3.1f * dt; if (l < .15f) sourisViser(); else { SV.surA = atan2f(dx, dz); SV.surX += dx / l * fminf(l, p); SV.surZ += dz / l * fminf(l, p); }
-        if (hypotf(SV.surX - H.x, SV.surZ - H.z) < .8f) { P.renom++; nombre(SV.surX, 1, SV.surZ, 0x9cf08a, 24, "Attrapée !"); message(0x9cf08a, "La souris file dehors : cuisine impeccable, +1 de renom."); sfx_succes(); surpriseFinir(); }
+        if (distHeros(SV.surX, SV.surZ) < .8f) { P.renom++; nombre(SV.surX, 1, SV.surZ, 0x9cf08a, 24, "Attrapée !"); message(0x9cf08a, "La souris file dehors : cuisine impeccable, +1 de renom."); sfx_succes(); surpriseFinir(); }
         else if (SV.surT <= 0) { int l1[MAX_OBJ], n = 0; for (int i = 0; i < NOBJ; i++) if (P.reserve[i] > 0) l1[n++] = i; if (n) { int o = l1[rand() % n]; P.reserve[o]--; message(0xffa0a0, "La souris emporte : %s.", OBJ[o].nom); } sfx_back(); surpriseFinir(); }
     } else if (SV.surT <= 0) surpriseFinir(); else if (hasard() < dt * .22f) { SV.eclair = .35f; sfx_fracas(.45f); }
     SV.eclair = fmaxf(0, SV.eclair - dt); return 0;

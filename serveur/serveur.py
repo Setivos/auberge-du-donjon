@@ -301,7 +301,9 @@ def verifier(nom, d):
                 if not nombre(m.get(k), a, b):
                     e.append(f'{n} : « {k} » doit aller de {a:g} à {b:g}.')
     if nom == 'regles.json':
-        e += [f'« {k} » doit être un nombre positif.' for k, v in avant.items() if k != '_aide' and not nombre(d.get(k), 0, 1e4)]
+        e += [f'« {k} » doit être un nombre positif.' for k in {**avant, **d} if k != '_aide' and not nombre(d.get(k), 0, 1e4)]
+        if nombre(d.get('duo_monstres_pv'), -1e9, .0999):
+            e.append('« duo_monstres_pv » doit valoir au moins 0,1.')
     if nom == 'auberge.json':
         travaux = {t.get('id') for t in d.get('ameliorations', []) if isinstance(t, dict)}
         for t in d.get('ameliorations', []):

@@ -1,7 +1,7 @@
 /* armes.h — changer d'arme dans le donjon : la ceinture (une arme par sorte), le changement entre deux coups, la liste à l'écran */
 #pragma once
 #define ARM_COL 6            /* lignes par colonne dans la liste */
-static struct { int veut, doigt; float t; } ARM = {-1, 0, 0};      /* veut : l'arme demandée, prise dès que le coup en cours est fini (−1 : aucune) ; t : temps d'affichage de la liste */
+static struct Arm { int veut, doigt; float t; } ARM = {-1, 0, 0}, ARM2 = {-1, 0, 0};      /* veut : l'arme demandée, prise dès que le coup en cours est fini (−1 : aucune) ; t : temps d'affichage de la liste */
 static float armeForce(const InvE *v) { return PIE[v->e.piece].atq * puissance(v); }
 /* la ceinture : pour chaque sorte (famille et façon de frapper), la dernière portée, sinon la plus forte ; renvoie leur nombre */
 static int ceinture(int *l) {
@@ -21,7 +21,7 @@ static void armesMaj(float dt, int libre) {
     if (ARM.t > 0) ARM.t -= dt; if (IN.lb) armeTourner(-1); if (IN.rb || ARM.doigt) armeTourner(1); IN.lb = IN.rb = ARM.doigt = 0;
     if (ARM.veut < 0 || H.coup >= 0) return; int i = ARM.veut; ARM.veut = -1; if (i >= P.ninv || PIE[P.inv[i].e.piece].em != EM_ARME) return;
     float avant = S.atq; P.porte[EM_ARME] = i; P.inv[i].neuf = 0; statsCalculer(); armeRefaire(); H.combo = 0; H.comboT = 0; sfx_ok(); etincelles(H.x, .9f, H.z, RAR[P.inv[i].e.rarete].c, 8, 2);
-    for (int k = 0; k < NTIR; k++) if (TIR[k].ami) TIR[k].deg *= avant / S.atq;      /* un tir déjà parti garde la force de l'arme qui l'a lancé */
+    for (int k = 0; k < NTIR; k++) if (TIR[k].ami && (!A_DEUX || TIR[k].qui == QUI)) TIR[k].deg *= avant / S.atq;      /* un tir déjà parti garde la force de l'arme qui l'a lancé */
 }
 static void armeLigne(int i, float x, float y, float w, float h, int choisie) {
     InvE *v = &P.inv[i]; Piece *p = &PIE[v->e.piece]; char b[80]; rectR(x, y, w, h, X_(9), choisie ? C4(0xc8283c, .92f) : C4(0x1c1420, .72f)); rectR(x + X_(8), y + X_(7), X_(7), h - X_(14), X_(3), C4(hexDe(RAR[v->e.rarete].c), 1));
@@ -31,9 +31,9 @@ static void armeLigne(int i, float x, float y, float w, float h, int choisie) {
 /* sous la vie : l'arme en main ; la toucher, ou changer d'arme, ouvre la liste. Au doigt, un bouton de plus à côté de « Rouler » */
 static void armesHud(void) {
     static int tenu; int l[MAX_INV], n = ceinture(l), a = armeVoulue(); if (MN.on || Q.on || BILAN.on || H.mort > 0 || a < 0) { tenu = 0; return; }
-    float x = X_(18), y = X_(vent("service-express") ? 156 : 128), w = X_(300), h = X_(TACTILE ? 38 : 30), pas = h + X_(4); armeLigne(a, x, y, w, h, 0);
-    if (n > 1 && !TACTILE) { const char *t = MANETTE ? "L / R" : "R"; float wt = largeurTexte(t, X_(16)) + X_(16); rectR(x + w + X_(6), y, wt, h, X_(9), C4(0x3f8a3a, .9f)); texteC(t, x + w + X_(6) + wt / 2, y + h / 2 - X_(10), X_(16), C4(0xffffff, 1)); }
+    float w = X_(300), x = QUI ? ECR_L - w - X_(18) : X_(18), y = QUI ? duoHaut() + X_(44) : X_(vent("service-express") ? 156 : 128), h = X_(TACTILE ? 38 : 30), pas = h + X_(4); armeLigne(a, x, y, w, h, 0);
+    if (n > 1 && !TACTILE) { const char *t = MANETTE ? "L / R" : "R"; float wt = largeurTexte(t, X_(16)) + X_(16); float lx = QUI ? x - wt - X_(6) : x + w + X_(6); rectR(lx, y, wt, h, X_(9), C4(0x3f8a3a, .9f)); texteC(t, lx + wt / 2, y + h / 2 - X_(10), X_(16), C4(0xffffff, 1)); }
     if (n > 1 && zone(x, y, w, h)) { ARM.t = ARM.t > 0 ? 0 : 5; IN.tap = 0; sfx_menu(); }
-    if (n > 1 && ARM.t > 0) for (int k = 0; k < n; k++) { float lx = x + k / ARM_COL * (w + X_(6)), ly = y + pas * (1 + k % ARM_COL) + X_(4); armeLigne(l[k], lx, ly, w, h, l[k] == a); if (zone(lx, ly, w, h)) { armeDemander(l[k]); a = l[k]; IN.tap = 0; } }
-    if (n > 1 && TACTILE) { int on = rondDoigt(ECR_L - X_(105 + 116), ECR_H - X_(105 + 96), X_(38), "Arme", 0x7a4f2c); if (on && !tenu) ARM.doigt = 1; tenu = on; }
+    if (n > 1 && ARM.t > 0) for (int k = 0; k < n; k++) { float lx = x + (QUI ? -1 : 1) * (k / ARM_COL) * (w + X_(6)), ly = y + pas * (1 + k % ARM_COL) + X_(4); armeLigne(l[k], lx, ly, w, h, l[k] == a); if (zone(lx, ly, w, h)) { armeDemander(l[k]); a = l[k]; IN.tap = 0; } }
+    if (n > 1 && TACTILE && !QUI) { int on = rondDoigt(ECR_L - X_(105 + 116), ECR_H - X_(105 + 96), X_(38), "Arme", 0x7a4f2c); if (on && !tenu) ARM.doigt = 1; tenu = on; }
 }

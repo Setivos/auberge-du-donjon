@@ -2,8 +2,13 @@
 #pragma once
 #define CASE 2.f
 static Donjon D; static int ETAGE, DESCENTE; static Bloc BLOCS[64]; static int NBLOCS;
-static struct { float x, z, ang, marche, vit, coup, coupT, roule, rdx, rdz, rcool, invul, flash, lent, boucl, regen, ralenti, colle, boit, glx, glz, mort, cloche; int combo, porte, alterne, rouPrete; float comboT; } H;
-static struct { float x, z, secoue, dist; } CAMR = {0, 0, 0, 11};
+static struct Heros { float x, z, ang, marche, vit, coup, coupT, roule, rdx, rdz, rcool, invul, flash, lent, boucl, regen, ralenti, colle, boit, glx, glz, mort, cloche; int combo, porte, alterne, rouPrete; float comboT, releve; } H, H2;      /* releve : à deux, où en est celui qui le relève (0 à 1) */
+/* À deux, H est toujours le héros du joueur dont on s'occupe (QUI) et H2 l'autre : incarner() les échange (duo.h). Seul, rien ne change jamais de place. */
+#define CHAQUE_HEROS for (int tour_ = 0; tour_ <= A_DEUX; tour_++, incarner(!QUI))      /* une fois par joueur, et on revient au premier : ni break ni return dedans */
+static struct Heros *herosDe(int q) { return q == QUI ? &H : &H2; }
+static float distHeros(float x, float z) { float d = hypotf(H.x - x, H.z - z); return A_DEUX ? fminf(d, hypotf(H2.x - x, H2.z - z)) : d; }      /* jusqu'au plus proche */
+static float milieuX(void) { return A_DEUX ? (H.x + H2.x) / 2 : H.x; } static float milieuZ(void) { return A_DEUX ? (H.z + H2.z) / 2 : H.z; }
+static struct { float x, z, secoue, dist, loin; } CAMR = {0, 0, 0, 11, 0};      /* loin : le recul de plus pour garder les deux joueurs à l'écran */
 typedef struct { V3 p, v; V3 c; float t, d, r; } Part; static Part PART[260]; static int NPART;
 typedef struct { float x, y, z, t; char s[24]; unsigned c; float g; } Nombre; static Nombre NOM[48]; static int NNOM;
 static struct { char s[120]; unsigned c; float t; } MSG[5];
@@ -80,8 +85,9 @@ static Ambiance ambianceBiome(int bi) {
     a.soleil = vnorm(v3(.4f, 1, .55f)); a.soleilC = bi == 3 ? v3(1, .82f, .68f) : bi == 4 ? v3(.92f, .98f, 1) : bi == 5 ? v3(1, .9f, .72f) : v3(1, .93f, .8f); a.brumeProche = 15; a.brumeLoin = 30; a.nuit = .1f; return a;
 }
 static M4 PROJ, VUE;
-static void cameraSuivre(float dt) { float k = 1 - expf(-dt * 7); CAMR.x += (H.x - CAMR.x) * k; CAMR.z += (H.z - CAMR.z) * k; CAMR.secoue *= expf(-dt * 8); CAMR.dist = clampf(CAMR.dist * (1 + (IN.zoomPlus + IN.zoomTenu * dt)), 7, 16); }
-static V3 cameraPoser(float haut) { float s = CAMR.secoue; V3 c = v3(CAMR.x + sinf(TEMPS * 61) * s, haut + cosf(TEMPS * 53) * s, CAMR.z); V3 o = v3(c.x, c.y + CAMR.dist * .82f, c.z + CAMR.dist * .62f); PROJ = m4persp(.78f, ECR_L / (float)ECR_H, .3f, 70); VUE = m4regard(o, c, v3(0, 1, 0)); return o; }
+static void cameraSuivre(float dt) { float k = 1 - expf(-dt * 7); float mx = milieuX(), mz = milieuZ(); CAMR.x += (mx - CAMR.x) * k; CAMR.z += (mz - CAMR.z) * k; CAMR.secoue *= expf(-dt * 8); CAMR.dist = clampf(CAMR.dist * (1 + (IN.zoomPlus + IN.zoomTenu * dt)), 7, 16);
+    float loin = 0; if (A_DEUX) loin = clampf(11 * fmaxf((fabsf(H.x - H2.x) / 2 + 1.8f) / 8.2f, (fabsf(H.z - H2.z) / 2 + 1.6f) / 5) - CAMR.dist, 0, fmaxf(0, 14 - CAMR.dist)); CAMR.loin += (loin - CAMR.loin) * (1 - expf(-dt * 3)); }
+static V3 cameraPoser(float haut) { float s = CAMR.secoue; V3 c = v3(CAMR.x + sinf(TEMPS * 61) * s, haut + cosf(TEMPS * 53) * s, CAMR.z); float d = CAMR.dist + CAMR.loin; V3 o = v3(c.x, c.y + d * .82f, c.z + d * .62f); PROJ = m4persp(.78f, ECR_L / (float)ECR_H, .3f, 70); VUE = m4regard(o, c, v3(0, 1, 0)); return o; }
 static Mesh M_CUBE, M_BOULE, M_RAYON;
 static void monde3DInit(void) { Constr c = {0}; UNI; cBoite(&c, m4id(), v3(1, 1, 1), 0); M_CUBE = envoyerVide(&c); cSphere(&c, m4id(), v3(1, 1, 1), .6f, 10, 7); M_BOULE = envoyerVide(&c); cTronc(&c, m4trans(v3(0, .5f, 0)), 1, .5f, v3(1, 1, 1), 1, 8); M_RAYON = envoyerVide(&c); }
 /* une marque au sol, colorée et transparente : l'annonce d'une attaque, une flaque */
