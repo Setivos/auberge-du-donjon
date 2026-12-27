@@ -41,7 +41,7 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 
 ## Fait (lot 7)
 - **Les repas hors du service** se servent vraiment : le plat (selon les goûts et l'heure) sort du garde-manger, son prix entre dans la bourse, et l'étiquette du client dit ce qu'il mange. Sans plat pour lui, il fait autre chose. Retirer un plat de la carte le met à l'abri.
-- Tant que la salle n'a pas servi, **dix plats restent gardés** pour le service. Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
+- Tant que la salle n'a pas servi, **des plats restent gardés** pour le service (dix à l'origine, vingt depuis le lot 11). Prix (100 %) et plats gardés se règlent dans l'admin (Auberge, Le jour et la nuit).
 - **L'équipe travaille aussi hors du service** : Mirabelle cuisine les commandes une à une (pas quand elle boude), Octave remplit les chopes, Gaspard apporte ; sans lui, c'est Mirabelle. Le client paie en s'asseyant et attend son plat. Sans équipe, il est servi tout de suite. Cela n'ajoute pas d'or.
 - Mesuré sur 12 parties de trois soirées : 10,4 achats contre 10,8, donc pas d'or facile. Test `journee`.
 
@@ -72,6 +72,12 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - Corrigé : les jours impairs, la partie se relisait avec la date du lendemain. Relancer le jeu redonnait un jour neuf (service, tisanes, récoltes) et le défi du jour partait au mauvais jour.
 
 ## Fait (lot 11)
+- **La fin du service** : dès que plus personne ne peut entrer (garde-manger vide, ou porte fermée 12 secondes avant la fin) et que la salle est vide, le bilan s'affiche. Avant, il fallait attendre la fin du chronomètre. Une souris en cuisine finit d'abord sa course.
+- Quand il n'y a plus de quoi faire un plat, le jeu le dit (« ce sont les derniers clients »), en haut de l'écran et dans le bilan.
+- **Vingt plats gardés** pour le service au lieu de dix (`plats_gardes`) : les repas hors du service vidaient le garde-manger jusqu'à dix plats, et la salle s'arrêtait vers neuf clients. Un NAS garde sa propre valeur : la changer dans l'admin (Auberge, Le jour et la nuit).
+- Test `fermeture`.
+
+## Fait (lot 12)
 - **Une partie par personne** : jusqu'à six joueurs sur la même console. « Qui joue ? » à l'écran titre montre une carte par joueur (prénom, niveau, or, étage atteint) ; « Nouveau joueur » demande un prénom et ouvre une partie neuve, sans toucher aux autres. « Gérer » change le prénom ou efface la partie, après confirmation.
 - En jeu : menu, page « Joueurs », « Changer de joueur » enregistre et revient au choix. Au lancement, « Continuer » reprend la partie du dernier joueur.
 - La partie d'avant devient celle du premier joueur (`partie.json`) ; les autres sont dans `partie-2.json` à `partie-6.json`. Chacune peut être partagée par le NAS de son côté. Rien à changer sur le NAS.
