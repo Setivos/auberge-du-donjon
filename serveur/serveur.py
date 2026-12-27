@@ -136,29 +136,46 @@ def verifier_service(d, ids):
     return e
 
 
-DECOR_FORMES = {'table': ('ronde', 'nappe', 'tonneau', 'champignon', 'marbre'), 'tapis': ('comptoir', 'allee', 'rond'), 'mur': ('crepi', 'papier')}
+DECOR_FORMES = {'table': ('ronde', 'nappe', 'tonneau', 'champignon', 'marbre', 'barre', 'lune'), 'siege': ('tabouret', 'chaise', 'tonnelet', 'champignon', 'pouf', 'fauteuil'),
+                'tapis': ('comptoir', 'allee', 'rond', 'peau', 'mousse'), 'mur': ('crepi', 'papier'), 'lumiere': ('bougie', 'lampion', 'lampe', 'bocal', 'cristal', 'chandelier'),
+                'plante': ('pot', 'tournesol', 'arbuste', 'champignon', 'corail', 'lune')}
+DECOR_EFFETS = ('', 'patience', 'pourboire', 'affluence', 'nuit', 'repas', 'vie', 'attaque', 'defense', 'critique', 'butin', 'or')
 
 
 def verifier_decor(d):
-    """Les tables, les tapis et les murs à choisir (absents d'un contenu d'avant la décoration)."""
+    """Ce qui se choisit pour la salle, et les ambiances (absents d'un contenu d'avant la décoration)."""
     e, l = [], d.get('decor')
     if l is None:
         return e
-    if not isinstance(l, list) or not 3 <= len(l) <= 40 or not all(isinstance(x, dict) for x in l):
-        return ['Décor : de trois à quarante modèles.']
+    if not isinstance(l, list) or not 3 <= len(l) <= 64 or not all(isinstance(x, dict) for x in l):
+        return ['Décor : de 3 à 64 modèles.']
+    amb = d.get('ambiances')
+    if amb is not None and (not isinstance(amb, list) or len(amb) > 12 or not all(isinstance(x, dict) for x in amb)):
+        return ['Ambiances : douze au plus.']
+    for x in amb or []:
+        n = x.get('nom') or '?'
+        if not x.get('id') or not str(x.get('nom') or '').strip() or len(str(x['nom']).encode()) > 39:
+            e.append(f'{n} : une ambiance a un nom court (39 caractères).')
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(x.get('couleur'))):
+            e.append(f'{n} : une couleur, comme #5a8fd8.')
+        for k in ('3', '6'):
+            if x.get('effet' + k) not in DECOR_EFFETS or not nombre(x.get('valeur' + k), 0, 100) or x['valeur' + k] != int(x['valeur' + k]):
+                e.append(f'{n} : le bonus à {k} modèles est un effet connu, de 0 à 100 %.')
     for x in l:
         n = x.get('nom', '?')
+        if amb is not None and x.get('ambiance', '') not in ('', *(a.get('id') for a in amb)):
+            e.append(f'{n} : ambiance inconnue.')
         if x.get('forme') not in DECOR_FORMES.get(x.get('sorte'), ()):
             e.append(f'{n} : sorte ou forme inconnue.')
         for k, b in (('prix', 1e6), ('renom', 1e5), ('valeur', 100)):
             if not nombre(x.get(k), 0, b) or x[k] != int(x[k]):
                 e.append(f'{n} : « {k} » doit être un entier de 0 à {b:g}.')
-        if x.get('effet') not in ('', 'patience', 'pourboire', 'affluence', 'nuit', 'repas'):
+        if x.get('effet') not in DECOR_EFFETS:
             e.append(f'{n} : effet inconnu.')
         if not (isinstance(x.get('couleurs'), list) and len(x['couleurs']) == 3 and all(re.fullmatch(r'#[0-9a-fA-F]{6}', str(c)) for c in x['couleurs'])):
             e.append(f'{n} : trois couleurs, comme #5a8fd8.')
     for s in DECOR_FORMES:
-        if not any(x.get('sorte') == s and x.get('prix') == 0 for x in l):
+        if (s in ('table', 'tapis', 'mur') or any(x.get('sorte') == s for x in l)) and not any(x.get('sorte') == s and x.get('prix') == 0 for x in l):
             e.append(f'Décor : il faut au moins un modèle gratuit pour « {s} ».')
     return e
 

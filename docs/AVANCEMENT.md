@@ -77,13 +77,21 @@ Donjon du jour et échos, 25 étages, 35 monstres modélisés, 5 gardiens, 14 ve
 - **Vingt plats gardés** pour le service au lieu de dix (`plats_gardes`) : les repas hors du service vidaient le garde-manger jusqu'à dix plats, et la salle s'arrêtait vers neuf clients. Un NAS garde sa propre valeur : la changer dans l'admin (Auberge, Le jour et la nuit).
 - Test `fermeture`.
 
-## Fait (changer d'arme au donjon)
+## Fait (lot 12)
+- **Meubler l'auberge** : 42 modèles au lieu de 15, en six sortes (tables, sièges, tapis, murs, lumières, plantes), chacun avec sa forme en 3D et son effet.
+- **Six ambiances** (campagne, taverne, grand large, clairière, nuit étoilée, palais) : trois modèles de la même posés ensemble donnent un bonus dans la salle, les six un bonus au donjon (vie, attaque, défense, critique, butin rare ou or). Mélanger garde les effets de chaque modèle.
+- La page « Décor » a un onglet par sorte et un onglet « Ambiances » : ce qu'on a, ce qui est posé, tout ce que la salle donne en ce moment, et un bouton pour poser d'un coup ce qu'on possède d'une ambiance.
+- **La malle à décors**, contre le mur de gauche, ouvre cette page : avant, elle ne se trouvait que dans le menu.
+- Tout se règle dans l'admin. Un NAS d'avant ce lot garde ses prix, le jeu y ajoute les modèles et les ambiances ; l'admin demande le `serveur.py` et l'`admin.html` de cette version pour les modifier. Test `decor`.
+
+## Fait (lot 13)
 - **Changer d'arme sans ouvrir le menu** : L et R à la manette, R au clavier (ou Page préc. / Page suiv.), le bouton « Arme » au doigt. L'arme en main s'affiche sous la vie ; la toucher ouvre la liste, et on touche celle que l'on veut.
 - La **ceinture** montre une arme par sorte (famille et façon de frapper) : la dernière portée, sinon la plus forte. Rien à régler ; le menu « Équipement » garde toutes les armes.
 - Le changement attend la fin du coup commencé et remet la suite de coups à zéro. Un tir déjà parti garde la force de l'arme qui l'a lancé.
 - `source/armes.h`, test `armes` (manette et doigt). Pas encore essayé sur une vraie Switch ni un vrai téléphone.
 
 ## Pas encore fait
+- **Prix et force des ambiances** choisis à la main : le robot d'`economie` n'achète pas de décor.
 - Le classement n'a été essayé qu'entre des copies du jeu sur PC.
 - **Désert des Épices** : difficulté réglée avec un robot invulnérable et des chiffres, pas avec un joueur équipé pour l'étage 26.
 - **Les gestes** au fourneau n'ont été essayés que par des robots : voir si le temps laissé convient, surtout au doigt.
